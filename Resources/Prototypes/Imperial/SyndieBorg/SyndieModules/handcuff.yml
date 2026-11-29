@@ -49,10 +49,10 @@
   - type: HandledCuffer
     spawnedPrototype: EnergyZipties
   - type: Sprite
-    sprite: Imperial/Other/refugesos/EnergyZipties.rsi
+    sprite: Objects/Tools/access_breaker.rsi
     state: icon
   - type: Item
-    sprite: Imperial/Other/refugesos/EnergyZipties.rsi
+    sprite: Objects/Tools/access_breaker.rsi
 
 
 - type: Tag
