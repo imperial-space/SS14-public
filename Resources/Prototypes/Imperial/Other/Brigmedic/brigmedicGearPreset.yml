@@ -20,6 +20,7 @@
   - Brig
   - Maintenance
   - External
+  - Cryogenics
   special: #Imperia start
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ] #Imperia end
