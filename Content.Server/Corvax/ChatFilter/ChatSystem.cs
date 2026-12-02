@@ -160,10 +160,6 @@ public sealed partial class ChatSystem
         { "ливай", "уходи" },
         // OOC
         { "афк", "ссд" },
-        { "админ", "бог" },
-        { "админам", "богам" }, // Imperial rus replace @Ser1-1y
-        { "админы", "боги" },
-        { "админов", "богов" },
         { "ахелп", "молитвы" }, // Imperial rus replace @Ser1-1y
         { "забанят", "покарают" },
         { "забанили", "покарают" }, // Imperial rus replace @Ser1-1y
