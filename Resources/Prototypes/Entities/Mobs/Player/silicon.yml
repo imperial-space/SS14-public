@@ -780,6 +780,7 @@
       - BorgModuleChemical
       - BorgModuleTopicals
       - BorgModuleRescue
+      - BorgModuleAdvancedTopical # Imperial Space Derelict Medical Borg Hypospray
   - type: ItemSlots
     slots:
       cell_slot:

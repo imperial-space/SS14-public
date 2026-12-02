@@ -321,7 +321,7 @@
       movement:
         state: medical_derelict
   - type: BorgChassis
-    maxModules: 6 # One less module slot than the regular module to reflect this being a "broken" cyborg.
+    maxModules: 7 # Imperial Space Derelict Medical Borg Hypospray
     moduleWhitelist:
       tags:
       - BorgModuleGeneric
