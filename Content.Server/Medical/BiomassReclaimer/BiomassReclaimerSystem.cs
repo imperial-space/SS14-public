@@ -12,6 +12,7 @@ using Content.Shared.Climbing.Events;
 using Content.Shared.Construction.Components;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
+using Content.Shared.FixedPoint; // Imperial Space Biomass Reclaimer Empty Bloodstream
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -211,7 +212,11 @@ namespace Content.Server.Medical.BiomassReclaimer
                 _solution.ResolveSolution(toProcess, stream.BloodSolutionName, ref stream.BloodSolution, out var solution))
             {
                 component.BloodReagents = solution.Clone();
-                component.BloodReagents.ScaleSolution(50 / component.BloodReagents.Volume);
+                // Imperial Space Start Biomass Reclaimer Empty Bloodstream
+                // component.BloodReagents.ScaleSolution(50 / component.BloodReagents.Volume);
+                var bloodScale = component.BloodReagents.Volume <= FixedPoint2.Zero ? FixedPoint2.Zero : 50 / component.BloodReagents.Volume;
+                component.BloodReagents.ScaleSolution(bloodScale);
+                // Imperial Space End Biomass Reclaimer Empty Bloodstream
             }
             if (TryComp<ButcherableComponent>(toProcess, out var butcherableComponent))
             {
