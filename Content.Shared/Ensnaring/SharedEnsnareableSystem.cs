@@ -4,6 +4,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Ensnaring.Components;
+using Content.Shared.Hands.Components; // Imperial Space Zombie Bola
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Movement.Systems;
@@ -161,7 +162,7 @@ public abstract class SharedEnsnareableSystem : EntitySystem
         {
             BreakOnMove = breakOnMove,
             BreakOnDamage = false,
-            NeedHand = true,
+            NeedHand = user != target || HasComp<HandsComponent>(user), // Imperial Space Zombie Bola
             BreakOnDropItem = false,
         };
 
