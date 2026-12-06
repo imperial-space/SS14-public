@@ -85,7 +85,10 @@ public sealed partial class SyndieBattleRuleSystem
         }
 
         var sourceBalance = GetBalance(source.Comp, rule);
-        var stolen = Math.Min(rule.MaxKillSteal, (int) Math.Floor(sourceBalance * rule.KillStealFraction));
+        var stolen = Math.Clamp(
+            Math.Min(rule.MaxKillSteal, (int) Math.Floor(sourceBalance * rule.KillStealFraction)),
+            0,
+            Math.Max(0, sourceBalance));
         var reward = stolen + bonus;
         source.Comp.Balance[rule.Currency] = sourceBalance - stolen;
         destination.Comp.Balance[rule.Currency] = GetBalance(destination.Comp, rule) + reward;
