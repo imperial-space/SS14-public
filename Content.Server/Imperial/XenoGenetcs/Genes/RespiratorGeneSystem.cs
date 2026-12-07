@@ -5,6 +5,7 @@ using Content.Shared.Imperial.XenoGenetics.Genes.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Imperial.XenoGenetics.Components;
 using Content.Server.Body.Components;
+using Content.Shared.Zombies;
 
 namespace Content.Server.Imperial.XenoGenetics.Genes;
 
@@ -30,10 +31,24 @@ public sealed class RespiratorGeneSystem : EntitySystem
     }
     private void OnGeneWithdraw(EntityUid uid, RespiratorGeneComponent component, ref GeneWithdrawnEvent args)
     {
-        if (component.Active == true)
+        if (!component.Active)
+            return;
+
+        component.Active = false;
+
+        if (HasComp<RespiratorComponent>(args.Target))
+            return;
+
+        if (HasComp<ZombieComponent>(args.Target))
+            return;
+
+        var name = Factory.GetComponentName<RespiratorComponent>();
+        if (Prototype(args.Target) is not { } prototype || !prototype.Components.TryGetValue(name, out var entry))
         {
-            EnsureComp<RespiratorComponent>(args.Target);
-            component.Active = false;
+            Log.Warning("Cannot restore {Component} on {Entity} (proto: {Proto}) after gene withdrawal", name, ToPrettyString(args.Target), Prototype(args.Target)?.ID ?? "unknown");
+            return;
         }
+
+        EntityManager.AddComponent(args.Target, entry);
     }
 }

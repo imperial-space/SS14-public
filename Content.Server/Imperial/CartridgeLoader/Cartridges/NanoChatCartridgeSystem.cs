@@ -130,15 +130,25 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
 
     private void OnUiReady(Entity<NanoChatCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
+        var target = GetServerForCartridge(ent);
+        var snapshot = target == null ? default : GetSyncSnapshot(target.Value.Comp);
+
         SyncUserToServer(ent, out var server);
         if (ent.Comp.SelectedChat != null)
             ent.Comp.UnreadMessages.Remove(ent.Comp.SelectedChat.Value);
 
-
-        if (server != null)
-            UpdateAllClients(server.Value);
-        else
+        if (target == null || server == null)
+        {
             UpdateUi(ent);
+            return;
+        }
+
+        SyncUsers();
+
+        if (IsSyncChanged(target.Value.Comp, snapshot))
+            RefreshOpenUis(target.Value);
+        else
+            UpdateUi(ent, target);
     }
 
     private void OnCartridgeAdded(Entity<NanoChatCartridgeComponent> ent, ref CartridgeAddedEvent args)
@@ -152,6 +162,9 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     {
         if (ent.Comp.ConnectedServer is not { } serverUid ||
             !TryComp(serverUid, out NanoChatServerComponent? server))
+            return;
+
+        if (TerminatingOrDeleted(serverUid))
             return;
 
         UpdateAllClients((serverUid, server));
@@ -184,7 +197,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         var typingUsers = new Dictionary<NetEntity, string>();
         var curTime = _timing.CurTime;
 
-        if (!loaderUid.IsValid())
+        if (!IsNanoChatShown(ent, loaderUid))
             return;
 
         if (server == null)
@@ -542,7 +555,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
                 loader);
         }
 
-        UpdateAllClients(server.Value);
+        UpdateChatClients(server.Value, chat, false);
     }
 
     /// <summary>
@@ -566,7 +579,15 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         server.Value.Comp.TypingTimeouts[chatId][userId] = _timing.CurTime + server.Value.Comp.TypingTimeout;
 
         Dirty(server.Value);
-        UpdateAllClients(server.Value);
+
+        var chat = server.Value.Comp.Chats.FirstOrDefault(c => c.Id == chatId);
+        if (chat == null)
+        {
+            UpdateAllClients(server.Value);
+            return;
+        }
+
+        UpdateChatClients(server.Value, chat, true, sender.Owner);
     }
 
     /// <summary>
@@ -654,19 +675,24 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     /// </summary>
     private void SyncUsers()
     {
+        var serverQuery = EntityQueryEnumerator<NanoChatServerComponent>();
+        while (serverQuery.MoveNext(out var serverComponent))
+        {
+            RebuildChatPairs(serverComponent);
+        }
+
         var activeUsersByServer = new Dictionary<EntityUid, HashSet<NetEntity>>();
 
         var query = EntityQueryEnumerator<NanoChatCartridgeComponent>();
 
         while (query.MoveNext(out var uid, out var comp))
         {
-            SyncUserToServer((uid, comp), out var server);
+            SyncUserToServer((uid, comp), out var server, pairsReady: true);
 
             if (server == null || comp.UserId == null)
                 continue;
 
-            activeUsersByServer.TryAdd(server.Value.Owner, new HashSet<NetEntity>());
-            activeUsersByServer[server.Value.Owner].Add(comp.UserId.Value);
+            activeUsersByServer.GetOrNew(server.Value.Owner).Add(comp.UserId.Value);
         }
 
         foreach (var (serverUid, activeUsers) in activeUsersByServer)
@@ -699,7 +725,8 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     /// <summary>
     /// Синхронизирует данные текущего картриджа с сервером.
     /// </summary>
-    private void SyncUserToServer(Entity<NanoChatCartridgeComponent> ent, out Entity<NanoChatServerComponent>? server)
+    /// <param name="pairsReady">The caller has rebuilt the pair index of every server for this pass.</param>
+    private void SyncUserToServer(Entity<NanoChatCartridgeComponent> ent, out Entity<NanoChatServerComponent>? server, bool pairsReady = false)
     {
         var loaderUid = Transform(ent).ParentUid;
         var pdaData = GetPdaInfo(loaderUid);
@@ -739,14 +766,13 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             Dirty(server.Value);
             return;
         }
+
+        if (!pairsReady)
+            RebuildChatPairs(server.Value.Comp);
+
         foreach (var otherUser in server.Value.Comp.Users.Where(otherUser => otherUser.Id != pdaData.Id.Value && otherUser.Visible))
         {
-            var exists = server.Value.Comp.Chats.Any(c =>
-                c.Members.Count == 2 &&
-                c.Members.Contains(pdaData.Id.Value) &&
-                c.Members.Contains(otherUser.Id));
-
-            if (exists)
+            if (!server.Value.Comp.ChatPairs.Add(GetPairKey(pdaData.Id.Value, otherUser.Id)))
                 continue;
 
             server.Value.Comp.Chats.Add(
@@ -770,18 +796,129 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     private void UpdateAllClients(Entity<NanoChatServerComponent> server)
     {
         SyncUsers();
+        RefreshOpenUis(server);
+    }
 
-        var query = EntityQueryEnumerator<NanoChatCartridgeComponent>();
+    /// <summary>
+    /// Syncs every program once after an action in one chat. Then refreshes the open windows that show this chat,
+    /// or every open window of the server when the sync added, removed or changed a contact or a chat.
+    /// </summary>
+    /// <param name="selectedOnly">Only the windows with the chat selected: the typing indicator is shown for the selected chat only.</param>
+    /// <param name="skippedUid">A program whose window the action does not change: refreshed only when the sync changed something.</param>
+    private void UpdateChatClients(Entity<NanoChatServerComponent> server, NanoChatChat chat, bool selectedOnly, EntityUid? skippedUid = null)
+    {
+        var snapshot = GetSyncSnapshot(server.Comp);
+        SyncUsers();
 
-        while (query.MoveNext(out var uid, out var comp))
+        if (IsSyncChanged(server.Comp, snapshot))
         {
-            SyncUserToServer((uid, comp), out var connectedServer);
+            RefreshOpenUis(server);
+            return;
+        }
 
-            if (connectedServer?.Owner != server.Owner)
+        RefreshOpenUis(server, chat, selectedOnly, skippedUid);
+    }
+
+    /// <summary>
+    /// Pushes a fresh state to every PDA that shows NanoChat right now and is connected to the server.
+    /// With a chat, only to the windows that show this chat, see <see cref="IsChatInView"/>.
+    /// </summary>
+    /// <param name="skippedUid">A program whose window keeps its state.</param>
+    private void RefreshOpenUis(Entity<NanoChatServerComponent> server, NanoChatChat? chat = null, bool selectedOnly = false, EntityUid? skippedUid = null)
+    {
+        var query = EntityQueryEnumerator<NanoChatCartridgeComponent, TransformComponent>();
+
+        while (query.MoveNext(out var uid, out var comp, out var xform))
+        {
+            if (uid == skippedUid)
                 continue;
 
-            UpdateUi((uid, comp), connectedServer);
+            if (!IsNanoChatShown(uid, xform.ParentUid))
+                continue;
+
+            if (chat != null && !IsChatInView(comp, chat, selectedOnly))
+                continue;
+
+            if (!IsConnectedTo(uid, xform.ParentUid, server))
+                continue;
+
+            UpdateUi((uid, comp), server);
         }
+    }
+
+    /// <summary>
+    /// Whether the PDA shows the program right now: its UI is open and the program is the active one.
+    /// </summary>
+    private bool IsNanoChatShown(EntityUid cartridgeUid, EntityUid loaderUid)
+    {
+        if (!TryComp<CartridgeLoaderComponent>(loaderUid, out var loader))
+            return false;
+
+        return loader.ActiveProgram == cartridgeUid && _userInterfaceSystem.IsUiOpen(loaderUid, loader.UiKey);
+    }
+
+    /// <summary>
+    /// Whether the window of the program shows the chat: the chat is selected there, or it is in its chat list
+    /// (a hidden program lists every chat, a visible one the chats of its user).
+    /// </summary>
+    /// <param name="selectedOnly">Count only the selected chat.</param>
+    private bool IsChatInView(NanoChatCartridgeComponent cartridge, NanoChatChat chat, bool selectedOnly)
+    {
+        if (cartridge.SelectedChat == chat.Id)
+            return true;
+
+        if (selectedOnly)
+            return false;
+
+        return !cartridge.Visible || (cartridge.UserId is { } userId && chat.Members.Contains(userId));
+    }
+
+    /// <summary>
+    /// Whether the PDA holds an ID card and the program resolves to the server.
+    /// </summary>
+    private bool IsConnectedTo(EntityUid cartridgeUid, EntityUid loaderUid, EntityUid serverUid)
+    {
+        return GetPdaInfo(loaderUid).Id != null && GetServerForCartridge(cartridgeUid)?.Owner == serverUid;
+    }
+
+    /// <summary>
+    /// Contacts and chat counters of the server before a sync pass, see <see cref="IsSyncChanged"/>.
+    /// </summary>
+    private NanoChatSyncSnapshot GetSyncSnapshot(NanoChatServerComponent server)
+    {
+        return new NanoChatSyncSnapshot(server.Users.ToArray(), server.Chats.Count, server.NextChatId);
+    }
+
+    /// <summary>
+    /// Whether the sync pass after the snapshot added, removed or changed a contact or a chat of the server.
+    /// The comparison is made for the whole pass: an admin PDA syncs one contact twice per pass, visible and hidden.
+    /// A removed user leaves the contact list, so removals are part of the contact comparison.
+    /// </summary>
+    private bool IsSyncChanged(NanoChatServerComponent server, NanoChatSyncSnapshot snapshot)
+    {
+        return server.Chats.Count != snapshot.ChatCount || server.NextChatId != snapshot.NextChatId || !server.Users.SequenceEqual(snapshot.Users);
+    }
+
+    /// <summary>
+    /// Fills the pair index of the server from its two-member chats.
+    /// </summary>
+    private void RebuildChatPairs(NanoChatServerComponent server)
+    {
+        server.ChatPairs.Clear();
+
+        foreach (var chat in server.Chats)
+        {
+            if (chat.Members.Count == 2)
+                server.ChatPairs.Add(GetPairKey(chat.Members[0], chat.Members[1]));
+        }
+    }
+
+    /// <summary>
+    /// Key of a member pair in <see cref="NanoChatServerComponent.ChatPairs"/>: the smaller id first.
+    /// </summary>
+    private (NetEntity, NetEntity) GetPairKey(NetEntity first, NetEntity second)
+    {
+        return first.Id <= second.Id ? (first, second) : (second, first);
     }
 
     /// <summary>
@@ -818,7 +955,10 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             return (null, null, null, null);
 
         var fullName = string.IsNullOrEmpty(idCard.FullName) ? Loc.GetString("nano-chat-ui-chat-window-sender-unknown") : idCard.FullName;
-        var jobTitle = string.IsNullOrEmpty(idCard.LocalizedJobTitle) ? Loc.GetString("nano-chat-ui-contact-job-unknown") : idCard.LocalizedJobTitle;
+
+        // Every read of the property localizes the job again when the card has no custom title.
+        var localizedJobTitle = idCard.LocalizedJobTitle;
+        var jobTitle = string.IsNullOrEmpty(localizedJobTitle) ? Loc.GetString("nano-chat-ui-contact-job-unknown") : localizedJobTitle;
         var id = GetNetEntity(idCardUid.Value);
         return (id, fullName, jobTitle, idCard.JobIcon);
     }
