@@ -1,4 +1,4 @@
-version=1
+version=2.3
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -8,30 +8,34 @@ version=1
 #   "dotnet.projectsystem.cacheInProjectFolder": true
 
 [project]
+project=BuildChecker.csproj
 language=C#
 primary
 lastDtbSucceeded
 
 [properties]
 AssemblyName=BuildChecker
-CommandLineArgsForDesignTimeEvaluation=-langversion:7.3 -define:TRACE
-CompilerGeneratedFilesOutputPath=
+BaseIntermediateOutputPath=obj/
+BaseOutputPath=bin/
+DebugSymbols=true
+HotReloadBrowserToolsEnabled=false
+IntermediateOutputPath=obj/Debug/net4.7.2/
 MaxSupportedLangVersion=7.3
+Optimize=false
+OutputType=Library
 ProjectAssetsFile=<PATH>obj/project.assets.json
 RootNamespace=BuildChecker
-RunAnalyzers=
-RunAnalyzersDuringLiveAnalysis=
-SolutionPath=<PATH>../SpaceStation14.slnx
+TargetFramework=net4.7.2
 TargetFrameworkIdentifier=.NETFramework
+TargetFrameworkVersion=v4.7.2
 TargetPath=<PATH>bin/Debug/net4.7.2/BuildChecker.dll
-TargetRefPath=
 TemporaryDependencyNodeTargetIdentifier=net4.7.2
 
 [commandLineArguments]
 /noconfig
 /unsafe-
 /checked-
-/nowarn:1701,1702,1701,1702
+/nowarn:RA0048,RA0049,RA0051,1701,1702
 /fullpaths
 /nostdlib+
 /errorreport:prompt
@@ -42,7 +46,7 @@ TemporaryDependencyNodeTargetIdentifier=net4.7.2
 /debug:portable
 /filealign:512
 /optimize-
-/out:obj\Debug\net4.7.2\BuildChecker.dll
+/out:obj/Debug/net4.7.2/BuildChecker.dll
 /subsystemversion:6.00
 /target:library
 /warnaserror-
@@ -55,7 +59,7 @@ TemporaryDependencyNodeTargetIdentifier=net4.7.2
 obj/Debug/net4.7.2/BuildChecker.AssemblyInfo.cs
 
 [metadataReferences]
-<NUGET>/microsoft.netframework.referenceassemblies.net472/1.0.3/build/.NETFramework/v4.7.2/
+<NETFXREF>/v4.7.2/
  mscorlib.dll
  System.Core.dll
  System.Data.dll
@@ -67,5 +71,12 @@ obj/Debug/net4.7.2/BuildChecker.AssemblyInfo.cs
  System.Xml.dll
  System.Xml.Linq.dll
 
+[analyzerReferences]
+
 [analyzerConfigFiles]
 obj/Debug/net4.7.2/BuildChecker.GeneratedMSBuildEditorConfig.editorconfig
+
+[projectReferences]
+
+[capabilities]
+Pack

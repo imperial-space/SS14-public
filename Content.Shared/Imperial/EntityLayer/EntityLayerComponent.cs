@@ -1,4 +1,3 @@
-using System.Linq;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -104,7 +103,19 @@ public sealed partial class EntityLayerComponent : Component
     /// https://learn.microsoft.com/ru-ru/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators#logical-and-operator-
     /// </para>
     /// </summary>
-    public int Mask => (int)CollideMasks.Aggregate((acc, el) => el | acc);
+    public int Mask
+    {
+        get
+        {
+            var mask = 0;
+            foreach (var group in CollideMasks)
+            {
+                mask |= (int)group;
+            }
+
+            return mask;
+        }
+    }
 
     /// <summary>
     /// Total entity layer. Compared using bitwise "and" and if the number is not zero, then interaction occurs
@@ -112,5 +123,17 @@ public sealed partial class EntityLayerComponent : Component
     /// https://learn.microsoft.com/ru-ru/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators#logical-and-operator-
     /// </para>
     /// </summary>
-    public int Layer => (int)CollideLayers.Aggregate((acc, el) => el | acc);
+    public int Layer
+    {
+        get
+        {
+            var layer = 0;
+            foreach (var group in CollideLayers)
+            {
+                layer |= (int)group;
+            }
+
+            return layer;
+        }
+    }
 }

@@ -38,7 +38,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 45
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -89,7 +89,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 45
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -140,7 +140,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 35
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -191,7 +191,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 60
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -242,7 +242,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 55
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -293,7 +293,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 75
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -344,7 +344,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 55
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -395,7 +395,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 45
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -446,7 +446,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 75
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -497,7 +497,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 75
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -548,7 +548,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 75
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -599,7 +599,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 35
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -650,7 +650,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 35
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -701,7 +701,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 35
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -752,7 +752,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 65
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08
@@ -803,7 +803,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 30
     rechargeSound:
-      path: /Audio/Weapons/Guns/rifle_load.ogg
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
       params:
         pitch: 1.2
         variation: 0.08

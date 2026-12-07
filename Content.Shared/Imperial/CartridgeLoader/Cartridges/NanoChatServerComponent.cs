@@ -28,6 +28,12 @@ public sealed partial class NanoChatServerComponent : Component
     public readonly List<NanoChatChat> Chats = [];
 
     /// <summary>
+    /// Member pairs of every two-member chat, the smaller id first. A server cache: each sync rebuilds it before use, so it is not saved.
+    /// </summary>
+    [ViewVariables]
+    public readonly HashSet<(NetEntity, NetEntity)> ChatPairs = [];
+
+    /// <summary>
     /// Следующий ID для создаваемого чата
     /// </summary>
     [ViewVariables]
