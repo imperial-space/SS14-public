@@ -6,13 +6,13 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Mind;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Shared.Imperial.JanitorsResponseTeam;
 
 public sealed class SolutionDynamicColorOfStampSystem : EntitySystem
 {
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
     [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
     [Dependency] private readonly SharedMindSystem _mindSystem = default!;
 
@@ -36,10 +36,10 @@ public sealed class SolutionDynamicColorOfStampSystem : EntitySystem
 
         if (comp.CheckValidRole && comp.RoleName != null)
         {
-            if (!TryGetItemOwner(uid, out var user))
+            if (!_containerSystem.TryGetContainingContainer((uid, null, null), out var container))
                 return;
 
-            if (!IsUserDefiniteJob(user.Value, comp))
+            if (!IsUserDefiniteJob(container.Owner, comp))
             {
                 stampComp.StampedName = comp.FalseStampedName;
             }
@@ -65,26 +65,6 @@ public sealed class SolutionDynamicColorOfStampSystem : EntitySystem
             if (role.Name.Contains(comp.RoleName, StringComparison.OrdinalIgnoreCase))
             {
                 return true;
-            }
-        }
-
-        return false;
-    }
-
-    private bool TryGetItemOwner(EntityUid item, [NotNullWhen(true)] out EntityUid? owner)
-    {
-        owner = null;
-
-        var query = EntityQueryEnumerator<MetaDataComponent, ContainerManagerComponent>();
-        while (query.MoveNext(out var uid, out _, out var containerManager))
-        {
-            foreach (var container in containerManager.Containers.Values)
-            {
-                if (container.Contains(item))
-                {
-                    owner = uid;
-                    return true;
-                }
             }
         }
 
