@@ -312,6 +312,7 @@ Resources/MapImages
 
 # imperial
 error.glsl
+*.lscache
 
 # Локальные рабочие деревья Git
 /.worktrees/
