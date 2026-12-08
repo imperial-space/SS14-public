@@ -11,5 +11,8 @@ public sealed partial class RestrictionComponent : Component
     public EntityWhitelist? Restrictions;
 
     [DataField, AutoNetworkedField]
+    public EntityWhitelist? Blacklist;
+
+    [DataField, AutoNetworkedField]
     public LocId? Message;
 }

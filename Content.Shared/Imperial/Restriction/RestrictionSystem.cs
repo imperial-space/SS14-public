@@ -39,6 +39,9 @@ namespace Content.Shared.Imperial.Restriction
             if (!_whitelist.IsWhitelistPass(ent.Comp.Restrictions, args.Target.Value))
                 return false;
 
+            if (_whitelist.IsWhitelistPass(ent.Comp.Blacklist, args.Target.Value))
+                return false;
+
             return true;
         }
     }

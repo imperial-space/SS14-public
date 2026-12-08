@@ -44,6 +44,9 @@
           - ContainmentFieldGenerator
           - AmeController
           - ParticleAcceleratorControlBox
+        blacklist:
+          tags:
+          - ScienceEmitter
         message: thief-restriction-popup
       # Imperial Space edit end
       - type: Pacified

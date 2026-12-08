@@ -160,6 +160,12 @@
   - type: LockedWiresPanel
   - type: AccessReader
     access: [[ "Research" ]]
+  # Imperial Space Start Thief Restriction
+  - type: Tag
+    tags:
+    - Structure
+    - ScienceEmitter
+  # Imperial Space End Thief Restriction
   - type: Emitter
     onState: firing
     powerUseActive: 100
