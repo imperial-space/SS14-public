@@ -1,0 +1,12 @@
+imperial-statue-verb-category = Высечь статую
+imperial-statue-select-target = Выберите образец: ударьте зубилом по предмету или существу, либо выберите готовую статую в меню блока.
+imperial-statue-pick-preset = Выберите готовую статую в меню блока (ПКМ с зубилом в руке) или ударьте зубилом по образцу.
+imperial-statue-no-target = Нет образца для статуи!
+imperial-statue-target-set = Образец: {$target}
+imperial-statue-preset-set = Выбрана статуя: {$statue}
+imperial-statue-sculpting = Вы начинаете высекать статую...
+imperial-statue-finished = Статуя готова!
+imperial-statue-cancelled = Резьба прервана!
+imperial-statue-slicing = Вы начинаете разрезать статую...
+imperial-statue-custom-name = статуя: {$target}
+imperial-statue-custom-desc = Высеченная статуя, изображающая: {$target}.

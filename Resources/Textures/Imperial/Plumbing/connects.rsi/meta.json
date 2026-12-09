@@ -1,0 +1,74 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation at https://github.com/tgstation/tgstation",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "north-1"
+                   },
+                   {
+                       "name":  "south-1"
+                   },
+                   {
+                       "name":  "east-1"
+                   },
+                   {
+                       "name":  "west-1"
+                   },
+                   {
+                       "name":  "north-2"
+                   },
+                   {
+                       "name":  "south-2"
+                   },
+                   {
+                       "name":  "east-2"
+                   },
+                   {
+                       "name":  "west-2"
+                   },
+                   {
+                       "name":  "north-4"
+                   },
+                   {
+                       "name":  "south-4"
+                   },
+                   {
+                       "name":  "east-4"
+                   },
+                   {
+                       "name":  "west-4"
+                   },
+                   {
+                       "name":  "north-8"
+                   },
+                   {
+                       "name":  "south-8"
+                   },
+                   {
+                       "name":  "east-8"
+                   },
+                   {
+                       "name":  "west-8"
+                   },
+                   {
+                       "name":  "north-16"
+                   },
+                   {
+                       "name":  "south-16"
+                   },
+                   {
+                       "name":  "east-16"
+                   },
+                   {
+                       "name":  "west-16"
+                   },
+                   {
+                       "name":  "edge-extension"
+                   }
+               ]
+}

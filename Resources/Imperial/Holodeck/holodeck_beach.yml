@@ -1,0 +1,31 @@
+# Сконвертировано из holodeck_beach.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorDesert}
+  "b": {t: FloorDesert, e: ["#Rock05"]}
+  "c": {t: FloorDesert, e: ["FloraTree"]}
+  "d": {t: FloorDesert, e: ["#Bushb1"]}
+  "e": {t: FloorDesert, e: ["MobMonkey"]}
+  "f": {t: FloorDesert, e: ["FloraTree", "#Busha1"]}
+  "g": {t: FloorDesert, e: ["#Rock01"]}
+  "h": {t: FloorDesert, e: ["ClothingUniformColorRainbow", "ClothingEyesGlassesSunglasses"]}
+  "i": {t: FloorWood, e: ["Carpet", "LightPostSmall"]}
+  "j": {t: FloorWood, e: ["Carpet"]}
+  "k": {t: FloorDesert, e: ["BeachBall"]}
+  "l": {t: FloorDesert, e: ["MobCrab"]}
+  "m": {t: FloorDesert, e: ["Bucket"]}
+  "n": {t: FloorDesert, e: ["HydroponicsToolSpade"]}
+  "o": {t: FloorIce}
+rows:
+- "abcaaaada"
+- "aaeaaafaa"
+- "aaaadaeaa"
+- "acaaaaaaa"
+- "gaahacaea"
+- "aaiajkaaa"
+- "aajajaaaa"
+- "alaaamnaa"
+- "aaaaaaaaa"
+- "ooooooooo"

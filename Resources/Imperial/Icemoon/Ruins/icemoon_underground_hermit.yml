@@ -1,0 +1,54 @@
+# Сконвертировано из icemoon_underground_hermit.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 16
+height: 16
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: Plating, e: ["WallRockSnow"]}
+  "c": {t: Plating, e: ["WallWood"]}
+  "d": {t: FloorGrass, e: ["HydroponicsTrayEmpty"]}
+  "e": {t: FloorGrass}
+  "f": {t: FloorGrass, e: ["Lantern"]}
+  "g": {t: Plating}
+  "h": {t: Plating, e: ["TableWood"]}
+  "i": {t: Plating, e: ["Paper"]}
+  "j": {t: Plating, e: ["Shovel"]}
+  "k": {t: Plating, e: ["ToolboxEmergencyFilled"]}
+  "l": {t: Plating, e: ["WallSolid"]}
+  "m": {t: Plating, e: ["Bucket"]}
+  "n": {t: FloorGrass, e: ["#Bushb3"]}
+  "o": {t: FloorGrass, e: ["Pickaxe", "TableWood", "CombatKnife"]}
+  "p": {t: Plating, e: ["SinkWide"]}
+  "q": {t: FloorGrass, e: ["HydroponicsToolMiniHoe"]}
+  "r": {t: FloorGrass, e: ["MedkitFilled", "OreBag", "TableWood"]}
+  "s": {t: FloorWood, e: ["ComfyChair"]}
+  "t": {t: FloorWood, e: ["Bonfire"]}
+  "u": {t: FloorWood}
+  "v": {t: FloorWood, e: ["ClothingOuterWinterCoat"]}
+  "w": {t: FloorGrass, e: ["EmergencyOxygenTankFilled"]}
+  "x": {t: FloorIce}
+  "y": {t: FloorWood, e: ["ImperialIcemoonSpawnHermit"]}
+  "z": {t: FloorWood, e: ["ChairWood"]}
+  "A": {t: FloorGrass, e: ["OxygenCanister"]}
+  "B": {t: FloorWood, e: ["WeaponLaserGun", "TableWood", "Lantern"]}
+  "C": {t: FloorGrass, e: ["AlwaysPoweredWallLight@-90"]}
+  "D": {t: FloorIce, e: ["Barricade"]}
+  "E": {t: FloorWood, e: ["WoodDoor"]}
+  "F": {t: FloorIce, e: ["Lantern"]}
+rows:
+- "aaaaabbbbbbaaaaa"
+- "aaaabbbbcbbbbaaa"
+- "aaabbbbdddbbbbaa"
+- "aabbbbdeefbbbbaa"
+- "abbbbghieedbbbba"
+- "abbbbgjklmnobbba"
+- "abbbbccgpgqrbbba"
+- "abbbbcstugecbbba"
+- "abbbbcvuugwbbbxa"
+- "abbbxcyuzcAbbbxa"
+- "abbbxcuuBcCbbbxa"
+- "abbbDccEccbbbbxx"
+- "abbbxxxxxDbbxxxx"
+- "axbbxxxxxxxxxxxa"
+- "aabbxxxxxxxxxxxa"
+- "aabbxxDxFxxxxxxa"

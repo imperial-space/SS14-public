@@ -1,0 +1,19 @@
+- files: ["demon_attack1.ogg", "demon_dies.ogg", "gravhit.ogg", "bamf.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/effects)"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["sonic_jackhammer.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/items/weapons)"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["splort.ogg", "sizzle1.ogg", "ratvar_attack.ogg", "card_slide.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/misc, sound/effects, sound/machines)"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["bdm_boss.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/music/boss/bdm_boss.ogg)"
+  source: "https://github.com/tgstation/tgstation"

@@ -113,6 +113,14 @@ public sealed class SupermatterGasSystem : EntitySystem
             }
         }
 
+        // Всплеск суперматерии (мелкие события TG) усиливает излучение, молнии и события.
+        if (gasComp.Comp.SurgeMultiplier > 1f)
+        {
+            gasComp.Comp.RuntimeRadiationMultiplier *= gasComp.Comp.SurgeMultiplier;
+            gasComp.Comp.RuntimeLightningMultiplier *= gasComp.Comp.SurgeMultiplier;
+            gasComp.Comp.RuntimeEventSpeedMultiplier *= gasComp.Comp.SurgeMultiplier;
+        }
+
         if (!TryComp(integrity, out RadiationSourceComponent? radiation))
             return;
 

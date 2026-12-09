@@ -1,0 +1,270 @@
+# Библиотека TG: code/modules/library.
+
+# --- Книги ---
+
+- type: entity
+  parent: BookBase
+  id: ImperialLibraryBookPrinted
+  name: книга
+  description: Книга из библиотеки станции.
+  components:
+  - type: ImperialLibraryBook
+  - type: RandomSprite
+    available:
+    - cover:
+        cover_base: Sixteen
+        cover_old: Sixteen
+        cover_strong: Sixteen
+      decor:
+        decor_wingette: Sixteen
+        decor_bottom: Sixteen
+        decor_middle: Sixteen
+        decor_spine: Sixteen
+        decor_diagonal: Sixteen
+
+- type: entity
+  parent: ImperialLibraryBookPrinted
+  id: ImperialLibraryBookRandom
+  suffix: Случайная из архива
+  components:
+  - type: ImperialLibraryBook
+    random: true
+
+# --- Шкафы со случайными книгами ---
+
+- type: entity
+  parent: Bookshelf
+  id: ImperialBookcaseRandom
+  suffix: Книги из архива
+  components:
+  - type: ImperialRandomBookcase
+
+- type: entity
+  parent: Bookshelf
+  id: ImperialBookcaseFiction
+  name: книжный шкаф (художественная литература)
+  components:
+  - type: ImperialRandomBookcase
+    category: Fiction
+
+- type: entity
+  parent: Bookshelf
+  id: ImperialBookcaseNonFiction
+  name: книжный шкаф (научно-популярное)
+  components:
+  - type: ImperialRandomBookcase
+    category: Non-Fiction
+
+- type: entity
+  parent: Bookshelf
+  id: ImperialBookcaseReligion
+  name: книжный шкаф (религия)
+  components:
+  - type: ImperialRandomBookcase
+    category: Religion
+
+- type: entity
+  parent: Bookshelf
+  id: ImperialBookcaseAdult
+  name: книжный шкаф (для взрослых)
+  components:
+  - type: ImperialRandomBookcase
+    category: Adult
+
+- type: entity
+  parent: Bookshelf
+  id: ImperialBookcaseReference
+  name: книжный шкаф (справочники)
+  components:
+  - type: ImperialRandomBookcase
+    category: Reference
+    manualChance: 0.2
+
+# --- Консоли ---
+
+- type: entity
+  parent: BaseComputer
+  id: ImperialLibraryVisitorConsole
+  name: консоль посетителя библиотеки
+  description: Взятые книги ДОЛЖНЫ возвращаться вовремя. Поиск по архиву книг станции.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      sprite: Imperial/Library/computer.rsi
+      state: oldcomp
+    - map: [ "computerLayerScreen" ]
+      sprite: Imperial/Library/computer.rsi
+      state: library
+    - map: [ "computerLayerKeys" ]
+      sprite: Imperial/Library/computer.rsi
+      state: oldcomp
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ImperialLibraryVisitorConsole
+  - type: ActivatableUI
+    key: enum.ImperialLibraryUiKey.Visitor
+  - type: UserInterface
+    interfaces:
+      enum.ImperialLibraryUiKey.Visitor:
+        type: ImperialLibraryVisitorBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ImperialLibraryVisitorConsoleBoard
+
+- type: entity
+  parent: ImperialLibraryVisitorConsole
+  id: ImperialLibraryConsole
+  name: консоль учёта книг
+  description: Командный пункт библиотекаря. Инвентарь, выдача, архив, загрузка и печать книг.
+  components:
+  - type: ImperialLibraryConsole
+  - type: ActivatableUI
+    key: enum.ImperialLibraryUiKey.Console
+  - type: UserInterface
+    interfaces:
+      enum.ImperialLibraryUiKey.Console:
+        type: ImperialLibraryConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ImperialLibraryConsoleBoard
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ImperialLibraryVisitorConsoleBoard
+  name: плата консоли посетителя библиотеки
+  components:
+  - type: ComputerBoard
+    prototype: ImperialLibraryVisitorConsole
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ImperialLibraryConsoleBoard
+  name: плата консоли учёта книг
+  components:
+  - type: ComputerBoard
+    prototype: ImperialLibraryConsole
+
+# --- Сканер книг и переплётчик ---
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: ImperialLibraryScanner
+  name: управляющий интерфейс сканера
+  description: Промышленный сканер книг. Идеально! Вставьте книгу, отсканируйте её и загрузите с консоли учёта книг.
+  components:
+  - type: Sprite
+    sprite: Imperial/Library/library.rsi
+    state: bigscanner
+  - type: ImperialLibraryScanner
+  - type: ActivatableUI
+    key: enum.ImperialLibraryUiKey.Scanner
+  - type: UserInterface
+    interfaces:
+      enum.ImperialLibraryUiKey.Scanner:
+        type: ImperialLibraryScannerBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      book: !type:ContainerSlot
+  - type: Machine
+    board: ImperialLibraryScannerBoard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: ImperialLibraryScannerBoard
+  name: плата сканера книг
+  components:
+  - type: MachineBoard
+    prototype: ImperialLibraryScanner
+    stackRequirements:
+      Glass: 1
+      Cable: 2
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: ImperialBookBinder
+  name: переплётчик
+  description: Предназначен только для переплёта бумажной продукции. Приложите ID-карту, чтобы стать автором, затем вставьте лист бумаги.
+  components:
+  - type: Sprite
+    sprite: Imperial/Library/library.rsi
+    state: binder
+  - type: ImperialBookBinder
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      paper: !type:ContainerSlot
+  - type: Machine
+    board: ImperialBookBinderBoard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: ImperialBookBinderBoard
+  name: плата переплётчика
+  components:
+  - type: MachineBoard
+    prototype: ImperialBookBinder
+    stackRequirements:
+      Manipulator: 1
+      Cable: 2
+
+# --- Сканер штрихкодов ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialBarcodeScanner
+  name: сканер штрихкодов
+  description: Потрясающий инструмент, если нужно отсканировать штрихкод. Ткните им в консоль учёта книг, чтобы подключить; в руке меняет режим — сдача, выдача, инвентарь.
+  components:
+  - type: Sprite
+    sprite: Imperial/Library/library.rsi
+    state: scanner
+  - type: Item
+    size: Tiny
+  - type: ImperialBarcodeScanner
+  - type: StaticPrice
+    price: 20
+
+# --- Рецепты ---
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ImperialTgRecipeLibraryConsole
+  result: ImperialLibraryConsoleBoard
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ImperialTgRecipeLibraryScanner
+  result: ImperialLibraryScannerBoard
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ImperialTgRecipeBookBinder
+  result: ImperialBookBinderBoard
+
+- type: latheRecipe
+  id: ImperialTgRecipeBarcodeScanner
+  result: ImperialBarcodeScanner
+  completetime: 2
+  materials:
+    Steel: 200
+
+# --- Свёрнутый плакат (/obj/item/poster) ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialLibraryPosterRolled
+  name: свёрнутый плакат
+  description: Официальный плакат «Нанотрейзен» из библиотечного принтера. Повесьте его на стену.
+  components:
+  - type: Sprite
+    sprite: Imperial/Uplink/Badass/posters.rsi
+    state: rolled
+  - type: Item
+    size: Small
+  - type: ImperialRolledPoster

@@ -1,0 +1,9 @@
+- files: ["podwoosh.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/effects)"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["terminal_on.ogg", "terminal_alert.ogg", "terminal_processing.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/machines/terminal)"
+  source: "https://github.com/tgstation/tgstation"

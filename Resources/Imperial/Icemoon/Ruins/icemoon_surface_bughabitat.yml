@@ -1,0 +1,78 @@
+# Сконвертировано из icemoon_surface_bughabitat.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 16
+height: 16
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["WallRock"]}
+  "b": {t: FloorSnow}
+  "c": {t: FloorSnow, e: ["#Rock03"]}
+  "d": {t: Plating, e: ["WallIce"]}
+  "e": {t: Plating, e: ["WallSolid"]}
+  "f": {t: FloorSteel, e: ["RandomSnacks", "MobCockroach", "AlwaysPoweredWallLight"]}
+  "g": {t: FloorSteel, e: ["WindowReinforcedDirectional@90", "MobCockroach"]}
+  "h": {t: FloorGrass}
+  "i": {t: FloorGrass, e: ["WindowReinforcedDirectional@90", "CableApcStack1"]}
+  "j": {t: FloorSnow, e: ["WindowReinforcedDirectional@90"]}
+  "k": {t: FloorPlastic, e: ["BookRandom", "Table"]}
+  "l": {t: FloorPlastic}
+  "m": {t: FloorSnow, e: ["#Rock07"]}
+  "n": {t: FloorSteel, e: ["MobCockroach"]}
+  "o": {t: FloorSteel, e: ["WindowReinforcedDirectional@90"]}
+  "p": {t: FloorGrass, e: ["WindowReinforcedDirectional@90", "RandomSnacks"]}
+  "q": {t: FloorSnow, e: ["WindowReinforcedDirectional@90", "Shovel"]}
+  "r": {t: FloorPlastic, e: ["Table", "MobButterfly"]}
+  "s": {t: FloorSteel, e: ["Pen"]}
+  "t": {t: FloorPlastic, e: ["Windoor@180"]}
+  "u": {t: FloorPlastic, e: ["WindowReinforcedDirectional@180"]}
+  "v": {t: FloorPlastic, e: ["WindowReinforcedDirectional@180", "Biogenerator", "WindowReinforcedDirectional@90"]}
+  "w": {t: FloorPlastic, e: ["Table"]}
+  "x": {t: FloorSteel, e: ["AlwaysPoweredLightSodium@-90"]}
+  "y": {t: FloorPlastic, e: ["SinkWide@90"]}
+  "z": {t: FloorSteel}
+  "A": {t: FloorSteel, e: ["Syringe"]}
+  "B": {t: FloorSteel, e: ["BoxFolderBase"]}
+  "C": {t: FloorPlastic, e: ["Table", "WindowReinforcedDirectional"]}
+  "D": {t: FloorSteel, e: ["WindowReinforcedDirectional"]}
+  "E": {t: FloorSteel, e: ["IngotSilver1"]}
+  "F": {t: FloorSteel, e: ["Windoor@90"]}
+  "G": {t: FloorPlastic, e: ["MobButterfly", "ChairWood@-90"]}
+  "H": {t: FloorPlastic, e: ["Table", "PowerCellRecharger", "AlwaysPoweredLightSodium@180"]}
+  "I": {t: FloorPlastic, e: ["Table", "KitchenMicrowave"]}
+  "J": {t: FloorPlastic, e: ["MobButterfly"]}
+  "K": {t: FloorPlastic, e: ["PortableGeneratorPacman"]}
+  "L": {t: FloorPlastic, e: ["WindowReinforcedDirectional@90", "PortableScrubber"]}
+  "M": {t: FloorPlastic, e: ["ChairWood@-90", "BedsheetSpawner"]}
+  "N": {t: FloorPlastic, e: ["Airlock"]}
+  "O": {t: FloorPlastic, e: ["ClothingOuterCoatLab", "WindowReinforcedDirectional@180"]}
+  "P": {t: FloorSnow, e: ["Airlock", "Barricade"]}
+  "Q": {t: FloorPlastic, e: ["WindowDirectional"]}
+  "R": {t: FloorWood, e: ["CarpetPink"]}
+  "S": {t: FloorWood, e: ["AlwaysPoweredLightSodium@-90", "ClothingOuterWinterCoat", "CarpetPink"]}
+  "T": {t: FloorPlastic, e: ["IngotSilver1", "Syringe"]}
+  "U": {t: FloorPlastic, e: ["VendingMachineSnack"]}
+  "V": {t: FloorPlastic, e: ["AlwaysPoweredLightSodium@-90", "ClosetSteelBase", "FoodCheeseSlice", "PartRodMetal1"]}
+  "W": {t: FloorPlastic, e: ["HydroponicsTrayEmpty"]}
+  "X": {t: Plating, e: ["WallSolid", "ExtinguisherCabinetFilled"]}
+  "Y": {t: FloorPlastic, e: ["FoodPacketChipsTrash"]}
+  "Z": {t: FloorWood, e: ["SpaceHeaterAnchored", "CarpetPink"]}
+  "0": {t: FloorPlastic, e: ["SpaceHeaterAnchored"]}
+  "1": {t: FloorPlastic, e: ["ToiletEmpty@-90", "Plunger", "MobMouse", "AlwaysPoweredSmallLight@180"]}
+  "2": {t: FloorSnow, e: ["Airlock"]}
+  "3": {t: FloorSnow, e: ["StatueVenusRed"]}
+rows:
+- "aaaaaaaaaaaaaaaa"
+- "abbabbaabbbbcaaa"
+- "aadeedeeedeebbba"
+- "aaefghibjkldbmba"
+- "aaenohpbqrsebbba"
+- "aaetututvwxedeba"
+- "aadyzAzzozBlCeaa"
+- "abDlzzzEFzzzGdaa"
+- "aadlHIJKLAzzMdaa"
+- "aaeNeeNeOzzzlPaa"
+- "aadlQRSelzTUVdaa"
+- "aaelwRReWzXeedba"
+- "aaeYQZad0lN1ebba"
+- "aaeedd2ddeedebba"
+- "aabbaaab3bbabbba"
+- "aaaaaaaaaaaaaaaa"

@@ -1,0 +1,661 @@
+# Сантехника TG: code/modules/plumbing. Машины соединяются трубами пяти слоёв и раз в секунду перекачивают по 10 ед.
+# Красные патрубки принимают, синие отдают. Строится сантехническим конструктором (RPLD).
+
+# --- База ---
+
+- type: entity
+  abstract: true
+  id: ImperialPlumbingMachineBase
+  components:
+  - type: Sprite
+    sprite: Imperial/Plumbing/plumbers.rsi
+    drawdepth: Objects
+    layers:
+    - state: tank
+      map: [ "base" ]
+  - type: Appearance
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Anchorable
+  - type: Rotatable
+  - type: ImperialPlumber
+    needsPower: false
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 50
+        canReact: false
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: RCDDeconstructable
+    cost: 5
+    delay: 2
+    fx: EffectRCDDeconstruct2
+  - type: UserInterface
+    interfaces:
+      enum.ImperialPlumbingUiKey.Key:
+        type: ImperialPlumbingBoundUserInterface
+  - type: ActivatableUI
+    key: enum.ImperialPlumbingUiKey.Key
+    requireActiveHand: false
+
+# Машины, через которые можно пройти (pass_flags_self PASSMACHINE, density = FALSE).
+- type: entity
+  abstract: true
+  parent: ImperialPlumbingMachineBase
+  id: ImperialPlumbingMachineSmallBase
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+# Машины с обработкой: без питания не работают (is_operational).
+- type: entity
+  abstract: true
+  parent: ImperialPlumbingMachineBase
+  id: ImperialPlumbingPoweredBase
+  components:
+  - type: ImperialPlumber
+    needsPower: true
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: ExtensionCableReceiver
+
+# --- Трубы ---
+
+- type: entity
+  abstract: true
+  id: ImperialDuctBase
+  name: жидкостная труба
+  description: Труба для перекачки реагентов между машинами. Соединяется с соседними трубами своего слоя.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Imperial/Plumbing/ducts.rsi
+    drawdepth: ThinPipe
+    layers:
+    - state: nduct
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+  - type: SubFloorHide
+  - type: RCDDeconstructable
+    cost: 1
+    delay: 1
+    fx: EffectRCDDeconstruct2
+  - type: ImperialDuct
+
+- type: entity
+  parent: ImperialDuctBase
+  id: ImperialDuct1
+  suffix: слой 1
+  components:
+  - type: ImperialDuct
+    layer: 1
+
+- type: entity
+  parent: ImperialDuctBase
+  id: ImperialDuct2
+  suffix: слой 2
+  components:
+  - type: ImperialDuct
+    layer: 2
+
+- type: entity
+  parent: ImperialDuctBase
+  id: ImperialDuct3
+  suffix: слой 3
+  components:
+  - type: ImperialDuct
+    layer: 3
+
+- type: entity
+  parent: ImperialDuctBase
+  id: ImperialDuct4
+  suffix: слой 4
+  components:
+  - type: ImperialDuct
+    layer: 4
+
+- type: entity
+  parent: ImperialDuctBase
+  id: ImperialDuct5
+  suffix: слой 5
+  components:
+  - type: ImperialDuct
+    layer: 5
+
+# --- Простые машины ---
+
+# plumbing/input: заливается вручную, отдаёт в трубы.
+- type: entity
+  parent: ImperialPlumbingMachineSmallBase
+  id: ImperialPlumbingInput
+  name: входной шлюз
+  description: Можно наполнить реагентами вручную из ёмкостей.
+  components:
+  - type: Sprite
+    layers:
+    - state: pipe_input
+      map: [ "base" ]
+  - type: ImperialPlumber
+    supply: [ South ]
+  - type: RefillableSolution
+    solution: plumbing
+
+# plumbing/output: берёт из труб, из него наливают в ёмкости.
+- type: entity
+  parent: ImperialPlumbingMachineSmallBase
+  id: ImperialPlumbingOutput
+  name: выходной шлюз
+  description: Ручной выход системы трубопровода — отсюда реагенты набирают прямо в ёмкости.
+  components:
+  - type: Sprite
+    layers:
+    - state: pipe_output
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ South ]
+    distinctCap: 5
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 50
+        canReact: true
+  - type: DrainableSolution
+    solution: plumbing
+
+- type: entity
+  parent: ImperialPlumbingOutput
+  id: ImperialPlumbingTap
+  name: питьевой кран
+  description: Ручной выход системы трубопровода — отсюда напитки наливают прямо в стаканы.
+  components:
+  - type: Sprite
+    layers:
+    - state: tap_output
+      map: [ "base" ]
+
+# plumbing/tank
+- type: entity
+  parent: ImperialPlumbingMachineBase
+  id: ImperialPlumbingTank
+  name: химический бак
+  description: Огромный бак для хранения реагентов.
+  components:
+  - type: Sprite
+    layers:
+    - state: tank
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ West ]
+    supply: [ East ]
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 400
+        canReact: false
+
+# plumbing/layer_manifold: переходит со слоя на слой.
+- type: entity
+  parent: ImperialPlumbingMachineSmallBase
+  id: ImperialPlumbingManifold
+  name: многослойный коллектор
+  description: Соединяет трубы всех слоёв — принимает сверху, отдаёт снизу.
+  components:
+  - type: Sprite
+    drawdepth: ThinPipe
+    layers:
+    - state: manifold
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ North ]
+    supply: [ South ]
+    allLayers: true
+
+# plumbing/sender и receiver
+- type: entity
+  parent: ImperialPlumbingMachineSmallBase
+  id: ImperialPlumbingSender
+  name: химический маяк
+  description: Блюспейс-якорь для химикатов. Не требует питания. Свяжите мультитулом с химическим приёмником, чтобы начать отправку.
+  components:
+  - type: Sprite
+    layers:
+    - state: beacon_idle
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ South ]
+  - type: ImperialPlumbingSender
+
+- type: entity
+  parent: ImperialPlumbingMachineBase
+  id: ImperialPlumbingReceiver
+  name: химический приёмник
+  description: Принимает химикаты от связанных химических маяков. Мультитулом можно запомнить его для связи.
+  components:
+  - type: Sprite
+    layers:
+    - state: recipient
+      map: [ "base" ]
+  - type: ImperialPlumber
+    supply: [ South ]
+  - type: ImperialPlumbingReceiver
+
+# --- Машины ---
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingAcclimator
+  name: химический терморегулятор
+  description: Эффективный охладитель и нагреватель — для идеальной температуры душа или нелегальной химфабрики.
+  components:
+  - type: Sprite
+    layers:
+    - state: acclimator
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ West ]
+    supply: [ East ]
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 200
+        canReact: false
+  - type: ImperialPlumbingAcclimator
+
+- type: entity
+  parent: ImperialPlumbingMachineSmallBase
+  id: ImperialPlumbingFilter
+  name: химический фильтр
+  description: Отбирает выбранные реагенты влево или вправо (со стороны входа), остальное идёт прямо.
+  components:
+  - type: Sprite
+    layers:
+    - state: filter
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ North ]
+    supply: [ South, East, West ]
+  - type: ImperialPlumbingFilter
+
+- type: entity
+  parent: ImperialPlumbingMachineSmallBase
+  id: ImperialPlumbingSplitter
+  name: химический разделитель
+  description: Делит поток на три направления в заданных пропорциях.
+  components:
+  - type: Sprite
+    layers:
+    - state: splitter
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ North ]
+    supply: [ South, East, West ]
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 100
+        canReact: false
+  - type: ImperialPlumbingSplitter
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingDisposer
+  name: химический утилизатор
+  description: Расщепляет и уничтожает химикаты.
+  components:
+  - type: Sprite
+    layers:
+    - state: disposal
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ South ]
+  - type: ImperialPlumbingDisposer
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingSynthesizer
+  name: химический синтезатор
+  description: Производит один выбранный реагент. Лучше всего работает вместе с другими синтезаторами, терморегуляторами и фильтрами.
+  components:
+  - type: Sprite
+    layers:
+    - state: synthesizer
+      map: [ "base" ]
+    - state: synthesizer_overlay
+      map: [ "overlay" ]
+  - type: ImperialPlumber
+    supply: [ South ]
+  - type: ImperialPlumbingSynthesizer
+    reagents:
+    - Aluminium
+    - Bromine
+    - Carbon
+    - Chlorine
+    - Copper
+    - Ethanol
+    - Fluorine
+    - Hydrogen
+    - Iodine
+    - Iron
+    - Lithium
+    - Mercury
+    - Nitrogen
+    - Oxygen
+    - Phosphorus
+    - Potassium
+    - Radium
+    - Silicon
+    - Sodium
+    - Plasma
+    - Sugar
+    - Sulfur
+    - SulfuricAcid
+    - Water
+    - WeldingFuel
+
+- type: entity
+  parent: ImperialPlumbingSynthesizer
+  id: ImperialPlumbingSynthesizerSoda
+  name: синтезатор газировки
+  description: Производит один выбранный напиток.
+  components:
+  - type: Sprite
+    layers:
+    - state: synthesizer_soda
+      map: [ "base" ]
+    - state: synthesizer_soda_overlay
+      map: [ "overlay" ]
+  - type: ImperialPlumbingSynthesizer
+    reagents:
+    - Coffee
+    - Cola
+    - Cream
+    - DrGibb
+    - Grenadine
+    - Ice
+    - IcedTea
+    - JuiceLemon
+    - LemonLime
+    - JuiceLime
+    - Menthol
+    - JuiceOrange
+    - JuicePineapple
+    - SpaceMountainWind
+    - SodaWater
+    - SpaceUp
+    - Sugar
+    - Tea
+    - JuiceTomato
+    - TonicWater
+    - Water
+
+- type: entity
+  parent: ImperialPlumbingSynthesizer
+  id: ImperialPlumbingSynthesizerBeer
+  name: синтезатор пива
+  description: Производит один выбранный алкогольный напиток.
+  components:
+  - type: Sprite
+    layers:
+    - state: synthesizer_booze
+      map: [ "base" ]
+    - state: synthesizer_booze_overlay
+      map: [ "overlay" ]
+  - type: ImperialPlumbingSynthesizer
+    reagents:
+    - Absinthe
+    - Ale
+    - Applejack
+    - Beer
+    - Cognac
+    - CoconutRum
+    - BlueCuracao
+    - Gin
+    - CoffeeLiqueur
+    - MaltLiquor
+    - Rum
+    - Sake
+    - Tequila
+    - Vermouth
+    - Vodka
+    - Whiskey
+    - Wine
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingReactionChamber
+  name: реакционная камера
+  description: Держит химикаты раздельно, пока не будут выполнены заданные условия, затем смешивает при нужной температуре.
+  components:
+  - type: Sprite
+    layers:
+    - state: reaction_chamber
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ North ]
+    supply: [ South ]
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 200
+        canReact: false
+  - type: ImperialPlumbingReactionChamber
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingPillPress
+  name: химический пресс
+  description: Пресс, который делает таблетки и бутылочки.
+  components:
+  - type: Sprite
+    layers:
+    - state: pill_press
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ South ]
+    distinctCap: 3
+  - type: ImperialPlumbingPillPress
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingBottler
+  name: химический разливщик
+  description: Наливает реагенты в ёмкости позади себя. Наполненные выставляет вперёд, неподходящие — вбок.
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    layers:
+    - state: bottler
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ South ]
+    distinctCap: 3
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 100
+        canReact: false
+  - type: ImperialPlumbingBottler
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingGrinder
+  name: химический измельчитель
+  description: Перемалывает или выжимает всё, что в него положить.
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    layers:
+    - state: grinder_chemical
+      map: [ "base" ]
+  - type: ImperialPlumber
+    supply: [ South ]
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 400
+        canReact: false
+  - type: ImperialPlumbingGrinder
+
+- type: entity
+  parent: ImperialPlumbingPoweredBase
+  id: ImperialPlumbingFermenter
+  name: химический ферментер
+  description: Превращает урожай в разные виды выпивки.
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    layers:
+    - state: fermenter
+      map: [ "base" ]
+  - type: ImperialPlumber
+    supply: [ South ]
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 400
+        canReact: false
+  - type: ImperialPlumbingFermenter
+    distill:
+      wheat: Beer
+      oat: Ale
+      potato: Vodka
+      rice: Sake
+      sugarcane: Rum
+      corn: Whiskey
+      grape: Wine
+      watermelon: Wine
+      berries: Gin
+      apple: Applejack
+
+- type: entity
+  parent: ImperialPlumbingMachineSmallBase
+  id: ImperialPlumbingBuffer
+  name: автоматический буфер
+  description: Бак, который копит реагенты и отдаёт их только когда готовы все соседние буферы.
+  components:
+  - type: Sprite
+    layers:
+    - state: buffer
+      map: [ "base" ]
+  - type: ImperialPlumber
+    demand: [ West ]
+    supply: [ East ]
+  - type: SolutionContainerManager
+    solutions:
+      plumbing:
+        maxVol: 200
+        canReact: false
+  - type: ImperialPlumbingBuffer
+
+# --- Конструктор ---
+
+# /obj/item/construction/plumbing (RPLD)
+- type: entity
+  parent: BaseItem
+  id: ImperialPlumbingConstructor
+  name: сантехнический конструктор
+  description: Строит трубы и машины химической сантехники прямо на месте. Работает на сжатой материи.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vending/Extras/plumbconstructor.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: RCD
+    availablePrototypes:
+    - ImperialRcdDuct1
+    - ImperialRcdDuct2
+    - ImperialRcdDuct3
+    - ImperialRcdDuct4
+    - ImperialRcdDuct5
+    - ImperialRcdPlumbingManifold
+    - ImperialRcdPlumbingInput
+    - ImperialRcdPlumbingOutput
+    - ImperialRcdPlumbingTank
+    - ImperialRcdPlumbingAcclimator
+    - ImperialRcdPlumbingFilter
+    - ImperialRcdPlumbingSplitter
+    - ImperialRcdPlumbingDisposer
+    - ImperialRcdPlumbingSynthesizer
+    - ImperialRcdPlumbingReactionChamber
+    - ImperialRcdPlumbingPillPress
+    - ImperialRcdPlumbingBottler
+    - ImperialRcdPlumbingGrinder
+    - ImperialRcdPlumbingFermenter
+    - ImperialRcdPlumbingBuffer
+    - ImperialRcdPlumbingSender
+    - ImperialRcdPlumbingReceiver
+    - Deconstruct
+  - type: LimitedCharges
+    maxCharges: 100
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 1500
+      Glass: 750
+      Plastic: 50
+  - type: StaticPrice
+    price: 150
+  - type: UserInterface
+    interfaces:
+      enum.RcdUiKey.Key:
+        type: RCDMenuBoundUserInterface
+  - type: ActivatableUI
+    key: enum.RcdUiKey.Key
+
+- type: latheRecipe
+  id: ImperialTgRecipePlumbingConstructor
+  result: ImperialPlumbingConstructor
+  completetime: 4
+  materials:
+    Steel: 1500
+    Glass: 750
+    Plastic: 50
+
+- type: latheRecipe
+  id: ImperialTgRecipePlumbingConstructorService
+  result: ImperialServiceConstructor
+  completetime: 4
+  materials:
+    Steel: 1500
+    Glass: 750
+    Plastic: 50

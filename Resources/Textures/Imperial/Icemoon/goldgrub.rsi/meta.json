@@ -1,0 +1,18 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/mob/simple/lavaland/lavaland_monsters_wide.dmi)",
+    "size":  {
+                 "x":  54,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "goldgrub",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "goldgrub_dead"
+                   }
+               ]
+}

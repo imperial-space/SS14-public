@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation/BandaStation (mining_organs.dmi)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "legion_core",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "legion_core_stable",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.6
+        ]
+      ]
+    },
+    {
+      "name": "legion_core_decayed"
+    },
+    {
+      "name": "lobster_gland",
+      "delays": [
+        [
+          0.2,
+          0.1,
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lobster_gland_stable",
+      "delays": [
+        [
+          0.8,
+          0.1,
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lobster_gland_decayed"
+    }
+  ]
+}

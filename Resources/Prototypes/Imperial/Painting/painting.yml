@@ -1,0 +1,431 @@
+# Живопись TG: code/modules/art/paintings.dm.
+
+# --- Холсты ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialCanvas
+  name: холст
+  description: Изобразите на этом холсте свою душу! Рисуйте палитрой, мелками или ручкой, стирайте мылом или тряпкой.
+  components:
+  - type: Sprite
+    sprite: Imperial/Painting/artstuff.rsi
+    offset: 0.34375, 0.3125
+    layers:
+    - state: 11x11
+    - state: 11x11wip
+      map: [ "enum.ImperialPaintingVisualLayers.Wip" ]
+      visible: false
+  - type: Item
+    size: Normal
+  - type: ImperialCanvas
+    width: 11
+    height: 11
+    sizeState: 11x11
+    framedOffset: 11, 10
+    pixelsPerUnit: 9
+  - type: UserInterface
+    interfaces:
+      enum.ImperialCanvasUiKey.Key:
+        type: ImperialCanvasBoundUserInterface
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: ImperialCanvas
+  id: ImperialCanvas19x19
+  name: холст (19x19)
+  components:
+  - type: Sprite
+    offset: 0.21875, 0.21875
+    layers:
+    - state: 19x19
+    - state: 19x19wip
+      map: [ "enum.ImperialPaintingVisualLayers.Wip" ]
+      visible: false
+  - type: ImperialCanvas
+    width: 19
+    height: 19
+    sizeState: 19x19
+    framedOffset: 7, 7
+
+- type: entity
+  parent: ImperialCanvas
+  id: ImperialCanvas23x19
+  name: холст (23x19)
+  components:
+  - type: Sprite
+    offset: 0.15625, 0.21875
+    layers:
+    - state: 23x19
+    - state: 23x19wip
+      map: [ "enum.ImperialPaintingVisualLayers.Wip" ]
+      visible: false
+  - type: ImperialCanvas
+    width: 23
+    height: 19
+    sizeState: 23x19
+    framedOffset: 5, 7
+    pixelsPerUnit: 8
+
+- type: entity
+  parent: ImperialCanvas
+  id: ImperialCanvas23x23
+  name: холст (23x23)
+  components:
+  - type: Sprite
+    offset: 0.15625, 0.15625
+    layers:
+    - state: 23x23
+    - state: 23x23wip
+      map: [ "enum.ImperialPaintingVisualLayers.Wip" ]
+      visible: false
+  - type: ImperialCanvas
+    width: 23
+    height: 23
+    sizeState: 23x23
+    framedOffset: 5, 5
+    pixelsPerUnit: 8
+
+- type: entity
+  parent: ImperialCanvas
+  id: ImperialCanvas24x24
+  name: холст (24x24) (стандарт ИИ)
+  description: Едва влезает в обычную рамку. Повешенную картину такого размера ИИ может вывести на свой экран.
+  components:
+  - type: Sprite
+    offset: 0.125, 0.125
+    layers:
+    - state: 24x24
+    - state: 24x24wip
+      map: [ "enum.ImperialPaintingVisualLayers.Wip" ]
+      visible: false
+  - type: ImperialCanvas
+    width: 24
+    height: 24
+    sizeState: 24x24
+    framedOffset: 4, 4
+    pixelsPerUnit: 8
+
+- type: entity
+  parent: ImperialCanvas
+  id: ImperialCanvas36x24
+  name: холст (36x24)
+  description: Очень большой холст для вашей души. Чтобы повесить его на стену, нужна большая рамка.
+  components:
+  - type: Sprite
+    sprite: Imperial/Painting/artstuff_large.rsi
+    offset: 0.375, 0.625
+    layers:
+    - state: 36x24
+    - state: 36x24wip
+      map: [ "enum.ImperialPaintingVisualLayers.Wip" ]
+      visible: false
+  - type: Item
+    size: Huge
+  - type: ImperialCanvas
+    width: 36
+    height: 24
+    sizeState: 36x24
+    large: true
+    framedOffset: 14, 4
+    pixelsPerUnit: 7
+  - type: StaticPrice
+    price: 62
+
+- type: entity
+  parent: ImperialCanvas36x24
+  id: ImperialCanvas45x27
+  name: холст (45x27)
+  description: Самый большой холст на космическом рынке. Чтобы повесить его на стену, нужна большая рамка.
+  components:
+  - type: Sprite
+    offset: 0.25, 0.5625
+    layers:
+    - state: 45x27
+    - state: 45x27wip
+      map: [ "enum.ImperialPaintingVisualLayers.Wip" ]
+      visible: false
+  - type: ImperialCanvas
+    width: 45
+    height: 27
+    sizeState: 45x27
+    large: true
+    framedOffset: 9, 4
+    pixelsPerUnit: 6
+  - type: StaticPrice
+    price: 87
+
+# --- Палитра ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialPaintPalette
+  name: палитра
+  description: Кисть в комплекте. Цвет выбирается прямо в окне холста, на палитре помещается до 14 цветов.
+  components:
+  - type: Sprite
+    sprite: Imperial/Painting/artstuff.rsi
+    state: palette
+  - type: Item
+    size: Tiny
+    sprite: Imperial/Painting/artstuff.rsi
+  - type: ImperialPaintPalette
+  - type: StaticPrice
+    price: 25
+
+# --- Мольберт ---
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: ImperialEasel
+  name: мольберт
+  description: Только для лучших произведений искусства! Поставьте на него холст.
+  components:
+  - type: Sprite
+    sprite: Imperial/Painting/artstuff.rsi
+    state: easel
+    drawdepth: Objects
+  - type: ImperialEasel
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.4,0.25,0.4"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 4
+  - type: Construction
+    graph: ImperialPaintingCraft
+    node: easel
+  - type: StaticPrice
+    price: 30
+
+# --- Рамки ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialPaintingFrameItem
+  name: рамка для картины
+  description: Идеальная витрина для воспоминаний о ваших смертельных ловушках. Вешается на стену.
+  components:
+  - type: Sprite
+    sprite: Imperial/Painting/frames.rsi
+    state: frame-empty
+  - type: Item
+    size: Normal
+  - type: ImperialPaintingFrameItem
+    frame: ImperialPaintingFrame
+  - type: Construction
+    graph: ImperialPaintingCraft
+    node: frame
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: ImperialPaintingFrameItem
+  id: ImperialPaintingFrameLargeItem
+  name: большая рамка для картины
+  description: Для больших холстов. Справа от стены, на которую её вешают, должна быть ещё одна стена.
+  components:
+  - type: Sprite
+    state: frame-large-empty
+  - type: Item
+    size: Large
+  - type: ImperialPaintingFrameItem
+    frame: ImperialPaintingFrameLarge
+    large: true
+  - type: Construction
+    graph: ImperialPaintingCraft
+    node: frameLarge
+  - type: StaticPrice
+    price: 62
+
+- type: entity
+  id: ImperialPaintingFrame
+  name: картина
+  description: Искусство или «искусство»? Решать вам.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    sprite: Imperial/Painting/frames.rsi
+    drawdepth: WallMountedItems
+    noRot: true
+    layers:
+    - state: frame-empty
+      map: [ "enum.ImperialPaintingVisualLayers.Empty" ]
+  - type: ImperialPaintingFrame
+  - type: ContainerContainer
+    containers:
+      canvas: !type:ContainerSlot
+  - type: UserInterface
+    interfaces:
+      enum.ImperialCanvasUiKey.Key:
+        type: ImperialCanvasBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: ImperialPaintingFrame
+  id: ImperialPaintingFrameLarge
+  name: большая картина
+  components:
+  - type: Sprite
+    layers:
+    - state: frame-large-empty
+      map: [ "enum.ImperialPaintingVisualLayers.Empty" ]
+  - type: ImperialPaintingFrame
+    large: true
+    itemPrototype: ImperialPaintingFrameLargeItem
+
+# Рамки галереи для маппинга: картины из них уходят в архив и возвращаются в следующих сменах.
+
+- type: entity
+  parent: ImperialPaintingFrame
+  id: ImperialPaintingFrameLibrary
+  name: стенд публичной выставки
+  description: Для картин, которые повесил кто угодно.
+  components:
+  - type: ImperialPaintingFrame
+    persistenceId: library
+    descriptionWithCanvas: imperial-painting-desc-library
+
+- type: entity
+  parent: ImperialPaintingFrame
+  id: ImperialPaintingFrameLibrarySecure
+  name: стенд кураторской выставки
+  description: Для шедевров, отобранных куратором лично.
+  components:
+  - type: ImperialPaintingFrame
+    persistenceId: library_secure
+    descriptionWithCanvas: imperial-painting-desc-library-secure
+
+- type: entity
+  parent: ImperialPaintingFrame
+  id: ImperialPaintingFrameLibraryPrivate
+  name: стенд закрытой выставки
+  description: Для слишком подрывных или незаконных работ, чтобы показывать их кому-то, кроме кураторов.
+  components:
+  - type: ImperialPaintingFrame
+    persistenceId: library_private
+    descriptionWithCanvas: imperial-painting-desc-library-private
+
+- type: entity
+  parent: ImperialPaintingFrameLarge
+  id: ImperialPaintingFrameLargeLibrary
+  name: стенд большой выставки
+  description: Для громоздких работ, отобранных куратором.
+  components:
+  - type: ImperialPaintingFrame
+    large: true
+    itemPrototype: ImperialPaintingFrameLargeItem
+    persistenceId: library_large
+    descriptionWithCanvas: imperial-painting-desc-library-large
+
+- type: entity
+  parent: ImperialPaintingFrameLarge
+  id: ImperialPaintingFrameLargeLibraryPrivate
+  name: стенд большой закрытой выставки
+  description: Для композиций, которые не стоит показывать ни в гостиной, ни народу.
+  components:
+  - type: ImperialPaintingFrame
+    large: true
+    itemPrototype: ImperialPaintingFrameLargeItem
+    persistenceId: library_large_private
+    descriptionWithCanvas: imperial-painting-desc-library-large-private
+
+# --- Крафт ---
+
+- type: constructionGraph
+  id: ImperialPaintingCraft
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: easel
+      steps:
+      - material: WoodPlank
+        amount: 5
+        doAfter: 3
+    - to: frame
+      steps:
+      - material: WoodPlank
+        amount: 1
+        doAfter: 1
+    - to: frameLarge
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+  - node: easel
+    entity: ImperialEasel
+  - node: frame
+    entity: ImperialPaintingFrameItem
+  - node: frameLarge
+    entity: ImperialPaintingFrameLargeItem
+
+- type: construction
+  id: ImperialEasel
+  graph: ImperialPaintingCraft
+  startNode: start
+  targetNode: easel
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialPaintingFrameItem
+  graph: ImperialPaintingCraft
+  startNode: start
+  targetNode: frame
+  category: construction-category-misc
+  objectType: Item
+
+- type: construction
+  id: ImperialPaintingFrameLargeItem
+  graph: ImperialPaintingCraft
+  startNode: start
+  targetNode: frameLarge
+  category: construction-category-misc
+  objectType: Item

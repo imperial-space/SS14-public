@@ -1,0 +1,12 @@
+# Сконвертировано из icemoon_underground_ore_vent.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 3
+height: 3
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: FloorIce}
+  "c": {t: FloorIce, e: ["ImperialIcemoonOreVentLower"]}
+rows:
+- "aba"
+- "bcb"
+- "aba"

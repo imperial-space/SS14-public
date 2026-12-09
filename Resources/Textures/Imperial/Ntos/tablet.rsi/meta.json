@@ -1,0 +1,69 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation at https://github.com/tgstation/tgstation",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "pda_base"
+                   },
+                   {
+                       "name":  "pda_screen_borders"
+                   },
+                   {
+                       "name":  "menu"
+                   },
+                   {
+                       "name":  "generic"
+                   },
+                   {
+                       "name":  "arcade",
+                       "delays":  [
+                                      [
+                                          0.2,
+                                          0.4
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "alert-green",
+                       "delays":  [
+                                      [
+                                          0.5,
+                                          0.5,
+                                          0.5,
+                                          0.5
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "smmon_1",
+                       "delays":  [
+                                      [
+                                          1,
+                                          0.5,
+                                          1,
+                                          0.5
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "robot",
+                       "delays":  [
+                                      [
+                                          0.5,
+                                          1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "crew"
+                   },
+                   {
+                       "name":  "light_overlay"
+                   }
+               ]
+}

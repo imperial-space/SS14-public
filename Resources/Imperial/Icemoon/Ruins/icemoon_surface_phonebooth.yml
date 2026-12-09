@@ -1,0 +1,22 @@
+# Сконвертировано из icemoon_surface_phonebooth.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 3
+height: 6
+keyLength: 1
+legend:
+  "a": {t: FloorIce}
+  "b": {t: Plating, e: ["WallIce"]}
+  "c": {t: Plating, e: ["VendingMachineCoffee", "WindowReinforcedDirectional@90"]}
+  "d": {t: FloorDarkMono, e: ["Holopad"]}
+  "e": {t: Plating, e: ["WindowReinforcedDirectional@-90", "AlwaysPoweredSmallLight"]}
+  "f": {t: Plating, e: ["VendingMachineCigs", "WindowReinforcedDirectional@90"]}
+  "g": {t: FloorDarkMono}
+  "h": {t: Plating, e: ["WindowReinforcedDirectional@-90"]}
+  "i": {t: FloorDarkMono, e: ["Windoor@180", "Windoor"]}
+  "j": {t: PlatingSnow}
+rows:
+- "aaa"
+- "bbb"
+- "cde"
+- "fgh"
+- "bib"
+- "jjj"

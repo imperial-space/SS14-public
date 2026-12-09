@@ -1,0 +1,331 @@
+# Экспедиционные дроны TG: code/modules/explorer_drone.
+# Антенны сканера находят места в дальнем космосе, консоль сканеров их изучает,
+# дрон с площадки запуска летает туда, исследует события и приключения и привозит добычу.
+
+# --- Дрон и топливо ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialExodrone
+  name: экспедиционный дрон
+  description: Дальний полуавтономный дрон-исследователь. Ставится на площадку запуска, управляется с консоли дронов.
+  components:
+  - type: Sprite
+    sprite: Imperial/Exodrone/exploration.rsi
+    state: drone
+  - type: Item
+    size: Huge
+  - type: ImperialExodrone
+  - type: ContainerContainer
+    containers:
+      exodrone_cargo: !type:Container
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseItem
+  id: ImperialExodroneFuelBasic
+  name: стандартная топливная гранула
+  description: Прессованная топливная гранула для дальних полётов дронов. Хватает на 5 запусков.
+  components:
+  - type: Sprite
+    sprite: Imperial/Exodrone/exploration.rsi
+    state: fuel_basic
+  - type: Item
+    size: Small
+  - type: ImperialExodroneFuel
+    fuelType: basic
+    coefficient: 25
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: ImperialExodroneFuelBasic
+  id: ImperialExodroneFuelAdvanced
+  name: улучшенная топливная гранула
+  description: "Улучшенная гранула: полёты быстрее на пятую часть. Хватает на 5 запусков."
+  components:
+  - type: Sprite
+    state: fuel_advanced
+  - type: ImperialExodroneFuel
+    fuelType: advanced
+    coefficient: 20
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  parent: ImperialExodroneFuelBasic
+  id: ImperialExodroneFuelExotic
+  name: экзотическая топливная гранула
+  description: "Экзотическое топливо: полёты вдвое быстрее. Хватает на 5 запусков."
+  components:
+  - type: Sprite
+    state: fuel_exotic
+  - type: ImperialExodroneFuel
+    fuelType: exotic
+    coefficient: 10
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseItem
+  id: ImperialExodroneAntique
+  name: антиквариат
+  description: Ценный и совершенно непонятный.
+  components:
+  - type: Sprite
+    sprite: Imperial/Exodrone/exploration.rsi
+    state: antique
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 1500
+
+# --- Площадка запуска ---
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: ImperialExodroneLauncher
+  name: площадка запуска дронов
+  description: Стартовая площадка для отправки экспедиционных дронов в дальний космос. Заправляется топливными гранулами, гранула вынимается ломом.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Imperial/Exodrone/exploration.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: launcher
+    - state: launchpad_fuel_basic
+      map: [ "fuel" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ImperialExodroneVisuals.Fuel:
+        fuel:
+          none: { visible: false }
+          basic: { visible: true, state: launchpad_fuel_basic }
+          advanced: { visible: true, state: launchpad_fuel_advanced }
+          exotic: { visible: true, state: launchpad_fuel_exotic }
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: ImperialExodroneLauncher
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      exodrone_fuel: !type:ContainerSlot
+  - type: Machine
+    board: ImperialExodroneLauncherBoard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: ImperialExodroneLauncherBoard
+  name: плата площадки запуска дронов
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: ImperialExodroneLauncher
+    stackRequirements:
+      Manipulator: 1
+      Steel: 5
+      Cable: 2
+
+# --- Антенна сканера ---
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: ImperialExoscanner
+  name: антенна сканера
+  description: Сложная сканирующая антенна. Легко поддаётся влиянию окружения.
+  components:
+  - type: Sprite
+    sprite: Imperial/Exodrone/exploration.rsi
+    layers:
+    - state: scanner_off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        base:
+          True: { state: scanner_ready }
+          False: { state: scanner_off }
+  - type: ImperialExoscanner
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: Anchorable
+  - type: Machine
+    board: ImperialExoscannerBoard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: ImperialExoscannerBoard
+  name: плата антенны сканера
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: ImperialExoscanner
+    stackRequirements:
+      Glass: 5
+      Cable: 5
+    tagRequirements:
+      ImperialStockPartCapacitor:
+        amount: 1
+        defaultPrototype: ImperialStockPartCapacitor1
+        examineName: imperial-stock-part-type-capacitor
+
+# --- Консоли ---
+
+- type: entity
+  parent: BaseComputer
+  id: ImperialExodroneConsole
+  name: консоль управления дронами
+  description: Управляет экспедиционными дронами на межзвёздных расстояниях. Задержка связи не включена.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: rdcomp
+    - map: ["computerLayerKeys"]
+      state: rd_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ImperialExodroneConsole
+  - type: ActivatableUI
+    key: enum.ImperialExodroneConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ImperialExodroneConsoleUiKey.Key:
+        type: ImperialExodroneConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ImperialExodroneConsoleBoard
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ImperialExodroneConsoleBoard
+  name: плата консоли управления дронами
+  components:
+  - type: Sprite
+    state: cpu_science
+  - type: ComputerBoard
+    prototype: ImperialExodroneConsole
+
+- type: entity
+  parent: BaseComputer
+  id: ImperialExoscannerConsole
+  name: консоль сканеров
+  description: Управляет антеннами сканера, чтобы искать и изучать места для дронов.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: comm_monitor
+    - map: ["computerLayerKeys"]
+      state: rd_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ImperialExoscannerConsole
+  - type: ActivatableUI
+    key: enum.ImperialExoscannerConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ImperialExoscannerConsoleUiKey.Key:
+        type: ImperialExoscannerConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ImperialExoscannerConsoleBoard
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ImperialExoscannerConsoleBoard
+  name: плата консоли сканеров
+  components:
+  - type: Sprite
+    state: cpu_science
+  - type: ComputerBoard
+    prototype: ImperialExoscannerConsole
+
+# --- Исследование «Исследовательские дроны» ---
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ImperialTgRecipeExodroneConsole
+  result: ImperialExodroneConsoleBoard
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ImperialTgRecipeExoscannerConsole
+  result: ImperialExoscannerConsoleBoard
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ImperialTgRecipeExodroneLauncher
+  result: ImperialExodroneLauncherBoard
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ImperialTgRecipeExoscanner
+  result: ImperialExoscannerBoard
+
+- type: latheRecipe
+  id: ImperialTgRecipeExodrone
+  result: ImperialExodrone
+  completetime: 10
+  materials:
+    Steel: 2000
+    Glass: 1000
+    Plastic: 500
+    Silver: 200
+
+- type: latheRecipe
+  id: ImperialTgRecipeExodroneFuel
+  result: ImperialExodroneFuelBasic
+  completetime: 5
+  materials:
+    Steel: 200
+    Plasma: 200
+
+- type: latheRecipe
+  id: ImperialTgRecipeExodroneFuelAdvanced
+  result: ImperialExodroneFuelAdvanced
+  completetime: 5
+  materials:
+    Steel: 200
+    Plasma: 500
+    Uranium: 100
+
+- type: technology
+  id: ImperialTgExodrone
+  name: imperial-tg-tech-exodrone
+  icon:
+    sprite: Imperial/Exodrone/exploration.rsi
+    state: drone
+  discipline: ImperialTgRobotics
+  tier: 1
+  cost: 3000
+  recipeUnlocks:
+  - ImperialTgRecipeExodroneConsole
+  - ImperialTgRecipeExoscannerConsole
+  - ImperialTgRecipeExodroneLauncher
+  - ImperialTgRecipeExoscanner
+  - ImperialTgRecipeExodrone
+  - ImperialTgRecipeExodroneFuel
+  - ImperialTgRecipeExodroneFuelAdvanced
+  technologyPrerequisites:
+  - ImperialTgRobotics

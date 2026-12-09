@@ -1,0 +1,255 @@
+# Сконвертировано из icemoon_underground_outpost31.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 40
+height: 40
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: Plating, e: ["WallRock"]}
+  "ac": {t: Plating, e: ["WallReinforced"]}
+  "ad": {t: Plating, e: ["AlwaysPoweredSmallLight@90"]}
+  "ae": {t: Plating}
+  "af": {t: Plating, e: ["ToolboxMechanicalFilled"]}
+  "ag": {t: FloorWood, e: ["FenceMetalStraight"]}
+  "ah": {t: FloorWood}
+  "ai": {t: FloorWood, e: ["AlwaysPoweredWallLight"]}
+  "aj": {t: FloorWood, e: ["ImperialIcemoonWolfCorpse"]}
+  "ak": {t: FloorSteelCheckerLight, e: ["SpaceVillainArcadeFilled"]}
+  "al": {t: FloorSteelCheckerLight}
+  "am": {t: FloorSteelCheckerLight, e: ["AlwaysPoweredLightSodium"]}
+  "an": {t: FloorSteelCheckerLight, e: ["StoolBar"]}
+  "ao": {t: FloorWood, e: ["TableWood", "DrinkGlass"]}
+  "ap": {t: FloorWood, e: ["TableWood", "SodaDispenser"]}
+  "aq": {t: Plating, e: ["WallSolid"]}
+  "ar": {t: FloorWood, e: ["FenceMetalGate@90"]}
+  "as": {t: FloorSteelCheckerLight, e: ["Stool"]}
+  "at": {t: FloorWood, e: ["TableWood", "DrinkGlass", "Cigar"]}
+  "au": {t: FloorWood, e: ["TableWood", "AlwaysPoweredSmallLight@-90"]}
+  "av": {t: FloorIce}
+  "aw": {t: Plating, e: ["WallReinforced", "RandomPosterLegit"]}
+  "ax": {t: FloorSteelCheckerLight, e: ["AlwaysPoweredWallLight@90"]}
+  "ay": {t: FloorSteelCheckerLight, e: ["TableWood", "DrinkBeerCan"]}
+  "az": {t: FloorSteelCheckerLight, e: ["TableWood"]}
+  "aA": {t: FloorSteelCheckerLight, e: ["TableWood", "MaintenanceFluffSpawner"]}
+  "aB": {t: FloorWood, e: ["Windoor@-90"]}
+  "aC": {t: FloorWood, e: ["VendingMachineBooze"]}
+  "aD": {t: Plating, e: ["GeneratorRTG", "AlwaysPoweredSmallLight@90"]}
+  "aE": {t: Plating, e: ["GeneratorRTG"]}
+  "aF": {t: Plating, e: ["WallSolid", "ExtinguisherCabinetFilled"]}
+  "aG": {t: FloorSteelCheckerLight, e: ["TableWood", "RandomDrinkBottle"]}
+  "aH": {t: Plating, e: ["Airlock"]}
+  "aI": {t: FloorShuttleGrey, e: ["ClosetSteelBase", "AlwaysPoweredSmallLight"]}
+  "aJ": {t: FloorShuttleGrey, e: ["ClosetSteelBase"]}
+  "aK": {t: FloorShuttleBlack, e: ["AlwaysPoweredSmallLight"]}
+  "aL": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight@90"]}
+  "aM": {t: FloorFreezer, e: ["AlwaysPoweredSmallLight"]}
+  "aN": {t: FloorFreezer, e: ["ToiletEmpty@-90"]}
+  "aO": {t: FloorSteel}
+  "aP": {t: FloorShuttleBlack, e: ["Airlock"]}
+  "aQ": {t: FloorShuttleBlack}
+  "aR": {t: FloorShuttleBlack, e: ["AirlockExternal"]}
+  "aS": {t: PlatingSnow}
+  "aT": {t: FloorSteelCheckerLight, e: ["PottedPlantRandom"]}
+  "aU": {t: FloorSteelCheckerLight, e: ["SalvageHumanCorpse"]}
+  "aV": {t: FloorSteelCheckerLight, e: ["AlwaysPoweredLightSodium@180"]}
+  "aW": {t: FloorSteelCheckerLight, e: ["SpaceVillainArcadeFilled@-90"]}
+  "aX": {t: FloorFreezer}
+  "aY": {t: FloorFreezer, e: ["SinkWide@-90"]}
+  "aZ": {t: Plating, e: ["WallSolid", "Mirror"]}
+  "a0": {t: Plating, e: ["Catwalk"]}
+  "a1": {t: FloorShuttleGrey, e: ["ClosetSteelBase", "AlwaysPoweredSmallLight@180"]}
+  "a2": {t: FloorShuttleGrey, e: ["Crowbar"]}
+  "a3": {t: FloorSteelCheckerLight, e: ["AirlockGlass"]}
+  "a4": {t: Plating, e: ["WallSolid", "RandomPosterLegit"]}
+  "a5": {t: FloorFreezer, e: ["Airlock"]}
+  "a6": {t: FloorSteel, e: ["Airlock"]}
+  "a7": {t: FloorWood, e: ["ClosetSteelBase", "AlwaysPoweredSmallLight@90"]}
+  "a8": {t: FloorWood, e: ["Airlock"]}
+  "a9": {t: FloorWood, e: ["ClosetSteelBase", "AlwaysPoweredSmallLight@-90"]}
+  "ba": {t: Plating, e: ["AirlockExternal"]}
+  "bb": {t: FloorSteel, e: ["AlwaysPoweredLightSodium@-90"]}
+  "bc": {t: FloorWood, e: ["Bed"]}
+  "bd": {t: FloorShuttleGrey, e: ["Lantern"]}
+  "be": {t: FloorSteel, e: ["AlwaysPoweredWallLight@180"]}
+  "bf": {t: FloorSteel, e: ["AlwaysPoweredSmallLight@-90"]}
+  "bg": {t: FloorKitchen, e: ["Airlock"]}
+  "bh": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight"]}
+  "bi": {t: FloorSteelCheckerLight, e: ["DisposalUnit"]}
+  "bj": {t: FloorSteelCheckerLight, e: ["Table", "KitchenMicrowave"]}
+  "bk": {t: FloorSteelCheckerLight, e: ["Table"]}
+  "bl": {t: FloorSteelCheckerLight, e: ["VendingMachineCigs", "AlwaysPoweredWallLight"]}
+  "bm": {t: FloorKitchen, e: ["KitchenElectricGrill"]}
+  "bn": {t: FloorKitchen}
+  "bo": {t: FloorKitchen, e: ["Table", "KitchenReagentGrinder"]}
+  "bp": {t: Plating, e: ["ReinforcedWindow", "Grille", "Barricade"]}
+  "bq": {t: FloorKitchen, e: ["TableReinforced"]}
+  "br": {t: FloorKitchen, e: ["Table"]}
+  "bs": {t: FloorSteel, e: ["AlwaysPoweredWallLight@90"]}
+  "bt": {t: FloorSteelCheckerLight, e: ["Chair@90"]}
+  "bu": {t: FloorSteelCheckerLight, e: ["Chair@-90"]}
+  "bv": {t: FloorKitchen, e: ["TableReinforced", "FoodPlate"]}
+  "bw": {t: FloorKitchen, e: ["KitchenKnife"]}
+  "bx": {t: FloorKitchen, e: ["SinkWide@-90"]}
+  "by": {t: FloorSteelCheckerLight, e: ["Table", "AlwaysPoweredLightSodium@180"]}
+  "bz": {t: FloorSteelCheckerLight, e: ["VendingMachineSnack"]}
+  "bA": {t: FloorKitchen, e: ["LockerFreezer"]}
+  "bB": {t: FloorKitchen, e: ["Table", "AlwaysPoweredWallLight@180"]}
+  "bC": {t: Plating, e: ["WallPlastitaniumIndestructible"]}
+  "bD": {t: Plating, e: ["WallPlastitaniumIndestructible", "ExtinguisherCabinetFilled"]}
+  "bE": {t: FloorDark, e: ["AirlockGlass"]}
+  "bF": {t: FloorWhiteMono, e: ["Airlock"]}
+  "bG": {t: FloorWhite}
+  "bH": {t: FloorWhite, e: ["AlwaysPoweredWallLight"]}
+  "bI": {t: FloorWhiteHerringbone}
+  "bJ": {t: Plating, e: ["WallPlastitaniumIndestructible", "RandomPosterLegit"]}
+  "bK": {t: FloorFreezer, e: ["WaterTankFull"]}
+  "bL": {t: FloorFreezer, e: ["SinkWide", "MobImperialFleshblob"]}
+  "bM": {t: FloorFreezer, e: ["WindowDirectional@90", "Table", "Soap"]}
+  "bN": {t: FloorWhiteMono}
+  "bO": {t: FloorFreezer, e: ["WindowDirectional@-90", "HospitalCurtainsOpen"]}
+  "bP": {t: FloorFreezer, e: ["HospitalCurtainsOpen"]}
+  "bQ": {t: FloorSteel, e: ["AlwaysPoweredWallLight@-90"]}
+  "bR": {t: FloorFreezer, e: ["Table", "Bed", "AlwaysPoweredSmallLight@90"]}
+  "bS": {t: FloorSteel, e: ["Grille", "ShardGlass", "ShardGlass"]}
+  "bT": {t: FloorSteel, e: ["Grille", "ShardGlass", "ShardGlass", "SalvageHumanCorpse"]}
+  "bU": {t: FloorWhiteHerringbone, e: ["AlwaysPoweredWallLight@-90"]}
+  "bV": {t: FloorFreezer, e: ["AlwaysPoweredWallLight@-90"]}
+  "bW": {t: FloorSteel, e: ["MobImperialThing"]}
+  "bX": {t: PlatingSnow, e: ["#Rock05"]}
+  "bY": {t: FloorRedCircuit}
+  "bZ": {t: FloorSteel, e: ["Grille", "ShardGlass", "ShardGlass", "LightPostSmall"]}
+  "b0": {t: FloorSteelMono, e: ["Chair"]}
+  "b1": {t: FloorFreezer, e: ["WindowDirectional@90", "HospitalCurtainsOpen"]}
+  "b2": {t: FloorRedCircuit, e: ["ImperialThingDepleter"]}
+  "b3": {t: FloorSteelMono, e: ["Table", "FoodPacketChipsTrash"]}
+  "b4": {t: FloorRedCircuit, e: ["AlwaysPoweredWallLight@90"]}
+  "b5": {t: FloorSteel, e: ["Crowbar"]}
+  "b6": {t: FloorSteelMono, e: ["Chair@180"]}
+  "b7": {t: FloorWood, e: ["ClosetEmergencyFilledRandom", "CarpetGreen"]}
+  "b8": {t: FloorWood, e: ["LockerSteel", "MagazineBoxPistol", "CarpetGreen"]}
+  "b9": {t: FloorWood, e: ["CarpetGreen"]}
+  "ca": {t: FloorWood, e: ["filingCabinetRandom"]}
+  "cb": {t: FloorWood, e: ["Bed", "BedsheetSpawner", "HospitalCurtainsOpen"]}
+  "cc": {t: FloorWood, e: ["TableReinforced", "Lamp"]}
+  "cd": {t: FloorSteel, e: ["Girder", "Barricade"]}
+  "ce": {t: Plating, e: ["Girder", "Barricade", "Catwalk"]}
+  "cf": {t: FloorWood, e: ["ClosetSteelBase", "CarpetGreen"]}
+  "cg": {t: FloorWood, e: ["ChairOfficeDark@90", "CarpetGreen"]}
+  "ch": {t: FloorWood, e: ["TableReinforced", "PaperBin10", "Pen"]}
+  "ci": {t: FloorWood, e: ["ChairOfficeDark@-90"]}
+  "cj": {t: FloorWood, e: ["ImperialKeycardThingEntry"]}
+  "ck": {t: FloorWood, e: ["DisposalUnit", "AlwaysPoweredWallLight@90", "CarpetGreen"]}
+  "cl": {t: FloorWood, e: ["TableReinforced", "SpaceCash500"]}
+  "cm": {t: FloorWood, e: ["TableReinforced"]}
+  "cn": {t: FloorWood, e: ["AlwaysPoweredWallLight@-90"]}
+  "co": {t: Plating, e: ["WallReinforced", "ExtinguisherCabinetFilled"]}
+  "cp": {t: FloorIce, e: ["WeldingFuelTankFull"]}
+  "cq": {t: FloorWhite, e: ["AlwaysPoweredWallLight@180"]}
+  "cr": {t: FloorWood, e: ["Airlock", "CarpetGreen"]}
+  "cs": {t: FloorWood, e: ["MobImperialFleshblob"]}
+  "ct": {t: PlatingSnow, e: ["WeldingFuelTankFull"]}
+  "cu": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight@180"]}
+  "cv": {t: FloorDark, e: ["ImperialThingAggroGate"]}
+  "cw": {t: FloorWood, e: ["PottedPlantRandom", "CarpetGreen"]}
+  "cx": {t: FloorWood, e: ["TableWood"]}
+  "cy": {t: FloorWood, e: ["TableWood", "CigarCase"]}
+  "cz": {t: FloorShuttleBlack, e: ["AirlockExternal", "Barricade"]}
+  "cA": {t: FloorSteelMono, e: ["ClosetEmergencyFilledRandom", "AlwaysPoweredWallLight"]}
+  "cB": {t: FloorSteelMono}
+  "cC": {t: FloorSteelMono, e: ["FireExtinguisher"]}
+  "cD": {t: Plating, e: ["WallPlastitaniumIndestructible", "ImperialPuzzlePadThingEntry"]}
+  "cE": {t: FloorWhite, e: ["BlastDoorOpen", "AirlockShuttle", "ImperialPuzzleBlockadeThingEntry"]}
+  "cF": {t: FloorSteelMono, e: ["ClosetEmergencyFilledRandom"]}
+  "cG": {t: FloorSteelMono, e: ["ClosetFireFilled"]}
+  "cH": {t: FloorSteelMono, e: ["DisposalUnit"]}
+  "cI": {t: FloorSteel, e: ["WaterTankFull"]}
+  "cJ": {t: FloorSteel, e: ["CrateFreezer"]}
+  "cK": {t: FloorShuttleGrey, e: ["AlwaysPoweredSmallLight@90", "ClosetSteelBase", "ImperialIceBoots", "ClothingOuterWinterCoat"]}
+  "cL": {t: FloorSteel, e: ["AlwaysPoweredWallLight"]}
+  "cM": {t: FloorSteel, e: ["ClosetSteelBase"]}
+  "cN": {t: FloorSteel, e: ["CrateGenericSteel", "SheetRGlass1", "SheetGlass1", "SheetSteel1"]}
+  "cO": {t: FloorSteel, e: ["Girder"]}
+  "cP": {t: FloorShuttleGrey}
+  "cQ": {t: FloorSteel, e: ["AirlockExternal"]}
+  "cR": {t: FloorSteel, e: ["AlwaysPoweredLightSodium@180"]}
+  "cS": {t: FloorSteel, e: ["ClosetSteelBase", "ClothingOuterWinterCoat", "ImperialIceBoots"]}
+  "cT": {t: FloorSteel, e: ["AlwaysPoweredLightSodium@90", "Table"]}
+  "cU": {t: Plating, e: ["WallPlastitaniumIndestructible", "ImperialPuzzlePadThingLoot"]}
+  "cV": {t: Plating, e: ["Paper"]}
+  "cW": {t: FloorWhite, e: ["Airlock", "Barricade"]}
+  "cX": {t: FloorSteel, e: ["Table"]}
+  "cY": {t: FloorSteel, e: ["ImperialPuzzleBlastDoorThingLoot"]}
+  "cZ": {t: Plating, e: ["Girder"]}
+  "c0": {t: FloorWhite, e: ["CrateFreezer", "AlwaysPoweredWallLight"]}
+  "c1": {t: FloorWhite, e: ["Bed"]}
+  "c2": {t: FloorWhite, e: ["FireExtinguisher"]}
+  "c3": {t: FloorSteel, e: ["Table", "BoxFolderBase", "BoxFolderBase"]}
+  "c4": {t: FloorSteel, e: ["Table", "BoxFolderBase"]}
+  "c5": {t: FloorSteel, e: ["filingCabinetRandom", "AlwaysPoweredWallLight"]}
+  "c6": {t: FloorSteel, e: ["MaintenanceFluffSpawner"]}
+  "c7": {t: FloorSteel, e: ["MachineFrame"]}
+  "c8": {t: Plating, e: ["AlwaysPoweredWallLight@-90"]}
+  "c9": {t: FloorWhite, e: ["SmartFridge"]}
+  "da": {t: FloorWhite, e: ["Table"]}
+  "db": {t: FloorSteel, e: ["Table", "BoxFolderBase", "Pen", "DrinkMug"]}
+  "dc": {t: FloorSteel, e: ["ChairOfficeDark@90"]}
+  "dd": {t: FloorSteel, e: ["MachineFrame", "AlwaysPoweredWallLight@-90"]}
+  "de": {t: FloorSteel, e: ["CrateGenericSteel", "ToolboxMechanicalFilled", "ToolboxMechanicalFilled"]}
+  "df": {t: FloorSteel, e: ["CrateGenericSteel", "ToolboxElectricalFilled"]}
+  "dg": {t: FloorSteel, e: ["CrateGenericSteel"]}
+  "dh": {t: Plating, e: ["Chair"]}
+  "di": {t: Plating, e: ["Table", "MaintenanceFluffSpawner"]}
+  "dj": {t: FloorWhite, e: ["Table", "MedkitFilled"]}
+  "dk": {t: FloorWhite, e: ["MobImperialFleshblob"]}
+  "dl": {t: FloorSteel, e: ["Table", "Pen", "Pen", "Pen", "Pen"]}
+  "dm": {t: FloorSteel, e: ["ChairOfficeDark"]}
+  "dn": {t: FloorSteel, e: ["WindowDirectional@90", "Table", "BikeHorn"]}
+  "do": {t: FloorWhite, e: ["Table", "MedkitBurnFilled"]}
+  "dp": {t: FloorWhite, e: ["DefibrillatorCabinetFilled"]}
+  "dq": {t: FloorWhite, e: ["OperatingTable", "AlwaysPoweredWallLight@180"]}
+  "dr": {t: FloorWhite, e: ["ComputerBroken@180"]}
+  "ds": {t: FloorWhite, e: ["PottedPlantRandom"]}
+  "dt": {t: FloorSteel, e: ["Table", "PaperBin10"]}
+  "du": {t: FloorSteel, e: ["DisposalUnit"]}
+  "dv": {t: FloorSteel, e: ["WindowDirectional@-90", "Table"]}
+  "dw": {t: FloorSteel, e: ["WindowDirectional@90", "Table", "MaintenanceFluffSpawner"]}
+rows:
+- "aaaaaaaaaaaaabababababababababababababababacacacacacacacacacacacabaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaababababacacacacacacacacacacacacadaeaeafagahaiahajacabababaaaaaaaaaa"
+- "aaaaaaaaaaaaabababacacakalalamalalanaoahapaqaeaeaeaearahahahahacabababababaaaaaa"
+- "aaaaaaaaaaaaabababacakalasasasasalanatahauaqaeaeaeaeagahahahahacabababavavavavav"
+- "aaaaaaababababababawaxasayazazaAasalaBahaCaqaDaeaEaFaqaqaqaqacacacacabavavavavav"
+- "abababababababababacalasaAaGazaGasalaqaqaqaqaqaHaqaqaIaJaJaIacaKacaLavavavavavav"
+- "abababababababababacalalasasasasalalaqaMaNaqaOaOaOaPaQaQaQaQaRaQaRaSavavavavavav"
+- "abababababababababacaTalaUalaValalaWaqaXaYaZaOa0aOaqa1aJa1a2acaQacaLavavavavavav"
+- "abababababacacacacacaqa3aqaqaqaFa4aqaqa5aqaqaOa0aOa4aqaqaqa6acacacacabababababab"
+- "abababababacaJaIaJacaOaOaOaOaOaOaOaOaOaOaOaOaOa0aOaqa7aha8aOa8aha9acabababababab"
+- "abababababacaQaQaQbaaOa0a0a0a0a0a0a0a0a0a0a0a0a0bbaqbcahaqaOaFahbcacabababababab"
+- "abababababacaJaQbdacaOaOaOaOaObeaOaOaOaOaOaOaOa0aOaFaqaqaqbfaqaqaqacabababababab"
+- "ababavavavacacaRacacaqa3aqaqaqaqaqaqaqbgaqaqaOa0aOaqa7aha8aOa8aha9acabababababab"
+- "avavavavavaSbhaSbhacbialalbjbkblaqbmbmbnboaqaOa0aOaqbcahaqaOaqahbcacabababababab"
+- "avavavavavavavavaSbpalalalalalalbqbnbnbnbraqbsa0aOaqaqaqaqbfaqaqaqacabababababab"
+- "avavavavavavavavaSbpbtbkbkbualalbvbnbwbnbxaqaOa0aOaqa7aha8aOa8aha9acabababababab"
+- "avavavavavavavavaSacbtbkbybualbzaqbAbrbBbraqaOa0aOaqbcahaqaOaqahbcacabababababab"
+- "avavavavavavavavaSbCbCbCbCbCbDbCbCbCbCbCbDbCbEbEbEaqaqaZaqbFaqaqaqacabababababab"
+- "avavavavavavavavaSbCbGbGbGbHbIa0bIbGbGbGbGbJaOa0aOaqbKbLbMbNbObPbPacabababababab"
+- "avavavavavavavavaSbCbGbIbIbIbIa0bIbIbIbIbGbCaOa0bQaqbRaXaXbNaXaXbPacabababababab"
+- "avavavavavavavavaSbCbIbIbIbIbSbTbSbIbIbIbUbCaOa0aOaqaXaXaXbNaXaXbVacabababababab"
+- "avavavavavavavavaSbCa0a0a0a0bSbWbSa0a0a0a0bCaOa0aOaqaqaXaXbNaXaXbPacabababababab"
+- "avavavavavavavavbXbCbYbYbYbIbSbZbSbIbYbYbYbCaOa0aOb0aqbPb1bNbObPbPacabababababab"
+- "avavavavavavavavaSbCbYb2bYbIbIbIbIbIbYb2bYbCaOa0aOb3aqaqaqbFaqaqaqacababavavavav"
+- "avavavavavavavavaSbCb4bYbYbIbIa0bIbIbYbYbYbCaOa0b5b6aqb7b8b9caaicbbpaSavavavavav"
+- "avavavavavavavavaSbCbIbIbIbIbIa0bIbIbIbIbIbCaOa0bQaqaqb9b9b9ccahahbpaSavavavavav"
+- "avavavavavavavavaSbCbIbIa0bIbIa0bIbIa0bIbIbCcdcecdaqcfb9b9cgchcicjbpaSavavavavav"
+- "avavavavavavavavaSbCbGbIbIbIbIbIbIbIbIbIbGbCaOa0aOaqckb9b9b9clcmcncoababavavavav"
+- "avavcpcpavavavavaSbCbGbGbGcqbGbGbGbGcqbGbGbCaOa0aOcrb9b9b9b9csahahacababavavavav"
+- "ababctctctaSaScuaSbCbCbCbCbCcvcvcvbCbCbCbCbCaOa0aOaqcwb9b9b9cxcxcyacabavavavavav"
+- "ababbCbCbCbCbCbCczbCcAcBcCbCcDcEbCbCcFcGcHawaOa0aOaqaqaqcrcraqacacacaSavavavavav"
+- "ababbCcIaOcJbCcKaQacaOaOaOaOaOaOaOaOaOaOaOcLaOa0aOaOaOaOaOaOcMacaQacaLavavavavav"
+- "ababbCcNaOcObCcPaQaRaOa0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0aOcQaQczaSavavavavav"
+- "ababbCcOaOcObCacaRacaOaOaOaOaOcRaOaOaOaOaOaOaOaOaOaOaObeaOaOcSacaQacaLavavavavav"
+- "ababbCcTaOaOcUcVaeaqaqaqa4aqaqaqcWaqaqaqaqaqa6a6aqaqaqaqacacacacacacaSavavavavav"
+- "ababbCcXaOaOcYaeaecZaqc0bGc1c1bGbGc2aqc3c4c5aOaOaOc6c7c7acabababababababavavavab"
+- "ababbCcXaOaOcYaeaec8aqc9bGbGbGbGbGdaaqdbaOaOaOaOaOaOdcddacababababababababababab"
+- "ababbCdedfdgbCaedhdiaqdjbGbGdkbGbGdaaqdldmaOaOdmdnaOdcc7acababababababababababab"
+- "aaabbCbCbCbCbCdididiaqdodadpdqdrbGdsaqdtcXdudvcXdwaOc7c7acababababababababababaa"
+- "aaaaababababbCbCbpbCbCbCbCbCbCbCbDbCacacacacacacaccoacacacababababababaaaaaaaaaa"

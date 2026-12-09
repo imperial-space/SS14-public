@@ -1,0 +1,56 @@
+# Сконвертировано из holodeck_medicalsim.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["Morgue", "LightPostSmall"]}
+  "b": {t: FloorSteel, e: ["TableGlass", "BedsheetMedical", "Hemostat", "ImperialBonesetter", "Bloodpack"]}
+  "c": {t: FloorSteel, e: ["TableGlass", "Scalpel", "SawElectric"]}
+  "d": {t: FloorSteel, e: ["TableGlass", "Gauze1", "Retractor", "Cautery"]}
+  "e": {t: FloorSteel, e: ["CrateFreezer"]}
+  "f": {t: FloorSteel, e: ["CrateFreezer", "WindowDirectional@90"]}
+  "g": {t: FloorSteel, e: ["Table", "Beaker", "Beaker", "Beaker", "LightPostSmall"]}
+  "h": {t: FloorSteel, e: ["ChemMaster"]}
+  "i": {t: FloorSteel, e: ["Table", "Dropper", "Igniter"]}
+  "j": {t: FloorSteel}
+  "k": {t: FloorSteel, e: ["WindowDirectional@90"]}
+  "l": {t: FloorSteel, e: ["Table", "Beaker"]}
+  "m": {t: FloorSteel, e: ["Table", "KitchenReagentGrinder"]}
+  "n": {t: FloorSteel, e: ["OperatingTable"]}
+  "o": {t: FloorSteel, e: ["ComputerBroken@-90"]}
+  "p": {t: FloorSteel, e: ["ComputerBroken@90"]}
+  "q": {t: FloorSteel, e: ["TableGlass", "ClothingHandsGlovesNitrile", "ClothingMaskSterile", "WindowDirectional@90", "Drill"]}
+  "r": {t: FloorSteel, e: ["Table", "BoxSyringe"]}
+  "s": {t: FloorSteel, e: ["ComputerBroken"]}
+  "t": {t: FloorSteel, e: ["WindowDirectional@180", "PottedPlantRandom"]}
+  "u": {t: FloorSteel, e: ["WindowDirectional@180", "TableGlass", "BoxSterileMask"]}
+  "v": {t: FloorSteel, e: ["WindowDirectional@180", "TableGlass", "HandheldHealthAnalyzer", "LightPostSmall"]}
+  "w": {t: FloorSteel, e: ["WindowDirectional@180", "TableGlass", "BoxLatexGloves"]}
+  "x": {t: FloorSteel, e: ["WindowDirectional@180", "Bed"]}
+  "y": {t: FloorSteel, e: ["WindowDirectional@180"]}
+  "z": {t: FloorSteel, e: ["LightPostSmall"]}
+  "A": {t: FloorSteel, e: ["WindowDirectional", "LightPostSmall"]}
+  "B": {t: FloorSteel, e: ["WindowDirectional"]}
+  "C": {t: FloorSteel, e: ["Windoor"]}
+  "D": {t: FloorSteel, e: ["WindowDirectional", "PottedPlantRandom"]}
+  "E": {t: FloorSteel, e: ["Bed", "BedsheetSpawner"]}
+  "F": {t: FloorSteel, e: ["WindowDirectional@-90", "ComputerBroken@90"]}
+  "G": {t: FloorSteel, e: ["ClosetSteelBase"]}
+  "H": {t: FloorSteel, e: ["ChairOfficeLight@-90"]}
+  "I": {t: FloorSteel, e: ["MedicalBed"]}
+  "J": {t: FloorSteel, e: ["Table", "Lamp", "WindowDirectional@-90"]}
+  "K": {t: FloorSteel, e: ["Table", "BoxFolderBlue"]}
+  "L": {t: FloorSteel, e: ["Table", "PaperBin10", "Pen"]}
+  "M": {t: FloorSteel, e: ["Table", "ClothingNeckStethoscope"]}
+  "N": {t: FloorSteel, e: ["filingCabinetRandom"]}
+rows:
+- "abcdefghi"
+- "jjjjjkljm"
+- "jnopnqrjs"
+- "jtuvwxtjy"
+- "jjjjjjjjz"
+- "jjjjjjjjj"
+- "ABBCDBCBB"
+- "EEEjFjjGj"
+- "jjjjFHjjj"
+- "jIjIJKLMN"

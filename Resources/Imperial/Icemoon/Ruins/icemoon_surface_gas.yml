@@ -1,0 +1,85 @@
+# Сконвертировано из icemoon_surface_gas.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 25
+height: 25
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: PlatingSnow}
+  "c": {t: PlatingSnow, e: ["Barricade", "Barricade"]}
+  "d": {t: FloorIce, e: ["Barricade", "Barricade"]}
+  "e": {t: FloorIce}
+  "f": {t: PlatingSnow, e: ["CrateGenericSteel"]}
+  "g": {t: PlatingSnow, e: ["#Rock01"]}
+  "h": {t: FloorIce, e: ["CrateGenericSteel"]}
+  "i": {t: PlatingSnow, e: ["AlwaysPoweredLightLED@-90"]}
+  "j": {t: Plating, e: ["WallSolid"]}
+  "k": {t: Plating, e: ["WallSolid", "RandomPosterLegit"]}
+  "l": {t: Plating, e: ["Window", "Grille"]}
+  "m": {t: FloorSteel, e: ["Rack", "AlwaysPoweredLightLED", "FoodBoxDonut", "FoodBoxDonut"]}
+  "n": {t: FloorSteel, e: ["Rack"]}
+  "o": {t: FloorSteel, e: ["Rack", "Matchbox", "Matchbox", "Lighter", "Lighter"]}
+  "p": {t: FloorKitchen, e: ["Rack", "FoodCheese", "FoodCheese", "WindowDirectional@-90", "Windoor"]}
+  "q": {t: FloorKitchen, e: ["Rack", "DrinkBeerCan", "DrinkBeerCan", "Windoor"]}
+  "r": {t: PlatingSnow, e: ["Bonfire"]}
+  "s": {t: PlatingSnow, e: ["Table", "Bucket"]}
+  "t": {t: PlatingSnow, e: ["Table", "MopItem"]}
+  "u": {t: PlatingSnow, e: ["AlwaysPoweredLightLED@180"]}
+  "v": {t: FloorSteel}
+  "w": {t: Plating, e: ["AirlockExternal", "AlwaysPoweredWallLight@-90"]}
+  "x": {t: PlatingSnow, e: ["#Rock05"]}
+  "y": {t: PlatingSnow, e: ["SinkWide@-90"]}
+  "z": {t: PlatingSnow, e: ["SinkWide@90"]}
+  "A": {t: FloorSteel, e: ["Rack", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips", "FoodSnackChips"]}
+  "B": {t: FloorSteel, e: ["TableReinforced", "FoodBreadBanana", "WindowDirectional@180", "WindowDirectional@-90"]}
+  "C": {t: FloorSteel, e: ["TableReinforced", "WindowDirectional@180", "AlwaysPoweredLightLED@-90"]}
+  "D": {t: Plating}
+  "E": {t: PlatingSnow, e: ["AlwaysPoweredLightLED@-90", "VendingMachineCigs"]}
+  "F": {t: FloorSteel, e: ["Rack", "AlwaysPoweredLightLED@90", "FoodSnackChocolate", "FoodSnackChocolate"]}
+  "G": {t: FloorSteel, e: ["TableReinforced"]}
+  "H": {t: Plating, e: ["Table"]}
+  "I": {t: PlatingSnow, e: ["FloorWaterEntity"]}
+  "J": {t: PlatingSnow, e: ["Table"]}
+  "K": {t: PlatingSnow, e: ["Table", "SprayBottleSpaceCleaner", "SprayBottleSpaceCleaner"]}
+  "L": {t: Plating, e: ["SpaceHeaterAnchored"]}
+  "M": {t: PlatingSnow, e: ["MopBucketFull"]}
+  "N": {t: PlatingSnow, e: ["#Rock04"]}
+  "O": {t: PlatingSnow, e: ["AlwaysPoweredLightLED"]}
+  "P": {t: FloorSteel, e: ["Airlock"]}
+  "Q": {t: FloorSteel, e: ["TableReinforced", "ClosetSteelBase", "RandomDrinkBottle", "RandomDrinkBottle", "RandomDrinkBottle", "RandomDrinkBottle", "RandomDrinkBottle", "RandomDrinkBottle", "RandomDrinkBottle", "RandomDrinkBottle"]}
+  "R": {t: Plating, e: ["Airlock"]}
+  "S": {t: Plating, e: ["WaterTankFull"]}
+  "T": {t: PlatingSnow, e: ["#Rock07"]}
+  "U": {t: PlatingSnow, e: ["VendingMachineCola"]}
+  "V": {t: FloorKitchen, e: ["Rack", "Windoor@180"]}
+  "W": {t: FloorKitchen, e: ["Rack", "WindowDirectional@90", "Windoor@180"]}
+  "X": {t: FloorSteel, e: ["AlwaysPoweredLightLED@180"]}
+  "Y": {t: FloorSteel, e: ["WoodDoor"]}
+  "Z": {t: Plating, e: ["AlwaysPoweredWallLight@180"]}
+  "0": {t: Plating, e: ["PortableGeneratorPacman"]}
+  "1": {t: PlatingSnow, e: ["AlwaysPoweredLightLED@-90", "VendingMachineSnack"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaabbbcdcbbe"
+- "aaaaaaaaaaabbbbbbbbbfbbbb"
+- "aaaabbbbbbbbaaaabbebbebbb"
+- "aaabbagbbbbaaaaaebbcbcbfb"
+- "aabbaaaaaaaaaaaabbbbhbbhb"
+- "aabaabebbbeijjkjjjjfbbfeb"
+- "aabaabbbbbbblmnopqjbfbbrb"
+- "abbstebbubbelnvvvvjjjwjex"
+- "abbbbbbyjzbblAvvBCkDDDleb"
+- "abbbbbbbbbbEjFvvGvkHDDlbb"
+- "abIJKbbyjzbevvvvGvjDDLjbe"
+- "abbbMbNbObbbPvvvQvRDDSjbb"
+- "aabbbebbTbbUjVWXYvkZ0Sjeb"
+- "aaaaaebbbeb1jjjkjjjjjjjbb"
+- "aaaaaabbaaaaaaaaaaaaaaaaa"
+- "aaaaaabeaaaaaaaaaaaaaaaaa"
+- "aaaaaabbbaaaaaaaaaaaaaaaa"
+- "eeeeeebebaaaaaaaaaaaaaaaa"
+- "bbbebbbbeaaaaaaaaaaaaaaaa"
+- "bbebbebbaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaa"

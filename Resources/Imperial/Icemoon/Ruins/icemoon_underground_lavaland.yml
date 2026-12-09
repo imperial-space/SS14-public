@@ -1,0 +1,108 @@
+# Сконвертировано из icemoon_underground_lavaland.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 55
+height: 55
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: Plating, e: ["WallRockSnow"]}
+  "c": {t: Plating, e: ["WallRock"]}
+  "d": {t: FloorIce}
+  "e": {t: FloorSnow, e: ["ImperialIcemoonLiquidPlasma"]}
+  "f": {t: FloorBasalt}
+  "g": {t: Plating, e: ["WallRockBasalt"]}
+  "h": {t: FloorAsteroidSand}
+  "i": {t: FloorBasalt, e: ["#Basalt5"]}
+  "j": {t: FloorBasalt, e: ["#Basalt6"]}
+  "k": {t: Plating, e: ["WallCult"]}
+  "l": {t: Plating, e: ["WallPlastitaniumIndestructible"]}
+  "m": {t: FloorSteel}
+  "n": {t: FloorSteel, e: ["AlwaysPoweredWallLight"]}
+  "o": {t: FloorAsteroidSand, e: ["#Rock03"]}
+  "p": {t: FloorReinforced, e: ["ImperialIcemoonSkeletonCorpse", "AlwaysPoweredWallLight"]}
+  "q": {t: FloorReinforced}
+  "r": {t: FloorSteel, e: ["AlwaysPoweredWallLight@90"]}
+  "s": {t: FloorBasalt, e: ["#Basalt3"]}
+  "t": {t: FloorBasalt, e: ["#Basalt1"]}
+  "u": {t: FloorSteel, e: ["LightPostSmall"]}
+  "v": {t: FloorSteel, e: ["AlwaysPoweredWallLight@-90"]}
+  "w": {t: FloorAsteroidSand, e: ["ImperialIcemoonSkeletonCorpse"]}
+  "x": {t: FloorReinforced, e: ["AlwaysPoweredWallLight@180"]}
+  "y": {t: FloorBasalt, e: ["#Basalt9"]}
+  "z": {t: FloorReinforced, e: ["Paper"]}
+  "A": {t: FloorFlesh}
+  "B": {t: FloorGold, e: ["AlwaysPoweredWallLight"]}
+  "C": {t: FloorGold}
+  "D": {t: FloorCave, e: ["MobImperialIcemoonCultSkeleton"]}
+  "E": {t: FloorCave}
+  "F": {t: FloorFlesh, e: ["CultRunedAirlock"]}
+  "G": {t: FloorBasalt, e: ["#Basalt2"]}
+  "H": {t: FloorFlesh, e: ["CultRunedAirlock", "AlwaysPoweredWallLight@180"]}
+  "I": {t: FloorFlesh, e: ["ImperialIcemoonSkeletonCorpse"]}
+  "J": {t: FloorFlesh, e: ["MobImperialIcemoonCultSkeleton"]}
+  "K": {t: FloorBasalt, e: ["#Basalt4"]}
+  "L": {t: FloorReinforced, e: ["AlwaysPoweredWallLight"]}
+  "M": {t: FloorReinforced, e: ["ImperialIcemoonSkeletonCorpse"]}
+  "N": {t: FloorAsteroidSand, e: ["ClothingHeadHelmetBasic"]}
+  "O": {t: FloorBasalt, e: ["#Basalt8"]}
+  "P": {t: FloorSteel, e: ["AlwaysPoweredWallLight@180"]}
+  "Q": {t: FloorAsteroidSand, e: ["#Rock01"]}
+  "R": {t: FloorFlesh, e: ["Girder"]}
+  "S": {t: FloorCave, e: ["ImperialIcemoonSkeletonCorpse"]}
+  "T": {t: FloorFlesh, e: ["TrashBananaPeel"]}
+  "U": {t: FloorFlesh, e: ["ImperialNecropolisGate", "AlwaysPoweredWallLight@-90"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbcdddddddccccbbcaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaacbbddddeeeeeeeedbbbbbcaaaaa"
+- "aaaaaacfdcacaaaaaccgcaaaaaccdeeeeeeeeegggeeeeedbbccaaaa"
+- "aaaaacfffccbcaaacggggcccccddeeeeeggggggggggeeeeebccaaaa"
+- "aaaacfhgfcbbbcccgggcccbbcdddddhgggggggfifffhhdedcccaaaa"
+- "aaabdfggdcbbbbcgggccbbcdddfffggggggggfjhggggfhhcccccaaa"
+- "aabbdgghddbbbbgggggbbbbbfffggggggggffhhggggggfbbccccaaa"
+- "abbdfgggkkkklllggglkkkllllllggggggllllkkkklgllkkbccccaa"
+- "bbdfgggglkkkkkkggggllkklglggggggggglllllklgglkkkbbccccc"
+- "dbdfgggggkmmmnmmmnmmmnmggggggggggmmmmmmmnmmmmmkkbbccccc"
+- "deoffggggkmmmmmmmmmmmmmnmmgpqqggmmmmmmmmmmmmmmlkhhbcccc"
+- "eeehhfggglmmmmmmmmmmmmmmmmffqhqfgrmmmmmmmmmmmmllgghfccc"
+- "eeehffggglmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmllgggsthc"
+- "eeehefggllmmmmmummmmmmmmmmmmmmmmmmmmmummmmmmmvlggggggfc"
+- "eeeehhhgllmmmmmmmmmmummmmmmmmummmmmmmmmmmmmmmmlgggggggf"
+- "eeehhhhgllrmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmummmmggggggggg"
+- "deehhhggllmmmmmmmmmmmmmmummmmmmmmmummmmmmmmmmmggggheggg"
+- "bdhfhgggklmmmmmmmummmmmmmmmmmmmmmmmmmmmmmmmmmmgggheeegg"
+- "bdhfhgggklmmmmmmmmmmmmmmmmmmmmmmmmmmmmummmmmmmlgfffeegg"
+- "bdhfhhggkkmmmmmmmmmmmummmmmmmmmmmmmmmmmmmmmmmmllhffhggg"
+- "eehffhggkkrmmmmmmmmmmmmmmmkmmkrmmmmmmmmmmmmmmvllghfgggb"
+- "eehhffhglkmmmmmummmmmmmmmfhqqffmmmmmmmmmmmmmmmllgghffbb"
+- "eehhfhgglkhhhmmmmmmmmmmmhwfxqfhymmmmmmmmummmmmglgghcbba"
+- "eeehfgggllkkimmmmmmmmvkhqzkkkkqqfkrmmmmmmmmmgggggfcccba"
+- "eeeffhfgkAAkkmmmmmmmmmmffklBClkhfmmmmmmmmmmkgDEgfhccbaa"
+- "deeffhfhFAAAFmmmmummmmmqqkCmmCkqqmmmmmmmmmmFAEAFfhcbbaa"
+- "deeeffGfHAAAHmmmmmmmmmmqqkCmmCkqqmmmmummmmmFAAAHfhcbaaa"
+- "cehehfffkAIllhmmmmmmmmmfhklCClkhfmmmmmmmmmvkkJAkffccaaa"
+- "ehgeeffKklklfmmmmmmmmmmhqLkkkkLMNmmmmmmmmmmmkkkkfhhccaa"
+- "efggefKhkkfhmmmummmmmmmfqqfLqfMzhmmmmmmmmmmmmmkkffhccaa"
+- "eggheoffkkfmmmmmmmmmmmvkhhfqqhhfkmmmmmmummmmmmkghfffcca"
+- "eefeehhfklhmmmmmmmmmmmmmmmmmmmmmnmmmmmmmmmmmmmgggOffbba"
+- "ceehhffgklfmmmmmmmummmmmmmmmmmmmmmmmmmmmmmmmmmgggghbbba"
+- "adehhffgggrmmmmmmmmmmmmmmmmmmmmmmmmmummmmmmmmvgggggbbba"
+- "aedehffgglmmmmmmmmmmmmmmummmmmmmmmmmmmmmmmmmmmgggggggbb"
+- "aaceehfhlkgrmmmmmmmmmmmmmmmmmummmmmmmmmmummmmmgggggggbb"
+- "aaaacefflggmmmmmummmmmmmmmmmmmmmmmmmmmmmmmmmmmgggggggbb"
+- "aaaacdhigggmmmmmmmmmmummmmmmmmmmmummmmmmmmmmmmggggggggb"
+- "aaaacdhggggmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmkgggggggb"
+- "aaaaccdhlgnmmmmmmmmmmmmmmmmmmmmmmmmmmummmmmmmvkgggggggb"
+- "aaaaccccklmmmmmmmmummmmmmmmPmmmmmmmmmmmmmmmmmmkggggggga"
+- "aaaaaccbklmmmmmmmmmmmmmmmmgkFFkmmmmmmmmmmmmmmmkkgQgggga"
+- "aaaaacbbkkmmmmmmmmmmmmmmmmgRAAkmmmmmmmmmmmmmmmkkgfgggga"
+- "aaaaabbbkgmmmmmmmmmmmmmmmmgSAEgPmmmmmmmmmmmmmmkkgfhggga"
+- "aaaaadfgggmmmPmmmmmmmmPmmllATAgglmmmmmmmmPmmmmkkffhgggb"
+- "aaaahfgggkklllkkkkkllgggllllUllllggggglkkkkkkkkkfffgggb"
+- "aaaahgggkllllllkkklggggglllmmmlllllggglkkkkkgggkhhfgggb"
+- "aaaaagfgggbbbbbbbbgggggggfffesfffhgggggbbbgggggghffggbb"
+- "aaaaaahffddccbbbbbbbggggfffhffKhffgggggbbffggeghhfgggbb"
+- "aaaaaaaaaccccccbbccbbggggffheefhhhfgggccdfheheheeeggbbb"
+- "aaaaaaaaaaaaaccccccccccgghftheOfhffgggcccdheheeeegggbba"
+- "aaaaaaaaaaaaaaaaaaccccbbghfffeehffgggbcccdeheeeegggbbaa"
+- "aaaaaaaaaaaaaaaaaaaaaccbggdhheheefggbbcaacdddeedccccaaa"
+- "aaaaaaaaaaaaaaaaaaaaaacbbddeehdddddbbbaaaaccbbdccccaaaa"

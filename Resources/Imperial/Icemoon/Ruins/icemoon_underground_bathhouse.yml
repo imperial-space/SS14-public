@@ -1,0 +1,33 @@
+# Сконвертировано из icemoon_underground_bathhouse.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 11
+height: 8
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["WallSolid"]}
+  "b": {t: Plating, e: ["WallSolid", "Mirror"]}
+  "c": {t: FloorWhite, e: ["HospitalCurtainsOpen", "AlwaysPoweredWallLight"]}
+  "d": {t: FloorWhite, e: ["HospitalCurtainsOpen"]}
+  "e": {t: FloorWhite, e: ["SinkWide"]}
+  "f": {t: FloorWhite, e: ["Table", "ClothingShoesColorBlack"]}
+  "g": {t: FloorWhite}
+  "h": {t: FloorWhite, e: ["BikeHorn", "Soap"]}
+  "i": {t: FloorWhite, e: ["AlwaysPoweredWallLight@180"]}
+  "j": {t: FloorWhite, e: ["BikeHorn"]}
+  "k": {t: FloorWhite, e: ["AlwaysPoweredWallLight@-90"]}
+  "l": {t: FloorWhite, e: ["AirlockFreezer"]}
+  "m": {t: Space}
+  "n": {t: Plating, e: ["WallWood"]}
+  "o": {t: FloorWood}
+  "p": {t: FloorWood, e: ["TableWood", "AlwaysPoweredSmallLight"]}
+  "q": {t: FloorWood, e: ["BookshelfFilled"]}
+  "r": {t: FloorIce}
+  "s": {t: FloorWood, e: ["Bed", "BedsheetSpawner"]}
+rows:
+- "aaaaaaabbaa"
+- "acadadaeefa"
+- "aghggggggga"
+- "aggggijggka"
+- "aalaaaaalaa"
+- "mnopqnrrrrm"
+- "mnoosnrrrmm"
+- "mnnnnnmmmmm"

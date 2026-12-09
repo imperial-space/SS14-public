@@ -1,0 +1,68 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation at https://github.com/tgstation/tgstation",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "nduct"
+                   },
+                   {
+                       "name":  "nduct_n"
+                   },
+                   {
+                       "name":  "nduct_s"
+                   },
+                   {
+                       "name":  "nduct_e"
+                   },
+                   {
+                       "name":  "nduct_w"
+                   },
+                   {
+                       "name":  "nduct_n_s"
+                   },
+                   {
+                       "name":  "nduct_e_w"
+                   },
+                   {
+                       "name":  "nduct_n_e"
+                   },
+                   {
+                       "name":  "nduct_s_w"
+                   },
+                   {
+                       "name":  "nduct_s_e"
+                   },
+                   {
+                       "name":  "nduct_n_w"
+                   },
+                   {
+                       "name":  "nduct_n_s_w"
+                   },
+                   {
+                       "name":  "nduct_n_s_e"
+                   },
+                   {
+                       "name":  "nduct_s_e_w"
+                   },
+                   {
+                       "name":  "nduct_n_e_w"
+                   },
+                   {
+                       "name":  "nduct_n_s_e_w"
+                   },
+                   {
+                       "name":  "ducts"
+                   },
+                   {
+                       "name":  "ducts_2"
+                   },
+                   {
+                       "name":  "ducts_3"
+                   }
+               ]
+}

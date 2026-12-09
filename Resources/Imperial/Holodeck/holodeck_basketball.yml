@@ -1,0 +1,31 @@
+# Сконвертировано из holodeck_basketball.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["ClosetSteelBase", "ClothingUniformJumpsuitColorRed", "ClothingUniformJumpsuitColorRed", "ClothingShoesColorRed", "ClothingShoesColorRed", "LightPostSmall"]}
+  "b": {t: FloorSteel, e: ["Table", "WindowDirectional@90"]}
+  "c": {t: FloorSteel}
+  "d": {t: FloorSteel, e: ["LightPostSmall"]}
+  "e": {t: FloorSteel, e: ["Table", "WindowDirectional@-90"]}
+  "f": {t: FloorSteel, e: ["ClosetSteelBase", "ClothingUniformJumpsuitColorRed", "ClothingUniformJumpsuitColorRed", "ClothingShoesColorRed", "ClothingShoesColorRed"]}
+  "g": {t: FloorSteel, e: ["ChairPilotSeat@90"]}
+  "h": {t: FloorSteel, e: ["ChairPilotSeat@90", "WindowDirectional@90"]}
+  "i": {t: FloorSteel, e: ["ChairPilotSeat@-90", "WindowDirectional@-90"]}
+  "j": {t: FloorSteel, e: ["ChairPilotSeat@-90"]}
+  "k": {t: FloorSteel, e: ["Windoor@90"]}
+  "l": {t: FloorSteel, e: ["Windoor@-90"]}
+  "m": {t: FloorSteel, e: ["ChairPilotSeat@-90", "LightPostSmall"]}
+  "n": {t: FloorSteel, e: ["Basketball"]}
+  "o": {t: FloorSteel, e: ["ClosetSteelBase", "ClothingUniformJumpsuitColorGreen", "ClothingUniformJumpsuitColorGreen", "ClothingShoesColorGreen", "ClothingShoesColorGreen"]}
+rows:
+- "abccccdef"
+- "ghcccccij"
+- "ghcccccij"
+- "ckcdccclc"
+- "ghcccccim"
+- "ghccnccij"
+- "dkccccclc"
+- "ghcccdcij"
+- "ghcccccij"
+- "obccccceo"

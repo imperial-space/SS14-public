@@ -1,0 +1,26 @@
+# Сконвертировано из icemoon_underground_wrath.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 15
+height: 15
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["WallRock"]}
+  "b": {t: FloorIce}
+  "c": {t: FloorIce, e: ["ImperialWispLantern"]}
+  "d": {t: FloorIce, e: ["ImperialIcemoonDemonicPortal"]}
+  "e": {t: FloorIce, e: ["ImperialButcheringGloves"]}
+rows:
+- "aaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaa"
+- "aaaaabbbbbaaaaa"
+- "aaabbbbbbbbbaaa"
+- "aaabbbbbbbbbaaa"
+- "aabbbbbbbbbbbaa"
+- "aabbbbbcbbbbbaa"
+- "aabbbbbdbbbbbaa"
+- "aabbbbebbbbbbaa"
+- "aabbbbbbbbbbbaa"
+- "aaabbbbbbbbbaaa"
+- "aaabbbbbbbbbaaa"
+- "aaaaabbbbbaaaaa"
+- "aaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaa"

@@ -1,0 +1,92 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/ui/achievements/achievements.dmi)",
+    "size":  {
+                 "x":  76,
+                 "y":  76
+             },
+    "states":  [
+                   {
+                       "name":  "default"
+                   },
+                   {
+                       "name":  "firstboss"
+                   },
+                   {
+                       "name":  "bbgum"
+                   },
+                   {
+                       "name":  "colossus"
+                   },
+                   {
+                       "name":  "drake"
+                   },
+                   {
+                       "name":  "hierophant"
+                   },
+                   {
+                       "name":  "legion"
+                   },
+                   {
+                       "name":  "miner"
+                   },
+                   {
+                       "name":  "basemisc"
+                   },
+                   {
+                       "name":  "baseskill"
+                   },
+                   {
+                       "name":  "fishing_hat"
+                   },
+                   {
+                       "name":  "meteors"
+                   },
+                   {
+                       "name":  "clownking"
+                   },
+                   {
+                       "name":  "clownthanks"
+                   },
+                   {
+                       "name":  "longshift"
+                   },
+                   {
+                       "name":  "ashascend"
+                   },
+                   {
+                       "name":  "fleshascend"
+                   },
+                   {
+                       "name":  "rustascend"
+                   },
+                   {
+                       "name":  "voidascend"
+                   },
+                   {
+                       "name":  "bladeascend"
+                   },
+                   {
+                       "name":  "cosmicascend"
+                   },
+                   {
+                       "name":  "lockascend"
+                   },
+                   {
+                       "name":  "moonascend"
+                   },
+                   {
+                       "name":  "archmage"
+                   },
+                   {
+                       "name":  "cult_shuttle_omfg"
+                   },
+                   {
+                       "name":  "desensitized"
+                   },
+                   {
+                       "name":  "baseboss"
+                   }
+               ]
+}

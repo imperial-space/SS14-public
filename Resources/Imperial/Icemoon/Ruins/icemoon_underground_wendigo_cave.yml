@@ -1,0 +1,44 @@
+# Сконвертировано из icemoon_underground_wendigo_cave.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 33
+height: 32
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: FloorIce}
+  "c": {t: Plating, e: ["WallRockSnow"]}
+  "d": {t: FloorCave}
+  "e": {t: FloorCave, e: ["MobImperialWendigo"]}
+  "f": {t: FloorIce, e: ["MobRandomCargoCorpse"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaabbbbbbbbbbaaaaaaaaaaa"
+- "aaaaaabbbbbbbbbbbbbbbbbbbbaaaaaaa"
+- "aaaaabbbbbbccbbbbbbbbccbbbbaaaaaa"
+- "aaaabbbbbbccccccbbbcccccbbbbaaaaa"
+- "aaabbbbccccccccccccccccccbbbbaaaa"
+- "aabbbbcccccdbccccccbbdcccbbbbbaaa"
+- "aabbbcccccbdbbccccdbbdbccccbbbbaa"
+- "aabcccccccdddddddddbddbbccccbbbaa"
+- "aabccccccbbddddddddbdddddcccbbbaa"
+- "aabbccccbbbbddddddddddddbbccbbbaa"
+- "aabbccccbddbbbdddddddddbbbccbbbaa"
+- "aabbcccbbbddddddddddbbbbbbcccbbaa"
+- "aabbbccbdbbdddddddddddddbccccbbaa"
+- "aabbbccbddddddddedddddddbccccbbaa"
+- "aabbbccbbddddddddddddbbbbcccccbaa"
+- "aabbbccbbdddddddddddddbbbbccccbaa"
+- "aabbccccbdbbddddddddddddbbccccbaa"
+- "aabbccccbbbddddddddddddddcccccbaa"
+- "aabbcccccbbddddddddddbbbcccccbbaa"
+- "aabbccccccdddddddddddbbbccccbbbaa"
+- "aabbcbbcccbbddddbbddddbccccbbbbaa"
+- "aabbbbbccccbbddbbbdddccccbbbbbbaa"
+- "aaabbbbbcccccccccccccccccbbbbbaaa"
+- "aaaabbbbbcccccccddccccccbbbbbaaaa"
+- "aaaaabbbbbbcccbddbbcccbbbbbbaaaaa"
+- "aaaaaabbbbbbbbbfbbbbbbbbbbbaaaaaa"
+- "aaaaaaaaaaaaabbbbbbbaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

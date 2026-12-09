@@ -1,0 +1,14 @@
+# datum/reagent/fuel/unholywater: 0.5u/с, лечит культистов, травит остальных.
+
+- type: reagent
+  id: UnholyWater
+  name: reagent-name-unholy-water
+  desc: reagent-desc-unholy-water
+  flavor: bitter
+  color: "#1a0010"
+  physicalDesc: reagent-physical-desc-viscous
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:CultUnholyWater

@@ -1,0 +1,18 @@
+# Сконвертировано из holodeck_emptycourt.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["LightPostSmall"]}
+  "b": {t: FloorSteel}
+rows:
+- "abbbbbabb"
+- "bbbbbbbbb"
+- "bbbbbbbbb"
+- "bbbabbbbb"
+- "bbbbbbbba"
+- "bbbbbbbbb"
+- "abbbbbbbb"
+- "bbbbbabbb"
+- "bbbbbbbbb"
+- "bbbbbbbbb"

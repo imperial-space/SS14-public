@@ -1,0 +1,139 @@
+# Сконвертировано из icemoon_surface_gloves.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 27
+height: 26
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: Plating, e: ["WallRock"]}
+  "ac": {t: Plating, e: ["WallSolid"]}
+  "ad": {t: Plating, e: ["WallSolidRust"]}
+  "ae": {t: FloorIce}
+  "af": {t: PlatingDamaged, e: ["SinkWide"]}
+  "ag": {t: Plating, e: ["AlwaysPoweredSmallLight"]}
+  "ah": {t: Plating, e: ["Rack", "MopItem", "Bucket"]}
+  "ai": {t: Plating, e: ["JanitorialTrolley"]}
+  "aj": {t: Plating}
+  "ak": {t: PlatingDamaged, e: ["ImperialPuzzleDigitRoroco"]}
+  "al": {t: PlatingDamaged}
+  "am": {t: Plating, e: ["ReinforcedWindow", "Grille"]}
+  "an": {t: Plating, e: ["ImperialPuzzleDigitRoroco", "WallSolid", "RandomPosterLegit"]}
+  "ao": {t: FloorDarkMono, e: ["VendingMachineCoffee"]}
+  "ap": {t: Plating, e: ["WallSolid", "ImperialPuzzlePinPadRoroco"]}
+  "aq": {t: Plating, e: ["Airlock", "Firelock", "ImperialPuzzleShuttersRoroco", "ImperialBearTrap"]}
+  "ar": {t: Plating, e: ["WallSolid", "SignalButton"]}
+  "as": {t: FloorDarkMono, e: ["VendingMachineSnack"]}
+  "at": {t: FloorDarkMono, e: ["WaterCooler"]}
+  "au": {t: FloorSteel}
+  "av": {t: FloorSteelOffset}
+  "aw": {t: FloorSteelOffset, e: ["Firelock"]}
+  "ax": {t: Plating, e: ["FireExtinguisher"]}
+  "ay": {t: PlatingSnow}
+  "az": {t: FloorDarkMono, e: ["ClosetEmergencyFilledRandom", "ImperialPuzzleDigitRoroco"]}
+  "aA": {t: FloorSteelOffset, e: ["AlwaysPoweredLightSodium@180"]}
+  "aB": {t: Plating, e: ["AirlockMaint"]}
+  "aC": {t: FloorSteelMono, e: ["AirlockExternal"]}
+  "aD": {t: FloorSteelMono}
+  "aE": {t: FloorSteelOffset, e: ["AlwaysPoweredLightSodium@-90"]}
+  "aF": {t: Plating, e: ["WallSolid", "ExtinguisherCabinetFilled"]}
+  "aG": {t: FloorDarkMono, e: ["Firelock", "Airlock"]}
+  "aH": {t: FloorDarkMono, e: ["Firelock"]}
+  "aI": {t: FloorSteel, e: ["AirlockGlass", "Firelock"]}
+  "aJ": {t: Plating, e: ["WallSolid", "FireAlarm"]}
+  "aK": {t: FloorSteelMono, e: ["AlwaysPoweredSmallLight@-90"]}
+  "aL": {t: FloorDarkMono}
+  "aM": {t: Plating, e: ["Window", "Grille"]}
+  "aN": {t: Plating, e: ["Rack", "BoxCardboard", "Catwalk"]}
+  "aO": {t: Plating, e: ["Catwalk"]}
+  "aP": {t: FloorDarkMono, e: ["ConveyorBelt"]}
+  "aQ": {t: FloorWood, e: ["PottedPlantRandom", "CarpetBlue"]}
+  "aR": {t: FloorWood, e: ["CarpetBlue"]}
+  "aS": {t: Plating, e: ["Girder"]}
+  "aT": {t: Plating, e: ["Rack", "MaterialCardboard1", "Catwalk"]}
+  "aU": {t: FloorDarkMono, e: ["Crowbar", "ClosetSteelBase"]}
+  "aV": {t: FloorFreezer, e: ["Airlock"]}
+  "aW": {t: FloorFreezer, e: ["SinkWide"]}
+  "aX": {t: Plating, e: ["WallSolid", "Mirror"]}
+  "aY": {t: Plating, e: ["AlwaysPoweredSmallLight@90"]}
+  "aZ": {t: Plating, e: ["ImperialPuzzleDigitRoroco", "WallSolid"]}
+  "a0": {t: FloorDarkMono, e: ["ClosetFireFilled"]}
+  "a1": {t: FloorWood, e: ["ChairOfficeLight", "CarpetBlue"]}
+  "a2": {t: FloorFreezer, e: ["ImperialToiletRorocoKey@90", "AlwaysPoweredSmallLight@-90"]}
+  "a3": {t: Plating, e: ["PortableGeneratorPacman"]}
+  "a4": {t: Plating, e: ["SMESBasic"]}
+  "a5": {t: Plating, e: ["WallReinforced"]}
+  "a6": {t: FloorFreezer, e: ["ImperialPuzzleDoorRoroco", "Firelock"]}
+  "a7": {t: Plating, e: ["WallReinforced", "FireAlarm"]}
+  "a8": {t: Plating, e: ["ImperialPuzzleDigitRoroco", "AlwaysPoweredSmallLight@180", "ClosetSteelBase", "Catwalk"]}
+  "a9": {t: FloorWood, e: ["TableWood", "ImperialPuzzleDigitRoroco", "CarpetBlue"]}
+  "ba": {t: FloorWood, e: ["TableWood", "AlwaysPoweredLightSodium@180", "CarpetBlue"]}
+  "bb": {t: Plating, e: ["ImperialPuzzleDigitRoroco", "Rack", "EmergencyOxygenTankFilled", "ClothingMaskBreath"]}
+  "bc": {t: FloorFreezer}
+  "bd": {t: FloorFreezer, e: ["ClosetSteelBase"]}
+  "be": {t: Plating, e: ["ConveyorBelt", "PlasticFlapsOpaque"]}
+  "bf": {t: Plating, e: ["WallReinforced", "ExtinguisherCabinetFilled"]}
+  "bg": {t: Plating, e: ["AlwaysPoweredSmallLight@180"]}
+  "bh": {t: FloorFreezer, e: ["SinkWide@90"]}
+  "bi": {t: FloorFreezer, e: ["ClosetSteelBase", "AlwaysPoweredSmallLight@-90", "MobRandomCargoCorpse"]}
+  "bj": {t: FloorFreezer, e: ["TableReinforced", "ClothingHandsGlovesLeather", "SawElectric"]}
+  "bk": {t: FloorFreezer, e: ["OperatingTable", "ClothingHandsGlovesColorYellow", "AlwaysPoweredSmallLight"]}
+  "bl": {t: FloorFreezer, e: ["ConveyorBelt"]}
+  "bm": {t: FloorFreezer, e: ["OperatingTable", "AlwaysPoweredSmallLight"]}
+  "bn": {t: FloorFreezer, e: ["TableReinforced", "Scalpel", "SawElectric"]}
+  "bo": {t: Plating, e: ["ImperialPuzzleDotsRoroco"]}
+  "bp": {t: FloorFreezer, e: ["AirlockFreezer", "Firelock"]}
+  "bq": {t: FloorFreezer, e: ["TwoWayLever"]}
+  "br": {t: Plating, e: ["AirlockMaint", "Catwalk"]}
+  "bs": {t: Plating, e: ["AlwaysPoweredSmallLight@-90"]}
+  "bt": {t: Plating, e: ["AirlockExternal"]}
+  "bu": {t: PlatingSnow, e: ["#Rock06"]}
+  "bv": {t: FloorFreezer, e: ["AirlockHatch", "Firelock"]}
+  "bw": {t: FloorDarkMono, e: ["Windoor@180", "Windoor", "TableReinforced", "Firelock"]}
+  "bx": {t: FloorDarkMono, e: ["Windoor", "Windoor@180", "TableReinforced", "Firelock"]}
+  "by": {t: Plating, e: ["WaterTankFull"]}
+  "bz": {t: PlatingDamaged, e: ["AirlockExternal", "AlwaysPoweredWallLight"]}
+  "bA": {t: FloorDarkMono, e: ["SinkWide@90"]}
+  "bB": {t: FloorDarkMono, e: ["Rack", "ToolboxMechanicalFilled", "AlwaysPoweredlightBlack"]}
+  "bC": {t: FloorDarkMono, e: ["Rack", "BaseBallBat", "HydroponicsToolHatchet"]}
+  "bD": {t: FloorDarkMono, e: ["AlwaysPoweredlightBlack"]}
+  "bE": {t: FloorDarkMono, e: ["ClosetEmergencyFilledRandom"]}
+  "bF": {t: FloorIce, e: ["FenceMetalStraight"]}
+  "bG": {t: FloorDarkMono, e: ["WindowReinforcedDirectional@-90"]}
+  "bH": {t: FloorIce, e: ["MobRandomCargoCorpse"]}
+  "bI": {t: FloorIce, e: ["FenceMetalGate@-90"]}
+  "bJ": {t: Plating, e: ["ImperialPuzzleDigitRoroco", "WallReinforced"]}
+  "bK": {t: FloorGrass, e: ["FloorWaterEntity"]}
+  "bL": {t: FloorGrass, e: ["#Grassa2"]}
+  "bM": {t: FloorGrass}
+  "bN": {t: FloorDarkMono, e: ["Windoor@-90"]}
+  "bO": {t: FloorIce, e: ["SalvageIDCard"]}
+  "bP": {t: FloorGrass, e: ["#Grassb1"]}
+  "bQ": {t: FloorGrass, e: ["AlwaysPoweredLightSodium@180"]}
+  "bR": {t: FloorIce, e: ["FenceMetalCorner"]}
+  "bS": {t: FloorIce, e: ["FenceMetalStraight@-90"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaacadacacacaaaaabababababababaaaaaa"
+- "aaaaaaaaaaaaaaaeaeaaacafagahacaaabababadacacadabaaaaaa"
+- "aaaaaaaaaaaeaeaeacacacaiajajacacacacabadakalacababaaaa"
+- "aaaaaeaeaeaeacamanaoacapaqaracasatacacacadajacababaaaa"
+- "aaaeaeaeaeacacauavavawavavavavavavauacajagaxacadaaaaaa"
+- "aaayadamamacazavauavawavavavavaAavauaBajajajaladaaaaaa"
+- "ayayaCaDaDaCauauaEaFacaGaHacacacaIaJacajajajajacaaaaaa"
+- "ayayamaDaKacavaLavaMaNaOaLaPaMaQaRaRacacacaSajacaaaaaa"
+- "ayayaCaDaDaCauauavaMaTaOaUaPaMaRaRaRaVaWaXaYajacacacac"
+- "aeayaZamamaJa0auauaMaTaOaLaPaMa1aRa1aca2acajajada3a4ac"
+- "aeaeaeaeabaca5a5a6a5a7a8aLaPaMa9aRbaaJaraZajajaBajbbac"
+- "aaaeaeabababa5bcbcbda5a5a5bea5a5bfacacajajajajacbgalad"
+- "aaaaaeabababa5bhbcbiacbjbkblbmbna5boajajajajadacacacac"
+- "aaaaaeaeababa5bcbcbcbpbcbcbqbcbcbraOajbsacbtacbuaeaaaa"
+- "aaaaaaaeaeaba5a5bvacacaJbwaFbxaca5a5ajbyacajbzayaeaaaa"
+- "aaaaaaaaaeababa7bAaLbBbCaLaLaLbDbEa5aOadacamadaaaaaaaa"
+- "aaaaaaaaaebFaba5aLaLaLaLaLaLaLaLaLbraOamaeaeaaaaaaaaaa"
+- "aaaaaaaaaebFaea5bcacamamamamambGa5a5acacaeaaaaaaaaaaaa"
+- "aaaaaaaabHbIaebJa5a5bKbLbMbMbMbNa5abaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaebFaeaeaba5bMbMbMbMbMa5a5abaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaebFaebOaea5a5bPbQbMa5a5aeaeaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaabFaeaeaeaba5a5a5a5a5abababaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaabFaeaeaeababababababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaabRbSbSbSbSababaeababaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaeaaaaaeaeabaeaeaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

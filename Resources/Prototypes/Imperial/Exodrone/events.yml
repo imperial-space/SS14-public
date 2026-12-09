@@ -1,0 +1,454 @@
+# /datum/exploration_event TG: ресурсы, опасности и торговцы. Пустые находки (fluff) — строки из imperialExoFlavor.
+# Инструменты: welder, translator, laser, multitool, drill.
+
+# --- Ресурсы ---
+
+- type: imperialExoEvent
+  id: ConcealedCache
+  kind: Resource
+  name: тайник
+  bands:
+    Increased Density: 1
+  tool: welder
+  discoveryLog: Обнаружен хитро спрятанный запертый тайник.
+  description: Вы замечаете ловко спрятанный металлический контейнер.
+  noToolDescription: Без сварки его не открыть.
+  hasToolDescription: Можно попробовать вскрыть его сваркой.
+  actionText: Вскрыть сваркой
+  delayMessage: Вскрытие тайника...
+  successLog: Тайник вскрыт.
+  loot: maint
+
+- type: imperialExoEvent
+  id: Remnants
+  kind: Resource
+  name: высохший труп
+  requiredTraits: [ "ruins" ]
+  tool: multitool
+  discoveryLog: Обнаружен труп гуманоида.
+  description: Вы находите высохший труп гуманоида, слишком повреждённый для опознания. Рядом лежит запертый портфель.
+  noToolDescription: Без мультитула его не открыть.
+  hasToolDescription: Можно попробовать взломать его мультитулом!
+  actionText: Взломать
+  delayMessage: Взлом...
+  successLog: Портфель вскрыт.
+  loot: cash
+
+- type: imperialExoEvent
+  id: Gunfight
+  kind: Resource
+  name: следы перестрелки
+  requiredTraits: [ "ruins" ]
+  tool: drill
+  discoveryLog: Обнаружено место давней перестрелки.
+  description: Всё усыпано гильзами и опалено лазерами. Под завалом рядом что-то виднеется.
+  noToolDescription: Без бура до этого не добраться.
+  hasToolDescription: Завал можно убрать буром!
+  actionText: Разобрать завал
+  delayMessage: Бурение...
+  successLog: Завал разобран.
+  loot: weapons
+
+- type: imperialExoEvent
+  id: MaintRoom
+  kind: Resource
+  name: запертая техническая комната
+  requiredTraits: [ "technology present", "space station" ]
+  tool: multitool
+  discoveryLog: Обнаружена запертая техническая комната.
+  successLog: Забрано содержимое запертой технической комнаты.
+  description: Вы находите запертую техническую комнату. Рядом заметны следы частого хождения.
+  noToolDescription: Без мультитула её не открыть.
+  hasToolDescription: Можно попробовать открыть её мультитулом!
+  actionText: Взломать
+  delayMessage: Взлом...
+  loot: maint
+  amount: 3
+
+- type: imperialExoEvent
+  id: Storage
+  kind: Resource
+  name: склад
+  requiredTraits: [ "technology present", "space station" ]
+  tool: translator
+  discoveryLog: Обнаружен склад, полный ящиков.
+  successLog: По переведённой описи найден ящик медикаментов.
+  description: Вы находите склад, полный неподписанных ящиков. У входа висит опись на непонятном языке.
+  noToolDescription: Все ящики вокруг пусты, а опись без переводчика не прочесть.
+  hasToolDescription: Опись можно перевести переводчиком!
+  actionText: Перевести
+  delayMessage: Перевод описи...
+  loot: drugs
+
+- type: imperialExoEvent
+  id: AlienTools
+  kind: Resource
+  name: инопланетный саркофаг
+  requiredTraits: [ "alien" ]
+  bands:
+    Narrow-band radio waves: 1
+    Exotic Radiation: 1
+  tool: translator
+  discoveryLog: Обнаружен инопланетный саркофаг, покрытый неизвестными символами.
+  successLog: Забрано содержимое инопланетного саркофага.
+  description: Вы находите гигантский инопланетный саркофаг, покрытый неизвестными письменами.
+  noToolDescription: Без переводчика символы не прочесть и саркофаг не открыть.
+  hasToolDescription: Вы переводите символы и находите описание скрытого механизма, открывающего гробницу.
+  actionText: Открыть
+  delayMessage: Открытие...
+  loot: ScalpelAdvanced
+
+- type: imperialExoEvent
+  id: AlienPod
+  kind: Resource
+  name: инопланетная биокапсула
+  requiredTraits: [ "alien" ]
+  bands:
+    Hydrocarbons/Molecular oxygen: 1
+  tool: laser
+  discoveryLog: Обнаружена инопланетная капсула.
+  successLog: Забрано содержимое инопланетной капсулы.
+  description: Вы находите инопланетную биокапсулу, полную странных мешков с похищенными формами жизни.
+  noToolDescription: Без точного лазера капсулу не вскрыть.
+  hasToolDescription: Один мешок можно вскрыть лазером!
+  actionText: Вскрыть
+  delayMessage: Вскрытие...
+  loot: pets
+
+- type: imperialExoEvent
+  id: FuelStorage
+  kind: Resource
+  name: топливное хранилище
+  requiredTraits: [ "spaceship" ]
+  bands:
+    Plasma absorption band: 1
+  tool: multitool
+  discoveryLog: Обнаружено топливное хранилище корабля.
+  description: Вы находите топливное хранилище корабля. К сожалению, на нём электронный замок.
+  successLog: Забрано топливо из хранилища.
+  noToolDescription: Без мультитула замок не взломать.
+  hasToolDescription: Можно попробовать замкнуть замок мультитулом!
+  actionText: Открыть
+  delayMessage: Открытие...
+  loot: ImperialExodroneFuelExotic
+
+- type: imperialExoEvent
+  id: Navigation
+  kind: Resource
+  name: навигационные системы
+  requiredTraits: [ "spaceship" ]
+  tool: translator
+  discoveryLog: Обнаружены навигационные системы корабля.
+  description: Вы находите навигационные системы корабля, закодированные на странном языке. Данными можно воспользоваться с переводчиком.
+  successLog: Получены торговые данные навигационной системы.
+  noToolDescription: Чтобы расшифровать данные, нужен переводчик.
+  hasToolDescription: Навигационные данные можно перевести переводчиком!
+  actionText: Получить данные
+  delayMessage: Получение данных...
+  loot: trade_contract
+
+- type: imperialExoEvent
+  id: UnknownMicrobiome
+  kind: Resource
+  name: неизвестный микробиом
+  requiredTraits: [ "habitable" ]
+  tool: laser
+  discoveryLog: Обнаружен изолированный микробиом.
+  description: Вы находите гигантскую колонию грибов.
+  successLog: Взяты образцы грибов для изучения.
+  noToolDescription: С точным лазером можно было бы срезать образец для изучения.
+  hasToolDescription: Образец колонии можно аккуратно срезать лазером!
+  actionText: Взять образец
+  delayMessage: Взятие образцов...
+  loot: research
+
+- type: imperialExoEvent
+  id: TcgNerd
+  kind: Resource
+  name: жуткий незнакомец
+  requiredTraits: [ "habitable" ]
+  bands:
+    Hydrocarbons/Molecular oxygen: 1
+  tool: translator
+  discoveryLog: Встречен жуткий незнакомец.
+  description: Вы встречаете местного жителя, оборванного и явно чем-то взволнованного.
+  noToolDescription: Без переводчика не понять, что он хочет сказать.
+  hasToolDescription: По лучшему переводу — он хочет поделиться с вами своим хобби!
+  successLog: Получен подарок от незнакомца.
+  actionText: Принять подарок
+  delayMessage: Терпим...
+  loot: PlushieCarp
+
+- type: imperialExoEvent
+  id: CommsSatellite
+  kind: Resource
+  name: заброшенный спутник связи
+  requiredTraits: [ "in space" ]
+  tool: multitool
+  discoveryLog: Обнаружен заброшенный спутник связи.
+  description: Вы находите заброшенный спутник связи. Ключ шифрования цел, но заперт сложным электронным замком.
+  noToolDescription: Чтобы достать ключ, нужен мультитул.
+  hasToolDescription: Замок можно отключить мультитулом и достать ключ!
+  successLog: Из заброшенного спутника извлечён ключ шифрования.
+  actionText: Взломать замок
+  delayMessage: Взлом...
+  loot: EncryptionKeyCommand
+
+- type: imperialExoEvent
+  id: WeldedLocker
+  kind: Resource
+  name: заваренный шкаф
+  requiredTraits: [ "in space" ]
+  tool: welder
+  discoveryLog: Обнаружен наспех заваренный шкаф.
+  description: Вы находите заваренный шкаф, дрейфующий в космосе. Что же там внутри...?
+  noToolDescription: Чтобы забрать содержимое, нужна сварка.
+  hasToolDescription: Шкаф можно разварить сваркой.
+  successLog: Извлечено... что-то жуткое.
+  actionText: Разварить
+  delayMessage: Сварка...
+  loot: maint
+
+- type: imperialExoEvent
+  id: PlasmaDeposit
+  kind: Resource
+  name: месторождение плазмы
+  requiredTraits: [ "on surface" ]
+  bands:
+    Plasma absorption band: 3
+  tool: drill
+  discoveryLog: Обнаружено крупное месторождение плазмы.
+  successLog: Плазма добыта.
+  description: Вы находите богатое поверхностное месторождение плазмы.
+  noToolDescription: Без бура из месторождения ничего не добыть.
+  hasToolDescription: Буром месторождение можно разработать!
+  actionText: Добывать
+  delayMessage: Добыча...
+  loot: SheetPlasma
+
+- type: imperialExoEvent
+  id: MineralDeposit
+  kind: Resource
+  name: месторождение
+  requiredTraits: [ "on surface" ]
+  bands:
+    Increased Density: 3
+  tool: drill
+  noToolDescription: Без бура из месторождения ничего не добыть.
+  hasToolDescription: Буром месторождение можно разработать!
+  actionText: Добывать
+  delayMessage: Добыча...
+  materials:
+    IngotSilver: серебро
+    MaterialBananium10: бананиум
+    IngotGold: золото
+
+# --- Опасности: без нужного инструмента дрон получает урон ---
+
+- type: imperialExoEvent
+  id: DangerCarp
+  kind: Danger
+  name: нападение космического карпа
+  requiredTraits: [ "in space" ]
+  blacklistedTraits: [ "civilized" ]
+  tool: laser
+  deepScanDescription: Повреждения на месте указывают на присутствие космических карпов.
+  description: На вас из засады нападает одинокий космический карп!
+  hasToolActionText: Сражаться
+  noToolActionText: Бежать!
+  hasToolDescription: Вы заряжаете лазер, чтобы отбиться.
+  noToolDescription: Без оружия остаётся только поспешно бежать!
+  avoidLog: Космический карп повержен.
+
+- type: imperialExoEvent
+  id: DangerCarpSurface
+  kind: Danger
+  name: нападение космического карпа
+  requiredTraits: [ "on surface" ]
+  blacklistedTraits: [ "civilized" ]
+  tool: laser
+  deepScanDescription: Повреждения на месте указывают на присутствие космических карпов.
+  description: На вас из засады нападает одинокий космический карп!
+  hasToolActionText: Сражаться
+  noToolActionText: Бежать!
+  hasToolDescription: Вы заряжаете лазер, чтобы отбиться.
+  noToolDescription: Без оружия остаётся только поспешно бежать!
+  avoidLog: Космический карп повержен.
+
+- type: imperialExoEvent
+  id: DangerAssistant
+  kind: Danger
+  name: нападение ассистента
+  requiredTraits: [ "space station" ]
+  tool: laser
+  deepScanDescription: Обнаруженный коэффициент ношения противогазов говорит о крупном скоплении нежелательных лиц.
+  description: Вы встречаете лохматое существо в сером! Это обезумевший ассистент!
+  hasToolActionText: Сражаться
+  noToolActionText: Бежать!
+  hasToolDescription: Вы заряжаете лазер, чтобы отбиться.
+  noToolDescription: Без оружия остаётся только поспешно бежать!
+  avoidLog: Ассистент повержен.
+
+- type: imperialExoEvent
+  id: DangerCollapse
+  kind: Danger
+  name: обвал
+  requiredTraits: [ "ruins" ]
+  tool: drill
+  deepScanDescription: Скан показывает, что конструкции места ветхие; рекомендуется осторожность.
+  description: Пока вы исследуете неизведанный проход, повреждённый потолок обрушивается! Вас завалило обломками.
+  hasToolActionText: Откопаться
+  noToolActionText: Протиснуться.
+  hasToolDescription: Можно выбраться буром.
+  noToolDescription: Без инструментов придётся ободрать пару деталей, чтобы выбраться.
+  avoidLog: Удалось откопаться из обвалившегося прохода.
+
+- type: imperialExoEvent
+  id: DangerLooseWires
+  kind: Danger
+  name: оголённые провода
+  requiredTraits: [ "technology present" ]
+  tool: multitool
+  deepScanDescription: Скан показывает огромное количество повреждённой проводки.
+  description: Позади раздаётся громкий щелчок! Выход загородила связка искрящих высоковольтных проводов.
+  hasToolActionText: Отключить питание
+  noToolActionText: Поджариться.
+  hasToolDescription: Можно попробовать мультитулом отключить питание и выбраться.
+  noToolDescription: Придётся рискнуть электроникой, чтобы выбраться.
+  avoidLog: Удалось уйти от оголённых проводов.
+
+- type: imperialExoEvent
+  id: DangerCosmicRays
+  kind: Danger
+  name: вспышка космических лучей
+  requiredTraits: [ "on surface" ]
+  tool: multitool
+  deepScanDescription: Место открыто космическому излучению. Рекомендуется насадка самодиагностики мультитула.
+  description: Картинка с дрона внезапно сходит с ума! Похоже, дрон попал под вспышку космических лучей. Придётся ждать восстановления сигнала.
+  hasToolDescription: Мультитул должен сам устранить значительную часть повреждений.
+  noToolDescription: Остаётся только ждать и оценивать ущерб.
+  hasToolActionText: Ждать
+  noToolActionText: Ждать
+  avoidLog: Повреждения от космических лучей предотвращены мультитулом.
+
+- type: imperialExoEvent
+  id: DangerAlienSentry
+  kind: Danger
+  name: инопланетная охранная система
+  requiredTraits: [ "alien" ]
+  tool: translator
+  deepScanDescription: Обнаружены автоматические системы охраны неизвестного происхождения.
+  description: Из пола выдвигается опасная на вид машина, мигает странными символами и издаёт пронзительный звук!
+  hasToolDescription: Переводчик распознаёт символы как охранный запрос и предлагает назваться гостем.
+  noToolDescription: Вскоре машина начинает стрелять.
+  hasToolActionText: Назваться
+  noToolActionText: Бежать
+  avoidLog: Инопланетная охрана пройдена.
+
+- type: imperialExoEvent
+  id: DangerBeast
+  kind: Danger
+  name: встреча с чужой фауной
+  requiredTraits: [ "habitable" ]
+  blacklistedTraits: [ "civilized" ]
+  tool: laser
+  deepScanDescription: На месте обнаружена опасная фауна.
+  description: "Вы встречаете необычного зверя (BEAST)! Он готовится к броску."
+  hasToolActionText: Сражаться
+  noToolActionText: Бежать
+  hasToolDescription: Вы заряжаете лазер.
+  noToolDescription: Без оружия остаётся только поспешно бежать!
+  avoidLog: Зверь повержен (BEAST).
+  randomBeast: true
+
+- type: imperialExoEvent
+  id: DangerRad
+  kind: Danger
+  name: облучённый отсек
+  requiredTraits: [ "spaceship" ]
+  tool: multitool
+  deepScanDescription: Скан показывает опасную радиоактивность.
+  description: Вы входите в ничем не примечательный отсек корабля.
+  hasToolActionText: Обойти
+  noToolActionText: Бежать и уменьшить ущерб.
+  hasToolDescription: Мультитул вдруг мигает предупреждением! Отсек впереди облучён, придётся обойти его.
+  noToolDescription: Внезапно дрон сообщает о серьёзных повреждениях — похоже, отсек был сильно облучён.
+  avoidLog: Облучённый отсек обойдён.
+
+# --- Торговцы: меняют предмет из трюма на свой ---
+
+- type: imperialExoEvent
+  id: TraderVendorAi
+  kind: Trader
+  name: разумный автомат с таблетками
+  requiredTraits: [ "technology present" ]
+  bands:
+    Narrow-band radio waves: 2
+  requiresTranslator: false
+  wants:
+    PowerCellHigh: мощная батарея
+  gives:
+    PillCanisterBicaridine: баночка таблеток
+  amount: 3
+
+- type: imperialExoEvent
+  id: TraderFarmersMarket
+  kind: Trader
+  name: фермерский рынок
+  deepScanDescription: На месте замечен участок с необычно высокой концентрацией съедобного.
+  requiredTraits: [ "habitable", "on surface" ]
+  bands:
+    Hydrocarbons/Molecular oxygen: 2
+  wants:
+    PowerCellHigh: мощная батарея
+  gives:
+    KillerTomatoSeeds: семена томата-убийцы
+    GatfruitSeeds: семена ганфрукта
+  amount: 1
+
+- type: imperialExoEvent
+  id: TraderFish
+  kind: Trader
+  name: межзвёздный торговец рыбой
+  requiresTranslator: false
+  deepScanDescription: На месте видна гигантская вывеска «СВЕЖАЯ РЫБА».
+  requiredTraits: [ "habitable", "on surface" ]
+  bands:
+    Hydrocarbons/Molecular oxygen: 2
+  wants:
+    PowerCellHigh: мощная батарея
+  gives:
+    ImperialFishCaseRandom: ящик с рыбой
+  amount: 3
+
+- type: imperialExoEvent
+  id: TraderShadyMerchant
+  kind: Trader
+  name: подозрительный торговец
+  requiresTranslator: false
+  requiredTraits: [ "habitable", "civilized" ]
+  bands:
+    Hydrocarbons/Molecular oxygen: 1
+  wants:
+    OrganHumanHeart: сердце
+    OrganHumanLiver: печень
+    OrganHumanStomach: желудок
+    OrganHumanEyes: глаза
+  gives:
+    MicroBombImplanter: имплантер микробомбы
+  amount: 1
+
+- type: imperialExoEvent
+  id: TraderSurplus
+  kind: Trader
+  name: торговец армейскими излишками
+  deepScanDescription: Расшифрована передача, рекламирующая военные излишки на продажу.
+  requiredTraits: [ "habitable", "civilized" ]
+  bands:
+    Hydrocarbons/Molecular oxygen: 1
+  wants:
+    ClothingOuterArmorBasic: бронежилет
+    ClothingShoesBootsJack: армейские ботинки
+  gives:
+    WeaponLaserGun: лазерная винтовка
+  amount: 3

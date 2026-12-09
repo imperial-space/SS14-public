@@ -1,0 +1,4 @@
+- files: [ "arcade_win.ogg", "arcade_lose.ogg", "arcade_hit.ogg", "arcade_heal.ogg", "arcade_mana.ogg", "arcade_steal.ogg" ]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation (sound/machines/arcade)"
+  source: "https://github.com/tgstation/tgstation"

@@ -1,0 +1,375 @@
+{
+   "adventure_name" : "Ведомый робота",
+   "author" : "Lucky Luther",
+   "deep_scan_description" : "",
+   "loot_categories" : [
+      "trade_contract"
+   ],
+   "nodes" : [
+      {
+         "choices" : [
+            {
+               "delay" : 5,
+               "delay_message" : "Пытаемся связаться с дроном...",
+               "exit_node" : "First Contact",
+               "key" : "choice 0",
+               "name" : "Вызвать другой дрон"
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL",
+               "key" : "choice 1",
+               "name" : "Не обращать внимания на другой дрон"
+            }
+         ],
+         "description" : "Камеры включены. Сквозь звёзды несётся кроваво-красный дрон.\nСкорее всего, он оставляет за собой химический след, чтобы промывать мозги сотрудникам «Нанотрейзен», оказавшимся в пустоте.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/robots_wingman/0.png",
+         "name" : "Date Start"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 5,
+               "delay_message" : "H3AR7.exe загружается...",
+               "exit_node" : "Sentience Achieved",
+               "key" : "choice 2",
+               "name" : "Дождаться загрузки программы."
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Sentience Achieved",
+               "key" : "choice 3",
+               "name" : "Пригрозить Мисс Ред.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : -2
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Lack of Trust",
+               "key" : "choice 4",
+               "name" : "Остановить загадочную программу."
+            }
+         ],
+         "description" : "Кроваво-красный дрон принимает вызов с позывным МИСС РЕД - 05.\nМисс Ред быстро шлёт подряд кучу вопросительных знаков.\nВы замечаете, что ваш дрон по собственной инициативе запускает программу, о которой вы даже не знали.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/robots_wingman/1.png",
+         "name" : "First Contact"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "First Reply",
+               "key" : "choice 5",
+               "name" : "Я тут новенький и надеялся, что ты мне всё покажешь.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "First Reply",
+               "key" : "choice 6",
+               "name" : "Ты, похоже, устаревшая модель, но мне такое нравится.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : -1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "First Reply",
+               "key" : "choice 7",
+               "name" : "Никогда не видел такого милого дрона и решил познакомиться.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : {
+                        "high" : 2,
+                        "low" : -1,
+                        "value_type" : "random"
+                     }
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Love",
+                     "value" : 3
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "First Reply",
+               "key" : "choice 10",
+               "name" : "Ха-ха, прости за угрозу. Я просто так шучу, ха-ха.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : {
+                        "high" : 2,
+                        "low" : -1,
+                        "value_type" : "random"
+                     }
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Love",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Прежде чем вы успеваете разобраться в программе, она переписывает ваши базовые протоколы связи на набор «Идей», которые сгенерировал ваш дрон.\nА ещё появилась шкала ЛЮБВИ: $$Love",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Sentience Achieved"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "Second Reply",
+               "key" : "choice 11",
+               "name" : "Твоё любопытство восхитительно.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Second Reply",
+               "key" : "choice 12",
+               "name" : "Я влюбился в тебя с первого взгляда.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : {
+                        "high" : 2,
+                        "low" : -1,
+                        "value_type" : "random"
+                     }
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Second Reply",
+               "key" : "choice 13",
+               "name" : "Слушай, если тебе нужен какой-нибудь мачо, который будет о тебя ноги вытирать, — пожалуйста. Ты упустила ХОРОШЕГО- ПАРНЯ-.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Set",
+                     "quality" : "Love",
+                     "value" : 0
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : "<=",
+                     "quality" : "Love",
+                     "value" : 3
+                  }
+               ]
+            }
+         ],
+         "description" : "Мисс Ред отвечает очередной порцией вопросительных знаков.\nШкала ЛЮБВИ: $$Love",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "First Reply"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 5,
+               "delay_message" : "Отправка сообщения...",
+               "exit_node" : "Realization",
+               "key" : "choice 14",
+               "name" : "Ты мой лучший друг-..."
+            },
+            {
+               "delay" : 5,
+               "delay_message" : "Отправка сообщения...",
+               "exit_node" : "Realization",
+               "key" : "choice 15",
+               "name" : "Хочу посмотреть, к чему это приведёт-...",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 5,
+               "delay_message" : "Отправка сообщения...",
+               "exit_node" : "Realization",
+               "key" : "choice 16",
+               "name" : "Как насчёт...?-...",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Remove",
+                     "quality" : "Love",
+                     "value" : {
+                        "high" : 2,
+                        "low" : -2,
+                        "value_type" : "random"
+                     }
+                  }
+               ]
+            }
+         ],
+         "description" : "Мисс Ред начинает набирать сообщение, но ваш дрон настаивает, чтобы вы отправили последнюю фразу и закрепили успех.\nШкала ЛЮБВИ: $$Love",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Second Reply"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 5,
+               "delay_message" : "Отправка торгового контракта...",
+               "exit_node" : "WIN",
+               "key" : "choice 18",
+               "name" : "Принять контракт."
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL",
+               "key" : "choice 19",
+               "name" : "Потребовать второе свидание."
+            }
+         ],
+         "description" : "Получено сообщение от Мисс Ред.\n«Говорит агент дронов Синдиката Аруша Джонсон.\nНе знаю, почему вы так выражаетесь, но если хотите помочь нашему делу, мы можем прислать торговый контракт.\nВ следующий раз просто обращайтесь к нашему вербовщику.»",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Realization"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "WIN",
+               "key" : "choice 20",
+               "name" : "До скорого."
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL",
+               "key" : "choice 21",
+               "name" : "Так ты не дрон?"
+            }
+         ],
+         "description" : "Получено сообщение от Мисс Ред.\n«Говорит агент дронов Синдиката Аруша Джонсон.\nНе могу поверить, но я чувствую между нами настоящую связь.\nЯ пришлю торговый контракт, чтобы вы могли заработать, а потом прилетайте ко мне — СОЛ7 к югу от $$SITE_NAME\nДо скорого...»",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/robots_wingman/6.png",
+         "name" : "Love Birds"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 5,
+               "delay_message" : "Ракеты приближаются...",
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 22",
+               "name" : "Принять смерть."
+            },
+            {
+               "delay" : 5,
+               "delay_message" : "Мисс Ред раздумывает...",
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 23",
+               "name" : "Я геймер.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Love",
+                     "value" : {
+                        "high" : 8,
+                        "low" : 0,
+                        "value_type" : "random"
+                     }
+                  }
+               ]
+            }
+         ],
+         "description" : "Кроваво-красный дрон открывает два боковых люка, за которыми пара ракет, и выпускает их в вашу сторону.\nВы подвели своего робо-друга, который уже начинает отключать системы, но шанс ещё есть.",
+         "image" : "signal_lost",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/signal_lost.png",
+         "name" : "Obliteration"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL",
+               "key" : "choice 24",
+               "name" : "Тихо, но драматично вздохнуть."
+            }
+         ],
+         "description" : "Пока вы копаетесь в диспетчере задач, закрывая все новые вкладки, которые открывает ваш дрон, Мисс Ред включает маскировку и исчезает.",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Lack of Trust"
+      }
+   ],
+   "required_site_traits" : [
+      "in space"
+   ],
+   "scan_band_mods" : {
+      "Narrow-band radio waves" : 2
+   },
+   "starting_node" : "Date Start",
+   "starting_qualities" : {
+      "Love" : 3
+   },
+   "triggers" : [
+      {
+         "name" : "True Love",
+         "requirements" : [
+            {
+               "operator" : ">=",
+               "quality" : "Love",
+               "value" : 7
+            }
+         ],
+         "target_node" : "Love Birds"
+      },
+      {
+         "name" : "Complete Failure",
+         "requirements" : [
+            {
+               "operator" : "<=",
+               "quality" : "Love",
+               "value" : 0
+            }
+         ],
+         "target_node" : "Obliteration"
+      }
+   ],
+   "version" : 1
+}

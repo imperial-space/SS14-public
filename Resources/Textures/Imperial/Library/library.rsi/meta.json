@@ -1,0 +1,90 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/obj/service/library.dmi)",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "scanner"
+                   },
+                   {
+                       "name":  "bigscanner"
+                   },
+                   {
+                       "name":  "bigscanner1",
+                       "delays":  [
+                                      [
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "bigscanner2"
+                   },
+                   {
+                       "name":  "binder"
+                   },
+                   {
+                       "name":  "binder1",
+                       "delays":  [
+                                      [
+                                          0.069999999999999993,
+                                          0.069999999999999993,
+                                          0.08,
+                                          0.08,
+                                          0.09,
+                                          0.09,
+                                          0.1,
+                                          0.1,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "binder2"
+                   },
+                   {
+                       "name":  "random_bookcase"
+                   },
+                   {
+                       "name":  "random_book"
+                   }
+               ]
+}

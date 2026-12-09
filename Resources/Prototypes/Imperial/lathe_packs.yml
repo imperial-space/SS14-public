@@ -4,7 +4,14 @@
 - type: latheRecipePack
   id: ImperialCircuitStatic
   recipes:
+  - XenobioConsoleComputerCircuitboard # Imperial Xenobiology
+  - XenoSlimeGrinderMachineCircuitboard # Imperial Xenobiology
+  - SlimeMonkeyRecyclerMachineCircuitboard # Imperial Xenobiology
+  - VatGrowerMachineCircuitboard # Imperial Xenobiology
   - PrinterDocMachineCircuitboard # Imperial PrinterDoc
+  - ImperialDnaScannerMachineCircuitboard # Imperial Genetics
+  - ImperialDnaConsoleComputerCircuitboard # Imperial Genetics
+  - ImperialDnaInfuserMachineCircuitboard # Imperial Genetics
 
 - type: latheRecipePack
   id: ImperialSecurityStatic

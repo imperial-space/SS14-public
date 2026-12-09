@@ -1,0 +1,890 @@
+# Мобы Ледяной луны TG: code/modules/mob/living/basic/icemoon и lavaland (лобстросити, златожор, снежный легион).
+
+- type: entity
+  abstract: true
+  parent: [ BaseMobAsteroid, MobBloodstream ]
+  id: ImperialIcemoonMobBase
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+    blackboard:
+      VisionRadius: !type:Single
+        7
+      AggroVisionRadius: !type:Single
+        9
+      NavSmash: !type:Bool
+        true
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/mobs.rsi
+  - type: NoSlip
+  - type: LavalandStormImmune
+  - type: LavalandMegafaunaSleep
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - FootstepSound
+    - DoorBumpOpener
+
+# --- Белый волк: стайный охотник ---
+
+- type: entity
+  parent: ImperialIcemoonMobBase
+  id: MobImperialIcemoonWolf
+  name: белый волк
+  description: Стайный охотник пустошей Ледяной луны. Поодиночке — лишь помеха, но в стае опасен.
+  components:
+  # tameable: сырое мясо, 15% +5% за неудачу; приручённого можно оседлать.
+  - type: IcemoonTameable
+  - type: Strap
+    enabled: false
+    position: Stand
+    buckleOffset: "0,0.25"
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyWolfEar
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: whitewolf
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: whitewolf
+      Dead:
+        Base: whitewolf_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      130: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 0.83
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 7.5
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 2
+    - id: MaterialBones1
+      amount: 2
+    - id: ImperialSinew1
+      amount: 2
+
+# --- Белый медведь: звереет от ран ---
+
+- type: entity
+  parent: ImperialIcemoonMobBase
+  id: MobImperialIcemoonPolarBear
+  name: белый медведь
+  description: Агрессивный зверь, защищающий свою территорию с невероятной силой. Не бежит от врагов.
+  components:
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyBearPaw
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: polarbear
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: polarbear
+      Dead:
+        Base: polarbear_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 3.5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 0.8
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 25
+  - type: IcemoonEnrage
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+    blackboard:
+      VisionRadius: !type:Single
+        2
+      AggroVisionRadius: !type:Single
+        7
+      NavSmash: !type:Bool
+        true
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatBear
+      amount: 3
+    - id: MaterialBones1
+      amount: 2
+    - id: ImperialPolarBearHide
+
+- type: entity
+  parent: BaseItem
+  id: ImperialPolarBearHide
+  name: шкура белого медведя
+  description: Толстая белая шкура. Из трёх таких выходит лодка для плазменных рек.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/materials.rsi
+    state: hide
+    color: "#E8EEF2"
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - ImperialPolarBearHide
+
+- type: Tag
+  id: ImperialPolarBearHide
+
+# --- Ледяной дракончик: ледяное дыхание ---
+
+- type: entity
+  parent: ImperialIcemoonMobBase
+  id: MobImperialIcemoonIceWhelp
+  name: ледяной дракончик
+  description: Отпрыск ледяного дрейка. Слабее родителя, но всё равно ужасен.
+  components:
+  - type: IcemoonWhelpBehaviour
+  - type: HTN
+    rootTask:
+      task: ImperialIcemoonWhelpCompound
+    blackboard:
+      VisionRadius: !type:Single
+        7
+      AggroVisionRadius: !type:Single
+        9
+      NavSmash: !type:Bool
+        true
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyTailSpike
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: ice_whelp
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: ice_whelp
+      Dead:
+        Base: ice_whelp_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.8
+    baseSprintSpeed: 2.2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 0.7
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Imperial/Icemoon/demon_attack1.ogg
+    damage:
+      types:
+        Slash: 10
+        Piercing: 10
+  - type: IcemoonFrostBreath
+    damage:
+      types:
+        Cold: 15
+  - type: Butcherable
+    spawned:
+    - id: DiamondOre1
+      amount: 3
+    - id: MaterialBones1
+      amount: 10
+    - id: ImperialSinew1
+      amount: 2
+    - id: ImperialAshDrakeHide1
+
+# --- Ледяной демон (демонический наблюдатель): стреляет льдом, телепортируется, двоится ---
+
+- type: entity
+  parent: [ SimpleSpaceMobBase, FlyingMobBase ]
+  id: MobImperialIcemoonIceDemon
+  name: демонический наблюдатель
+  description: Создание целиком изо льда, изнутри струится блюспейс-энергия.
+  components:
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyIceDemonCube
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleRangedHostileCompound
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/mobs.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: ice_demon
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: ice_demon
+      Dead:
+        Base: ice_demon
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 80
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4
+  - type: BatteryAmmoProvider
+    proto: ImperialIceDemonBolt
+    fireCost: 50
+  - type: BatterySelfRecharger
+    autoRechargeRate: 50
+  - type: Battery
+    maxCharge: 1000
+    startingCharge: 1000
+  - type: Gun
+    fireRate: 0.7
+    useKey: false
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot: /Audio/Weapons/pierce.ogg
+  - type: CombatMode
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcSlash
+    damage:
+      types:
+        Slash: 15
+  - type: IcemoonIceDemon
+  - type: LavalandMegafaunaSleep
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          XenoBluespaceCrystal:
+            min: 3
+            max: 3
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Imperial/Icemoon/demon_dies.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: [ SimpleSpaceMobBase, FlyingMobBase ]
+  id: MobImperialIcemoonIceDemonAfterimage
+  name: призрачный демонический наблюдатель
+  description: Это какая-то иллюзия?
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/mobs.rsi
+    color: "#FFFFFF50"
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: ice_demon
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: ice_demon
+      Dead:
+        Base: ice_demon
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 80
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4
+  - type: CombatMode
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcSlash
+    damage:
+      types:
+        Slash: 5
+  - type: TimedDespawn
+    lifetime: 15
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: WatcherBolt
+  id: ImperialIceDemonBolt
+  name: ледяной заряд
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser
+      shader: unshaded
+      color: "#9FE0FF"
+  - type: Projectile
+    damage:
+      types:
+        Cold: 10
+
+- type: entity
+  id: ImperialIceDemonSlick
+  name: скользкий лёд
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Effects/chempuff.rsi
+    state: chempuff
+    color: "#CFEFFF99"
+    drawdepth: FloorObjects
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - SlipLayer
+  - type: Slippery
+  - type: StepTrigger
+    intersectRatio: 0.2
+  - type: TimedDespawn
+    lifetime: 10
+
+# --- Снежный легион ---
+
+- type: entity
+  parent: MobLegionNormal
+  id: MobImperialIcemoonSnowLegion
+  suffix: Ледяная луна
+  name: снежный легион
+  description: Легион, вмёрзший в лёд Ледяной луны. Призывает черепа-снаряды.
+  components:
+  # legion death_drops: ядро регенерации и тело заражённого.
+  - type: IcemoonDeathDrops
+    drops:
+    - ImperialRegenerativeCore
+    - SalvageHumanCorpse
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyLegionSkull
+  - type: LavalandMegafaunaSleep
+  - type: Sprite
+    sprite: Imperial/Icemoon/mobs.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: snowlegion_alive
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: snowlegion_alive
+      Dead:
+        Base: snowlegion
+  - type: LegionBoss
+    summonedPrototype: MobImperialIcemoonSnowLegionSkull
+    summonChance: 1.0
+    summonRadius: 2.0
+    decisionCooldown: 2.0
+    normalSpeed: 2.1
+    normalMeleeRange: 3.0
+    chargeDuration: 0.01
+    chargeSpeed: 2.1
+    chargeAccelerationDuration: 0.01
+
+- type: entity
+  parent: MobLegionNormalSkull
+  id: MobImperialIcemoonSnowLegionSkull
+  suffix: Ледяная луна
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/mobs.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: snowlegion_head
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: snowlegion_head
+      Dead:
+        Base: snowlegion_head
+
+# --- Арктический лобстросити: рывок ---
+
+- type: entity
+  parent: ImperialIcemoonMobBase
+  id: MobImperialIcemoonLobstrosity
+  name: арктический лобстросити
+  description: Огромное членистоногое с клешнями-ножницами. Бросается на добычу с разбега.
+  components:
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyLobsterClaw
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: arctic_lobstrosity
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: arctic_lobstrosity
+      Dead:
+        Base: arctic_lobstrosity_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 3.5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 0.7
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 15
+  - type: IcemoonCharge
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatCrab
+      amount: 2
+    - id: MaterialBones1
+      amount: 1
+    - id: ImperialRushGland
+
+# --- Златожор: убегает и закапывается, сыплет руду ---
+
+- type: entity
+  parent: ImperialIcemoonMobBase
+  id: MobImperialIcemoonGoldgrub
+  name: златожор
+  description: Червь, обожающий руду. Если его ранить, он попытается зарыться в землю вместе со всем, что съел.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/goldgrub.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: goldgrub
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: goldgrub
+      Dead:
+        Base: goldgrub_dead
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: HTN
+    rootTask:
+      task: IdleCompound
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      45: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3
+  - type: IcemoonBurrow
+    loot:
+    - GoldOre1
+    - SilverOre1
+    - DiamondOre1
+
+# --- Ледяной олень ---
+
+- type: entity
+  parent: [ BaseMobAsteroid, MobBloodstream ]
+  id: MobImperialIcemoonDeer
+  name: ледяной олень
+  description: Нежное мирное лесное животное. Как оно оказалось на Ледяной луне?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/deer.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: deer
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: deer
+      Dead:
+        Base: deer_dead
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: HTN
+    rootTask:
+      task: IdleCompound
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 3
+
+# --- Пещеры и демонические порталы ---
+
+- type: entity
+  id: ImperialIcemoonCaveEntrance
+  name: вход в пещеру
+  description: Дыра в земле, полная чудовищ, готовых её защищать.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: Imperial/Icemoon/nest.rsi
+    state: hole
+    offset: 0, 0.5
+    drawdepth: FloorObjects
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IcemoonSpawner
+    mobs:
+    - MobImperialIcemoonWolf
+    maxMobs: 3
+
+- type: entity
+  parent: ImperialIcemoonCaveEntrance
+  id: ImperialIcemoonCaveEntrancePolarBear
+  suffix: Медведи
+  components:
+  - type: IcemoonSpawner
+    mobs:
+    - MobImperialIcemoonPolarBear
+    maxMobs: 1
+    interval: 60
+    clearRadius: 1
+
+- type: entity
+  parent: ImperialIcemoonCaveEntrance
+  id: ImperialIcemoonDemonicPortal
+  name: демонический портал
+  description: Портал в иной мир — обычные существа там не выжили бы.
+  components:
+  - type: Sprite
+    state: nether
+  - type: PointLight
+    radius: 1.5
+    energy: 1.5
+    color: "#FF6666"
+  - type: IcemoonSpawner
+    mobs:
+    - MobImperialIcemoonIceDemon
+    maxMobs: 5
+    clearRadius: 5
+    portal: true
+
+- type: entity
+  parent: ImperialIcemoonDemonicPortal
+  id: ImperialIcemoonDemonicPortalWhelp
+  suffix: Дракончики
+  components:
+  - type: IcemoonSpawner
+    mobs:
+    - MobImperialIcemoonIceWhelp
+    maxMobs: 5
+    clearRadius: 5
+    portal: true
+
+- type: entity
+  parent: ImperialIcemoonDemonicPortal
+  id: ImperialIcemoonDemonicPortalLegion
+  suffix: Снежные легионы
+  components:
+  - type: IcemoonSpawner
+    mobs:
+    - MobImperialIcemoonSnowLegion
+    maxMobs: 5
+    clearRadius: 5
+    portal: true
+
+- type: entity
+  id: ImperialIcemoonCollapsingPortal
+  name: схлопывающийся демонический портал
+  description: Он медленно тает!
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/nest.rsi
+    state: nether
+    offset: 0, 0.5
+    color: "#FFFFFF80"
+  - type: Transform
+    anchored: true
+
+# --- Эффекты ледяного дыхания ---
+
+- type: entity
+  id: ImperialFrostBreathEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke
+    color: "#BFEFFF"
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 0.8
+
+- type: entity
+  id: ImperialIceWhelpTelegraph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/mobs.rsi
+    state: ice_whelp_telegraph_dir
+    drawdepth: Effects
+    noRot: false
+  - type: TimedDespawn
+    lifetime: 0.6
+
+- type: entity
+  id: ImperialIceWhelpTelegraphAll
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/mobs.rsi
+    state: ice_whelp_telegraph_all
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 0.6
+
+# --- Слои мобов для биома (weighted_mob_spawn_list) ---
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonWolves
+  prototype: MobImperialIcemoonWolf
+  minGroupSize: 2
+  maxGroupSize: 4
+  maxCount: 12
+  radius: 4
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonPolarBears
+  prototype: MobImperialIcemoonPolarBear
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 6
+  radius: 2
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonLobstrosities
+  prototype: MobImperialIcemoonLobstrosity
+  minGroupSize: 1
+  maxGroupSize: 2
+  maxCount: 4
+  radius: 3
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonGoldgrubs
+  prototype: MobImperialIcemoonGoldgrub
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 4
+  radius: 2
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonDeer
+  prototype: MobImperialIcemoonDeer
+  minGroupSize: 2
+  maxGroupSize: 3
+  maxCount: 4
+  radius: 3
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonSnowLegions
+  prototype: MobImperialIcemoonSnowLegion
+  minGroupSize: 1
+  maxGroupSize: 2
+  maxCount: 10
+  radius: 3
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonIceDemons
+  prototype: MobImperialIcemoonIceDemon
+  minGroupSize: 1
+  maxGroupSize: 2
+  maxCount: 8
+  radius: 3
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonIceWhelps
+  prototype: MobImperialIcemoonIceWhelp
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 5
+  radius: 2
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonCaves
+  prototype: ImperialIcemoonCaveEntrance
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 4
+  radius: 1
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonBearCaves
+  prototype: ImperialIcemoonCaveEntrancePolarBear
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 4
+  radius: 1
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonPortals
+  prototype: ImperialIcemoonDemonicPortal
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 3
+  radius: 1
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonWhelpPortals
+  prototype: ImperialIcemoonDemonicPortalWhelp
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 3
+  radius: 1
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonLegionPortals
+  prototype: ImperialIcemoonDemonicPortalLegion
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 3
+  radius: 1
+
+# lavaland_mob/raptor: 15 на поверхности и в пещерах, 25 в глубине.
+- type: biomeMarkerLayer
+  id: ImperialIcemoonRaptors
+  prototype: ImperialRaptorSpawner
+  minGroupSize: 1
+  maxGroupSize: 2
+  maxCount: 3
+  radius: 3
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonRaptorsDeep
+  prototype: ImperialRaptorSpawner
+  minGroupSize: 1
+  maxGroupSize: 2
+  maxCount: 5
+  radius: 3
+
+# surface/forested: олени 99, злая ель 1.
+- type: biomeMarkerLayer
+  id: ImperialIcemoonDeerForest
+  prototype: MobImperialIcemoonDeer
+  minGroupSize: 2
+  maxGroupSize: 4
+  maxCount: 10
+  radius: 3
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonTrees
+  prototype: MobImperialIcemoonTree
+  minGroupSize: 1
+  maxGroupSize: 1
+  maxCount: 1
+  radius: 1

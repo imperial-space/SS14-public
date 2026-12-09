@@ -1,0 +1,23 @@
+# Сконвертировано из icemoon_surface_lust.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 11
+height: 11
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["WallRock"]}
+  "b": {t: Plating, e: ["RandomPosterLegit", "WallPlastitaniumIndestructible"]}
+  "c": {t: FloorGlass}
+  "d": {t: FloorGlass, e: ["AlwaysPoweredWallLight"]}
+  "e": {t: FloorGlass, e: ["ImperialGreentext"]}
+  "f": {t: FloorGlass, e: ["RandomPosterLegit"]}
+rows:
+- "aaaaaaaaaaa"
+- "aaaaaaaaaaa"
+- "aaaabbbaaaa"
+- "aaabcdcbaaa"
+- "aabcccccbaa"
+- "aabcceccbaa"
+- "aabcccccbaa"
+- "aaabcccbaaa"
+- "aaaabfbaaaa"
+- "aaaaaaaaaaa"
+- "aaaaaaaaaaa"

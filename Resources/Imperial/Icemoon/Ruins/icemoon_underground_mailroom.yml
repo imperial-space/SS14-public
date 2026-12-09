@@ -1,0 +1,93 @@
+# Сконвертировано из icemoon_underground_mailroom.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 22
+height: 21
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: Plating, e: ["WallRock"]}
+  "ac": {t: FloorIce}
+  "ad": {t: FloorIce, e: ["Screwdriver"]}
+  "ae": {t: FloorIce, e: ["FenceMetalStraight@-90"]}
+  "af": {t: Plating, e: ["WallPlastitaniumIndestructible"]}
+  "ag": {t: Plating, e: ["RandomPosterLegit", "WallPlastitaniumIndestructible"]}
+  "ah": {t: PlatingSnow, e: ["MarkerBeaconStructure"]}
+  "ai": {t: FloorIce, e: ["ImperialHolobox"]}
+  "aj": {t: FloorSteelMono, e: ["ImperialUplinkLaunchpad"]}
+  "ak": {t: FloorSteelMono, e: ["ComputerBroken"]}
+  "al": {t: FloorSteelMono, e: ["PaperBin10", "Table"]}
+  "am": {t: FloorSteelMono, e: ["DisposalUnit", "Paper", "Paper", "Paper", "Paper", "Paper", "Paper", "Paper", "Paper", "Paper", "Paper"]}
+  "an": {t: FloorSteelMono, e: ["CrateGenericSteel", "Paper", "Paper", "Paper"]}
+  "ao": {t: Plating, e: ["Window", "Grille"]}
+  "ap": {t: PlatingSnow}
+  "aq": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight"]}
+  "ar": {t: PlatingSnow, e: ["CrateSecure"]}
+  "as": {t: PlatingSnow, e: ["ImperialHolobox"]}
+  "at": {t: FloorSteelMono}
+  "au": {t: FloorSteelMono, e: ["ChairOfficeLight@180"]}
+  "av": {t: PlatingSnow, e: ["CrateGenericSteel"]}
+  "aw": {t: FloorIce, e: ["DrinkColaCanEmpty"]}
+  "ax": {t: FloorSteelMono, e: ["AlwaysPoweredLightSodium@90"]}
+  "ay": {t: FloorSteelMono, e: ["DrinkCoffee"]}
+  "az": {t: FloorSteelMono, e: ["CrateGenericSteel", "Paper", "Paper", "Paper", "Paper", "Paper"]}
+  "aA": {t: FloorSteelMono, e: ["Railing@90", "VendingMachineCoffee"]}
+  "aB": {t: FloorSteelMono, e: ["CrateGenericSteel", "Paper", "Paper", "Paper", "Paper"]}
+  "aC": {t: PlatingSnow, e: ["CrateGenericSteel", "Paper", "Paper"]}
+  "aD": {t: FloorWhite, e: ["ImperialPuzzleDoorMailOffice"]}
+  "aE": {t: Plating, e: ["WallReinforced"]}
+  "aF": {t: FloorWhite, e: ["ChairFolding@90", "DrinkIceGlass"]}
+  "aG": {t: FloorWhite}
+  "aH": {t: FloorSteelMono, e: ["WindowReinforcedDirectional@90", "AlwaysPoweredLightLED"]}
+  "aI": {t: Plating, e: ["ImperialHologridMailProcessing"]}
+  "aJ": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight@90"]}
+  "aK": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight@-90"]}
+  "aL": {t: FloorWhite, e: ["ChairFolding@90"]}
+  "aM": {t: FloorSteelMono, e: ["WindowReinforcedDirectional@90"]}
+  "aN": {t: Plating, e: ["ImperialHologridMoth"]}
+  "aO": {t: Plating, e: ["RandomPosterLegit", "WallReinforced"]}
+  "aP": {t: FloorIce, e: ["FenceMetalGate"]}
+  "aQ": {t: Plating, e: ["ImperialHologridDog"]}
+  "aR": {t: FloorWhite, e: ["ChairFolding@90", "GlowstickRed"]}
+  "aS": {t: FloorSteelMono, e: ["ClothingOuterWinterCoat"]}
+  "aT": {t: Plating, e: ["ImperialHologridMailOffice"]}
+  "aU": {t: FloorWood, e: ["filingCabinetRandom", "CarpetBlack"]}
+  "aV": {t: FloorWood, e: ["VendingMachineCoffee", "CarpetBlack"]}
+  "aW": {t: FloorWood, e: ["Paper", "DisposalUnit", "CarpetBlack"]}
+  "aX": {t: FloorSteel, e: ["TelecomServer"]}
+  "aY": {t: FloorIce, e: ["Multitool", "SlimeIceStasis"]}
+  "aZ": {t: FloorTechMaint, e: ["TableReinforced", "Windoor@180", "WindowDirectional@90", "ToyFigurineCargoTech", "Paper", "Windoor", "AlwaysPoweredWallLight@90"]}
+  "a0": {t: FloorTechMaint, e: ["Airlock"]}
+  "a1": {t: Plating, e: ["WallPlastitaniumIndestructible", "ExtinguisherCabinetFilled"]}
+  "a2": {t: FloorWood, e: ["CarpetBlack"]}
+  "a3": {t: FloorWood, e: ["CarpetGreen"]}
+  "a4": {t: FloorIce, e: ["FenceMetalStraight"]}
+  "a5": {t: FloorWood, e: ["AlwaysPoweredLightLED@-90", "CarpetBlack"]}
+  "a6": {t: FloorIce, e: ["FenceMetalCorner"]}
+  "a7": {t: FloorIce, e: ["FenceMetalEnd@-90"]}
+  "a8": {t: FloorWood, e: ["ChairOfficeLight@90", "ImperialIcemoonSkeletonCorpse", "CarpetBlack"]}
+  "a9": {t: FloorWood, e: ["ChairOfficeLight@-90", "CarpetBlack"]}
+  "ba": {t: FloorWood, e: ["Table", "Lamp", "FoodPacketChipsTrash", "CarpetBlack"]}
+  "bb": {t: FloorWood, e: ["Table", "CarpetBlack"]}
+  "bc": {t: FloorWood, e: ["filingCabinetRandom", "Paper", "C4", "Paper", "CarpetBlack"]}
+  "bd": {t: FloorGrass, e: ["ImperialPuzzleDoorMailProcessing"]}
+rows:
+- "aaababacacacabababababacababababababacababaa"
+- "abadacacacacacacacacacacacacacacacacacacacab"
+- "abaeabaeaeabafafafafagafafafafafafafafacacab"
+- "abahacaiahabafajakalamanaoapapaqarasafacacac"
+- "abapacacacabafatauatatataoavapapapapagababac"
+- "abacacacawabagaxatayatataoapapapapapafababac"
+- "ababacacapabafazataAaBataoapapapaCapafabacac"
+- "abacacacacabafafaDaEafafafasapapapapagacacab"
+- "abacacacapabafaFaGaGaHaIafaJapapapaKafacacab"
+- "abahacapahabafaLaGaGaMaNaOapapapapasafacacab"
+- "abaeaeaeaPabafaLaGaGaMaQafafafafafafafacabab"
+- "ababababacabaoaRaGaGaSaTafaUaVaWaXaUagacacab"
+- "abacaYabacabafafaZa0afafa1a2a3a3a3a2agabacab"
+- "abacababacaca4acacacaca4afa2a3a3a3a5agacacab"
+- "abacacabacaca6a7a7aPaea6afa8a3a3a3a9agacabab"
+- "abacacababacacacacacacacafaUbaa2bbbcagacabaa"
+- "ababacababababacacacacacafafafbdafafafacabab"
+- "aaabacabacabababacacacacacacacacacacacacacac"
+- "aaabacabacacacabacacababacacacacacacacacacab"
+- "aaabacacacabacacacacababacacababacacababacab"
+- "aaaaabababababababababababababababababababaa"

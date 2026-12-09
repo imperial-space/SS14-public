@@ -1,0 +1,97 @@
+imperial-achievement-unlocked = Достижение получено: {$name}!
+imperial-achievement-report-header = [color=#4cd964][bold]Достижения этой смены:[/bold][/color]
+imperial-achievement-report-line = {$winner} ({$key}) — «{$name}»
+
+cmd-achievement-desc = Выдать или сбросить достижение игроку.
+cmd-achievement-help = achievement give|reset <игрок> <ID> [значение]
+cmd-achievement-no-player = Игрок {$name} не найден.
+cmd-achievement-no-id = Нет достижения {$id}.
+cmd-achievement-done = Готово.
+
+cmd-achievements-desc = Открыть окно достижений.
+cmd-achievements-help = achievements
+
+imperial-achievements-window-title = Достижения
+imperial-achievements-category-Bosses = Боссы
+imperial-achievements-category-Jobs = Работа
+imperial-achievements-category-Skills = Навыки
+imperial-achievements-category-Misc = Разное
+imperial-achievements-category-Scores = Счёт
+imperial-achievements-unlocked = Получено
+imperial-achievements-locked = Не получено
+imperial-achievements-times = Получили игроков: {$count}
+imperial-achievements-tooltip-none = Это достижение ещё никто не получил. Будьте первым!
+imperial-achievements-tooltip-most = Это самое частое достижение.
+imperial-achievements-tooltip-percent = {$percent}% от самого частого достижения «{$name}».
+imperial-achievements-score = Ваш счёт: {$value}
+imperial-achievements-high = Рекорды:
+imperial-achievements-high-line = {$place}. {$name} — {$value}
+imperial-achievements-progress = Пойманные виды:
+imperial-achievements-sound = Звук достижения:
+imperial-achievements-sound-ping = Колокольчик
+imperial-achievements-sound-jingle = Мелодия
+imperial-achievements-sound-tada = Фанфары
+imperial-achievements-sound-none = Без звука
+imperial-achievements-summary = Получено достижений: {$count} из {$total}
+
+imperial-achievement-boss-killer = Убийца боссов
+imperial-achievement-boss-killer-desc = Вы прошли долгий путь с тех пор, как спрашивали, как переключить руку.
+imperial-achievement-blood-miner-kill = Убийца Кровожадного шахтёра
+imperial-achievement-blood-miner-kill-desc = Похоже, пить он так и не научился.
+imperial-achievement-bubblegum-kill = Убийца Баблгама
+imperial-achievement-bubblegum-kill-desc = Похоже, он всё-таки был не из жвачки.
+imperial-achievement-colossus-kill = Убийца Колосса
+imperial-achievement-colossus-kill-desc = Чем крупнее враг... тем лучше добыча.
+imperial-achievement-drake-kill = Убийца Пепельного дрейка
+imperial-achievement-drake-kill-desc = Теперь можно носить руническую броню!
+imperial-achievement-hierophant-kill = Убийца Иерофанта
+imperial-achievement-hierophant-kill-desc = Иерофант, но не триумфатор.
+imperial-achievement-legion-kill = Убийца Легиона
+imperial-achievement-legion-kill-desc = Нас было много... а теперь нет никого.
+
+imperial-achievement-score-desc = Сколько-сколько вы их убили?
+imperial-achievement-boss-score = Убито боссов
+imperial-achievement-blood-miner-score = Убито Кровожадных шахтёров
+imperial-achievement-bubblegum-score = Убито Баблгамов
+imperial-achievement-colossus-score = Убито Колоссов
+imperial-achievement-drake-score = Убито Пепельных дрейков
+imperial-achievement-hierophant-score = Убито Иерофантов
+imperial-achievement-legion-score = Убито Легионов
+imperial-achievement-fish-score = Пойманные виды рыб
+imperial-achievement-fish-score-desc = Сколько разных видов рыб вы уже поймали. Поймай их всех.
+
+imperial-achievement-legendary-fisher = Легендарный рыболов
+imperial-achievement-legendary-fisher-desc = Дай космонавту рыбу — и он сыт до вечера; научи космонавта рыбачить — и он сыт до прилёта шаттла.
+
+imperial-achievement-meteor-examine = Вся жизнь перед глазами
+imperial-achievement-meteor-examine-desc = Внимательно рассмотреть летящий космический обломок.
+imperial-achievement-round-and-full = Круглый и полный
+imperial-achievement-round-and-full-desc = Ну, хотя бы вы не на той реке. Говорят, там едят людей.
+imperial-achievement-best-driver = Лучший водитель
+imperial-achievement-best-driver-desc = Сто хонков спустя.
+imperial-achievement-selfouch = Как переключить руку???
+imperial-achievement-selfouch-desc = Увидь вы, как кто-то спокойно бьёт себя ящиком с инструментами по голове где-нибудь кроме этой станции, вы бы за него встревожились.
+imperial-achievement-speed-round = Долгая смена
+imperial-achievement-speed-round-desc = Ну, это было недолго.
+imperial-achievement-ash-ascension = Очи Ночного Дозорного
+imperial-achievement-ash-ascension-desc = Вы поднялись над пламенем и стали единым целым с пеплом. Вы переродились вместе с Ночным Дозорным.
+imperial-achievement-flesh-ascension = Вихрь рук
+imperial-achievement-flesh-ascension-desc = Вы стали чем-то большим, чем-то величественным. Частица императора живёт в вас, а вы — в нём.
+imperial-achievement-rust-ascension = Холмы ржавчины
+imperial-achievement-rust-ascension-desc = Вы призвали частицу Ржавого холма, и Холмы приветствуют вас.
+imperial-achievement-void-ascension = Всё, что гибнет
+imperial-achievement-void-ascension-desc = Место иного бытия, иного времени. Всё кончается там... но, может, это лишь начало?
+imperial-achievement-blade-ascension = Серебро и сталь
+imperial-achievement-blade-ascension-desc = Вы стали мастером всех дуэлянтов — образцом клинка.
+imperial-achievement-cosmic-ascension = Оно прибыло
+imperial-achievement-cosmic-ascension-desc = Вам удалось телепортировать на станцию сущность, которой там точно не место.
+imperial-achievement-lock-ascension = Тайны Запертого Лабиринта
+imperial-achievement-lock-ascension-desc = Вам удалось открыть врата в Мансус.
+imperial-achievement-moon-ascension = Последний акт
+imperial-achievement-moon-ascension-desc = Вам удалось стать предводителем и сразить ложь.
+imperial-achievement-archmage = Архимаг
+imperial-achievement-archmage-desc = Произвести на станцию большое впечатление своей феноменальной космической силой.
+imperial-achievement-cult-shuttle-omfg = ЧТО СЕЙЧАС ПРОИЗОШЛО
+imperial-achievement-cult-shuttle-omfg-desc = Будучи культистом крови, вместе с командой наложить три проклятия на шаттл за 10 секунд. Представьте, каково за ними убирать. Ф у!
+imperial-achievement-desensitized = На полях Фландрии
+imperial-achievement-desensitized-desc = За одну смену вы увидели больше смертей и отчаяния, чем большинство морпехов за весь срок службы.

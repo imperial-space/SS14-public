@@ -1,0 +1,40 @@
+# Сконвертировано из holodeck_petpark.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorGrass, e: ["rand:MobButterfly,MobChicken,MobFox,MobCorgi,MobCorgiPuppy,MobCat,MobCatKitten", "LightPostSmall"]}
+  "b": {t: FloorGrass}
+  "c": {t: FloorGrass, e: ["#Bushb1"]}
+  "d": {t: FloorGrass, e: ["LightPostSmall"]}
+  "e": {t: FloorGrass, e: ["rand:MobButterfly,MobChicken,MobFox,MobCorgi,MobCorgiPuppy,MobCat,MobCatKitten"]}
+  "f": {t: FloorGrass, e: ["#Flowersy1"]}
+  "g": {t: FloorGrass, e: ["rand:MobButterfly,MobChicken,MobFox,MobCorgi,MobCorgiPuppy,MobCat,MobCatKitten", "#Flowersy1"]}
+  "h": {t: FloorSteel}
+  "i": {t: FloorSteel, e: ["FoodPlate"]}
+  "j": {t: FloorSteel, e: ["rand:MobButterfly,MobChicken,MobFox,MobCorgi,MobCorgiPuppy,MobCat,MobCatKitten"]}
+  "k": {t: FloorSteel, e: ["HydroponicsToolSpade"]}
+  "l": {t: FloorGrass, e: ["#Grassc1"]}
+  "m": {t: FloorGrass, e: ["FloraTreeLarge"]}
+  "n": {t: FloorGrass, e: ["#Bushb3"]}
+  "o": {t: FloorGrass, e: ["#Grassb3"]}
+  "p": {t: FloorGrass, e: ["#Grassd2"]}
+  "q": {t: FloorGrass, e: ["#Flowersy1", "rand:MobButterfly,MobChicken,MobFox,MobCorgi,MobCorgiPuppy,MobCat,MobCatKitten"]}
+  "r": {t: FloorGrass, e: ["PlantBGoneSpray"]}
+  "s": {t: FloorGrass, e: ["rand:MobButterfly,MobChicken,MobFox,MobCorgi,MobCorgiPuppy,MobCat,MobCatKitten", "#Bushb1"]}
+  "t": {t: FloorGrass, e: ["HydroponicsTrayEmpty"]}
+  "u": {t: FloorGrass, e: ["HydroponicsTrayEmpty", "HydroponicsToolMiniHoe"]}
+  "v": {t: FloorGrass, e: ["HydroponicsTrayEmpty", "rand:MobButterfly,MobChicken,MobFox,MobCorgi,MobCorgiPuppy,MobCat,MobCatKitten"]}
+  "w": {t: FloorGrass, e: ["HydroponicsTrayEmpty", "LightPostSmall"]}
+  "x": {t: FloorGrass, e: ["#Grassd1"]}
+rows:
+- "abcbcbdcb"
+- "bcefgbcfb"
+- "bbfchiecb"
+- "bcbdjkcbl"
+- "cemccbnod"
+- "bpfccqcbf"
+- "dcbfrbfeb"
+- "cstuvwbbb"
+- "bctvttbcb"
+- "cbbxcbcbb"

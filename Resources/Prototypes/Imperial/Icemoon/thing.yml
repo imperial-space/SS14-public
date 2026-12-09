@@ -1,0 +1,303 @@
+# Нечто из руины outpost31 TG: mob/living/basic/boss/thing и мапфлафф руины.
+
+- type: entity
+  parent: ImperialMegafaunaBase
+  id: MobImperialThing
+  name: Нечто
+  description: Шевелящаяся масса плоти, когда-то бывшая полярной станцией. Оно голодно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/thing.rsi
+    layers:
+    - state: p1
+  - type: MegafaunaAppearance
+    baseState: p1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  # speed 3.5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 2.5
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    attackRate: 0.5
+    range: 1.5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 30
+    armorPenetration: 0.4
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1800: Dead
+  - type: LavalandMegafaunaSleep
+  - type: ImperialGps
+    tagLoc: imperial-gps-signal-biohazard
+  - type: MegafaunaAi
+    aggroRange: 16
+    openFireInterval: 1
+    deathMessage: imperial-thing-death
+  - type: IcemoonThing
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyFleshGlob
+    guaranteedDrop: 0.6
+  - type: PointLight
+    radius: 2
+    energy: 0.8
+    color: "#C46B6B"
+
+# --- Лезвия, кислота, эффекты ---
+
+- type: entity
+  id: ImperialThingSpike
+  name: лезвия
+  description: Вихрь острых лезвий, вырвавшихся из-под земли.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/thing_objects.rsi
+    state: thingspike
+    drawdepth: Objects
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: true
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  # max_integrity = 1: ломаются с одного удара.
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Imperial/blob/blobattack.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IcemoonThingSpike
+
+- type: entity
+  id: ImperialThingTelegraph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/telegraph.rsi
+    state: exclamation
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 1.5
+
+- type: entity
+  id: ImperialThingTelegraphBig
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/telegraph_big.rsi
+    state: target_largebox
+    color: "#FF0000"
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 2
+
+# mook_dust: клубы пыли от удара о землю.
+- type: entity
+  id: ImperialThingDust
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke
+    color: "#B0A38A80"
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 0.6
+
+# temp_visual/decoy: красный след на месте рывка.
+- type: entity
+  id: ImperialThingDecoy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/thing.rsi
+    state: p3
+    color: "#FF000080"
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 0.3
+
+- type: entity
+  id: ImperialThingAcidIncoming
+  name: кислота
+  description: С дороги!
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/thing_acid.rsi
+    state: toxin
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 0.9
+  - type: IcemoonThingAcidIncoming
+
+- type: entity
+  id: ImperialThingAcid
+  name: желудочная кислота
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/thing_acid.rsi
+    state: acid
+    drawdepth: FloorObjects
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      acid:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - MobLayer
+  - type: TimedDespawn
+    lifetime: 5
+  - type: IcemoonThingAcid
+
+# --- Машины руины ---
+
+- type: entity
+  id: ImperialThingDepleter
+  name: молекулярный ускоритель
+  description: Странное лабораторное оборудование. Возможно, его удастся перегрузить и сорвать защиту этой твари...
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/thing_objects.rsi
+    layers:
+    - state: thingdepleter_infloor
+    drawdepth: Objects
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: thingdepleter_infloor
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: IcemoonThingDepleter
+
+# aggro_gate: стена света, запирающая арену, пока идёт бой.
+- type: entity
+  id: ImperialThingAggroGate
+  name: биозащитные ворота
+  description: Стена из твёрдого света. Включается, когда человеку угрожает биоугроза, и запирает его вместе с ней.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/puzzle_effects.rsi
+    layers:
+    - state: wave2
+    drawdepth: Objects
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: wave2
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: IcemoonThingGate
+
+# --- Мясной ком ---
+
+- type: entity
+  parent: ImperialIcemoonMobBase
+  id: MobImperialFleshblob
+  name: масса плоти
+  description: Ползучая масса плоти, явно испытывающая муки. Лучше держаться подальше. У неё нет рта, но она должна кричать.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/fleshblob.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: fleshblob
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: fleshblob
+      Dead:
+        Base: fleshblob
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      160: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1
+    baseSprintSpeed: 1
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Blunt: 3

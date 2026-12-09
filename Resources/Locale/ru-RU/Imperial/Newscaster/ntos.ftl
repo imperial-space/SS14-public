@@ -1,0 +1,59 @@
+## Программы NtOS.
+
+imperial-ntos-downloader-name = Загрузчик NTNet
+imperial-ntos-downloader-disk = Диск
+imperial-ntos-downloader-free = Свободно { $free } из { $total }
+imperial-ntos-downloader-size = { $size } ГБ
+imperial-ntos-downloader-installed = Установлено
+imperial-ntos-downloader-download = Скачать
+imperial-ntos-downloader-denied = Нет доступа
+imperial-ntos-category-misc = Разное
+imperial-ntos-category-supply = Снабжение
+imperial-ntos-category-engineering = Инженерия
+imperial-ntos-category-command = Командование
+
+imperial-ntos-news-name = Новости
+imperial-ntos-news-desc = Чтение и публикация новостей станции.
+imperial-ntos-news-wanted = Разыскивается: { $criminal }. { $crime }
+imperial-ntos-bounty-name = Доска заказов
+imperial-ntos-bounty-desc = Заказы экипажа с оплатой со счёта.
+imperial-ntos-atmos-name = AtmoZphere
+imperial-ntos-atmos-desc = Давление, температура и состав воздуха вокруг.
+imperial-ntos-atmos-title = Окружающий воздух
+imperial-ntos-atmos-pressure = Давление
+imperial-ntos-atmos-temperature = Температура
+imperial-ntos-atmos-refresh = Обновить
+imperial-ntos-jobs-name = Plexagon HR Core
+imperial-ntos-jobs-desc = Открытие и закрытие мест должностей станции.
+imperial-ntos-jobs-title = Места должностей
+imperial-ntos-jobs-unauthorized = Нужен доступ главы персонала или капитана.
+
+ent-ImperialNtosDownloaderCartridge = картридж загрузчика NTNet
+    .desc = Программа для скачивания приложений NTNet.
+ent-ImperialNtosNewsCartridge = картридж новостей
+    .desc = Приложение для чтения и публикации новостей станции.
+ent-ImperialNtosBountyCartridge = картридж доски заказов
+    .desc = Приложение доски заказов экипажа.
+ent-ImperialNtosAtmosCartridge = картридж AtmoZphere
+    .desc = Приложение-анализатор воздуха.
+ent-ImperialNtosJobsCartridge = картридж Plexagon HR Core
+    .desc = Приложение управления должностями.
+
+imperial-ntos-category-games = Игры
+imperial-ntos-category-science = Наука
+imperial-ntos-alarms-name = Тревоги станции
+imperial-ntos-alarms-desc = Показывает сработавшие атмосферные и пожарные тревоги станции.
+imperial-ntos-supermatter-name = Монитор суперматерии
+imperial-ntos-supermatter-desc = NT CIMS: целостность кристаллов суперматерии и газ вокруг них.
+imperial-ntos-bots-name = Управление ботами
+imperial-ntos-bots-desc = Список ботов станции, их место и состояние.
+imperial-ntos-borgs-name = Монитор киборгов
+imperial-ntos-borgs-desc = Состояние, заряд и место киборгов станции; можно отправить им сообщение.
+imperial-ntos-restock-name = Учёт запасов
+imperial-ntos-restock-desc = Насколько заполнены торгоматы станции — кому пора пополниться.
+imperial-ntos-arcade-name = Donksoft Micro Arcade
+imperial-ntos-arcade-desc = Порт классической игры Outbomb Cuban Pete с захватывающей графикой и леденящим душу сюжетом.
+imperial-ntos-chat-name = Чат NTNet
+imperial-ntos-chat-desc = NTNet Relay Chat: каналы для переписки экипажа.
+imperial-ntos-borg-message = Сообщение от {$sender}: {$text}
+imperial-ntos-chat-wrong-password = Неверный пароль канала.

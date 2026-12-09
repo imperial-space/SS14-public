@@ -1,0 +1,31 @@
+# Сконвертировано из fountain_hall.dmm (_maps/RandomRuins/AnywhereRuins) (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 7
+height: 16
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: Plating, e: ["WallCult"]}
+  "c": {t: FloorReinforced, e: ["ImperialHealingFountain"]}
+  "d": {t: FloorReinforced}
+  "e": {t: FloorReinforced, e: ["ImperialSacrificeAltar"]}
+  "f": {t: FloorReinforced, e: ["ImperialSacrificeAltar", "AlwaysPoweredWallLight"]}
+  "g": {t: FloorReinforced, e: ["MobButterfly"]}
+  "h": {t: FloorReinforced, e: ["AlwaysPoweredWallLight@90"]}
+  "i": {t: FloorReinforced, e: ["MobButterfly", "AlwaysPoweredWallLight@-90"]}
+rows:
+- "aabbbaa"
+- "bbbcbbb"
+- "bdedfdb"
+- "bdgddgb"
+- "bdddddb"
+- "bdddddb"
+- "bdgdddb"
+- "bdddgdb"
+- "bhddddb"
+- "bdddddb"
+- "bdddddb"
+- "bdgdddb"
+- "bdddddb"
+- "bdgddib"
+- "bdddddb"
+- "bbbdbbb"

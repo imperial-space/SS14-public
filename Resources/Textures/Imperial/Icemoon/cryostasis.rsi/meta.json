@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation/BandaStation (spawners.dmi)",
+  "size": {
+    "x": 32,
+    "y": 36
+  },
+  "states": [
+    {
+      "name": "cryostasis_sleeper"
+    },
+    {
+      "name": "cryostasis_sleeper_open"
+    }
+  ]
+}

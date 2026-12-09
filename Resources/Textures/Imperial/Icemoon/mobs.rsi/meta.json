@@ -1,0 +1,122 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/mob/simple/icemoon/icemoon_monsters.dmi)",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "whitewolf",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "whitewolf_dead"
+                   },
+                   {
+                       "name":  "polarbear",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "polarbear_dead"
+                   },
+                   {
+                       "name":  "snowlegion"
+                   },
+                   {
+                       "name":  "snowlegion_alive",
+                       "delays":  [
+                                      [
+                                          0.2,
+                                          0.1,
+                                          0.2
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "snowlegion_head",
+                       "delays":  [
+                                      [
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "ice_whelp",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "ice_whelp_dead"
+                   },
+                   {
+                       "name":  "ice_demon",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "arctic_lobstrosity",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "arctic_lobstrosity_dead"
+                   },
+                   {
+                       "name":  "ice_whelp_telegraph_dir",
+                       "directions":  8,
+                       "delays":  [
+                                      [
+                                          0.1,
+                                          0.1
+                                      ],
+                                      [
+                                          0.1,
+                                          0.1
+                                      ],
+                                      [
+                                          0.1,
+                                          0.1
+                                      ],
+                                      [
+                                          0.1,
+                                          0.1
+                                      ],
+                                      [
+                                          0.1,
+                                          0.1
+                                      ],
+                                      [
+                                          0.1,
+                                          0.1
+                                      ],
+                                      [
+                                          0.1,
+                                          0.1
+                                      ],
+                                      [
+                                          0.1,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "ice_whelp_telegraph_all",
+                       "delays":  [
+                                      [
+                                          0.1,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "demonic_miner",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "demonic_miner_phase2",
+                       "directions":  4
+                   }
+               ]
+}

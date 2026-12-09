@@ -1,0 +1,11 @@
+imperial-exodrone-console-title = Консоль управления дронами
+imperial-exoscanner-console-title = Консоль сканеров
+imperial-exodrone-cargo-full = В трюме дрона нет места.
+imperial-exodrone-cargo-loaded = Погружено в дрон: {$item}.
+imperial-exodrone-unload = Выгрузить трюм
+imperial-exodrone-examine = Прочность: {$integrity}/{$max}. В трюме: {$cargo}, инструментов: {$tools} (всего 6 ячеек).
+imperial-exodrone-blacklist = Ошибка: в трюме обнаружен недопустимый груз!
+imperial-exodrone-fuel-already = На площадке уже есть топливо!
+imperial-exodrone-fuel-removed = Вы вынимаете {$fuel}.
+imperial-exodrone-launcher-fuel = Заправлено: {$fuel}, запусков: {$uses}. Гранулу можно вынуть ломом.
+imperial-exodrone-launcher-nofuel = Топлива нет. Вставьте топливную гранулу.

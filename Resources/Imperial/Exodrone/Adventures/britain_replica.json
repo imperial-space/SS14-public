@@ -1,0 +1,572 @@
+{
+   "adventure_name" : "Модель Земли",
+   "author" : "Armhulen",
+   "deep_scan_description" : "",
+   "loot_categories" : [
+      "research"
+   ],
+   "nodes" : [
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "delay_message" : "Да ладно, планет в космосе полно. Просто показалось!",
+               "exit_node" : "FAIL",
+               "key" : "choice 0",
+               "name" : "Не обращать внимания на планету."
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Сканирование планеты...",
+               "exit_node" : "Scanning from Orbit",
+               "key" : "choice 1",
+               "name" : "Начать орбитальное сканирование",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Long Range Scan Report",
+                     "value" : 0
+                  }
+               ]
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Спуск на орбиту...",
+               "exit_node" : "Orbital Descent",
+               "key" : "choice 8",
+               "name" : "Спуститься на орбиту"
+            }
+         ],
+         "description" : "Вы натыкаетесь на серую планету. Она выглядит знакомой, хотя вы готовы поклясться, что никогда не бывали в этом секторе космоса.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/0.png",
+         "name" : "Planet Start"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "Planet Start",
+               "key" : "choice 9",
+               "name" : "Отложить отчёт..."
+            }
+         ],
+         "description" : "Вы запускаете дальнее сканирование с орбиты:\nПланету покрывает смог, который мешает разглядеть поверхность, но атмосфера в целом пригодна для жизни.\nПризнаков жизни на планете нет.\n",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/1.png",
+         "name" : "Scanning from Orbit",
+         "on_enter_effects" : [
+            {
+               "effect_type" : "Add",
+               "quality" : "Long Range Scan Report",
+               "value" : 1
+            }
+         ]
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 30,
+               "delay_message" : "Огонь по НЛО!",
+               "exit_node" : "Tractor Beam",
+               "key" : "choice 2",
+               "name" : "Сбить проклятое НЛО!",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Tractor Beam Turns",
+                     "value" : 2
+                  },
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "UFOs Shot Down",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Вы пытаетесь уйти от НЛО...",
+               "exit_node" : "UFO Evasion!",
+               "key" : "choice 3",
+               "name" : "Попытаться увернуться!",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "UFOs Violently Crashed Into",
+                     "value" : {
+                        "high" : 1,
+                        "low" : 0,
+                        "value_type" : "random"
+                     }
+                  }
+               ]
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Что? Зачем?!",
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 7",
+               "name" : "НИЧЕГО не делать. Господи, порули!"
+            }
+         ],
+         "description" : "Пока вы спускаетесь на орбиту, вы замечаете летящий прямо на вас объект!\nНеразборчивый голос начинает вызывать ваш дрон, но расшифровывать его некогда!",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/2.png",
+         "name" : "Orbital Descent",
+         "on_enter_effects" : [
+            {
+               "effect_type" : "Add",
+               "quality" : "Garbled Transmissions",
+               "value" : 1
+            }
+         ]
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 4",
+               "name" : "Нет, марш обратно в лётную школу!",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "UFOs Violently Crashed Into",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Tractor Beam",
+               "key" : "choice 5",
+               "name" : "Вы едва увернулись! Отлично!",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Tractor Beam Turns",
+                     "value" : 2
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "UFOs Violently Crashed Into",
+                     "value" : 0
+                  }
+               ]
+            }
+         ],
+         "description" : "Достаточно ли хорошо вы летаете, чтобы уйти от НЛО?",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "UFO Evasion!"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 30,
+               "delay_message" : "Расшифровка...",
+               "exit_node" : "Deciphering Transmission",
+               "key" : "choice 6",
+               "name" : "Расшифровать искажённую передачу",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Garbled Transmissions",
+                     "value" : 1
+                  },
+                  {
+                     "operator" : ">",
+                     "quality" : "Tractor Beam Turns",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "Смотрим в иллюминатор...",
+               "exit_node" : "Looking at the Surface",
+               "key" : "choice 10",
+               "name" : "Посмотреть на поверхность планеты",
+               "requirements" : [
+                  {
+                     "operator" : ">",
+                     "quality" : "Tractor Beam Turns",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 50,
+               "delay_message" : "Захват...",
+               "exit_node" : "Landed, Kinda",
+               "key" : "choice 13",
+               "name" : "Позволить лучу затянуть и пристыковать вас",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Set",
+                     "quality" : "Tractor Beam Turns",
+                     "value" : 0
+                  }
+               ]
+            }
+         ],
+         "description" : "Не успеваете вы опомниться, как дрон захватывает притягивающий луч! Ну вот, доигрались.\n\nДо того как вас затянет, ещё есть немного времени.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/4.png",
+         "name" : "Tractor Beam"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "Tractor Beam",
+               "key" : "choice 11",
+               "name" : "Упс!",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "UFOs Shot Down",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Tractor Beam",
+               "key" : "choice 12",
+               "name" : "Хорошо, что я их не сбил.",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "UFOs Shot Down",
+                     "value" : 0
+                  }
+               ]
+            }
+         ],
+         "description" : "Вы просматриваете полученные дроном передачи. Расшифровывать их не нужно, лишь очистить от помех плохой связи...\n\n«Вы в воздушном пространстве Космической Британии! Назовите себя, тэлли-хо!»\nЧто за чёрт?",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/5.png",
+         "name" : "Deciphering Transmission",
+         "on_enter_effects" : [
+            {
+               "effect_type" : "Add",
+               "quality" : "Commercial Airliner Transmissions",
+               "value" : 1
+            }
+         ]
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL",
+               "key" : "choice 14",
+               "name" : "Уйти красиво. Запустить самоуничтожение!"
+            },
+            {
+               "delay" : 50,
+               "delay_message" : "Вас куда-то везут...",
+               "exit_node" : "British Courtroom Start",
+               "key" : "choice 15",
+               "name" : "Сдаться смешным роботам-британцам..."
+            }
+         ],
+         "description" : "Луч прижал вас к поверхности. Вокруг роботы, и все целятся в ваш дрон из какого-то старинного оружия.\n\nОдин из них сердито кричит: «Во имя Бога, Королевы и Отечества, попались!»",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/6.png",
+         "name" : "Landed, Kinda"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "British Courtroom, Continued...",
+               "key" : "choice 16",
+               "name" : "Не так уж и плохо.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Crimes Committed",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Ну и долго же это было. Одноглазый робот-судья стучит молотком и указывает им на вас.\n«Сейчас я зачитаю преступления, в которых вас обвиняют!»\nТак вообще работает правосудие? Вы не уверены.\n«ОДИН ЭПИЗОД ВТОРЖЕНИЯ НА ПЛАНЕТУ!»\nВот засада.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/7.png",
+         "name" : "British Courtroom Start"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "British Courtroom, Continued...",
+               "key" : "choice 17",
+               "name" : "«НАВЯЗЧИВОЕ СКАНИРОВАНИЕ НАШИХ ГРАЖДАН»",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Long Range Scan Report",
+                     "value" : -1
+                  },
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Crimes Committed",
+                     "value" : 1
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : ">",
+                     "quality" : "Long Range Scan Report",
+                     "value" : 0
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "British Courtroom, Continued...",
+               "key" : "choice 18",
+               "name" : "«ПОПЫТКА СБИТЬ ПАССАЖИРСКИЙ ЛАЙНЕР»",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "UFOs Shot Down",
+                     "value" : -1
+                  },
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Crimes Committed",
+                     "value" : 1
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "UFOs Shot Down",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "British Courtroom, Continued...",
+               "key" : "choice 19",
+               "name" : "«И У НАС ЕСТЬ ДОКАЗАТЕЛЬСТВА, ЧТО ВЫ ЗНАЛИ, ЧТО ЭТО ЛАЙНЕР!»",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Commercial Airliner Transmissions",
+                     "value" : -1
+                  },
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Crimes Committed",
+                     "value" : 1
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Commercial Airliner Transmissions",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "British Courtroom, Continued...",
+               "key" : "choice 20",
+               "name" : "«ПЕРЕДАЧИ БЫЛИ НЕРАЗБОРЧИВЫ И НЕ ПЕРЕВЕДЕНЫ. ЗЛОГО УМЫСЛА НЕ ДОКАЗАТЬ!»",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Garbled Transmissions",
+                     "value" : -1
+                  }
+               ],
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Garbled Transmissions",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Verdict",
+               "key" : "choice 24",
+               "name" : "Кажется, список преступлений наконец кончился, слава богу. Пора защищаться.",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Long Range Scan Report",
+                     "value" : 0
+                  },
+                  {
+                     "group_type" : "AND",
+                     "requirements" : [
+                        {
+                           "operator" : "==",
+                           "quality" : "Garbled Transmissions",
+                           "value" : 0
+                        },
+                        {
+                           "operator" : "!=",
+                           "quality" : "Commercial Airliner Transmissions",
+                           "value" : 1
+                        }
+                     ]
+                  },
+                  {
+                     "operator" : "!=",
+                     "quality" : "UFOs Shot Down",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Этот болван, которого называют судьёй, всё добавляет и добавляет обвинений. После каждого какой-то робот, которому так и хочется врезать дроном, ахает на заднем ряду.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/8.png",
+         "name" : "British Courtroom, Continued..."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "Tractor Beam",
+               "key" : "choice 21",
+               "name" : "Круто!"
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Сканирование...",
+               "exit_node" : "Robo Brits!",
+               "key" : "choice 22",
+               "name" : "Просканировать существ."
+            }
+         ],
+         "description" : "Поверхность этого мира выглядит точь-в-точь как серая Земля! Похоже на какую-то точную копию.\n\nПо улицам движутся какие-то существа",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/9.png",
+         "name" : "Looking at the Surface"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "Tractor Beam",
+               "key" : "choice 23",
+               "name" : "Здорово! Ну, обратно к затягивающему лучу..."
+            }
+         ],
+         "description" : "Ого, это роботы-гуманоиды, которые выглядят и ведут себя совсем как британцы! Какие-то роботы смеются и болтают в пабе, а бобби шагает по улице в поисках жуликов. Кто создал эту копию Земли? Землю вы знаете только по книгам, но здесь, судя по всему, должен быть Лондон!",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/10.png",
+         "name" : "Robo Brits!",
+         "on_enter_effects" : [
+            {
+               "effect_type" : "Add",
+               "quality" : "Long Range Scan Report",
+               "value" : 1
+            }
+         ]
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 25",
+               "name" : "«СМЕРТЬ!»",
+               "requirements" : [
+                  {
+                     "operator" : ">=",
+                     "quality" : "Crimes Committed",
+                     "value" : 4
+                  }
+               ]
+            },
+            {
+               "delay" : 20,
+               "delay_message" : "Вас сажают в тюрьму...",
+               "exit_node" : "Not Actually Space Jail, Just Normal Jail",
+               "key" : "choice 26",
+               "name" : "«КОСМИЧЕСКАЯ ТЮРЬМА!»",
+               "requirements" : [
+                  {
+                     "operator" : ">",
+                     "quality" : "Crimes Committed",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "УИ-УИ!",
+               "exit_node" : "Sweet Sweet Freedom!",
+               "key" : "choice 27",
+               "name" : "«ПОМИЛОВАНИЕ! Всего лишь вторжение? Это не так уж плохо!»",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "Crimes Committed",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Не дав вам и слова сказать в свою защиту, судья заявляет: «С меня ДОВОЛЬНО! Пора выносить приговор!»\nПроклятье! Это точно показательный суд!\n«ВИНОВЕН! И ВАШ ПРИГОВОР:»",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Verdict"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 1200,
+               "delay_message" : "Отбываете срок...",
+               "exit_node" : "Sweet Sweet Freedom!",
+               "key" : "choice 28",
+               "name" : "Отсидеть срок"
+            }
+         ],
+         "description" : "Придётся отсидеть за преступления против робо-британцев.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/12.png",
+         "name" : "Not Actually Space Jail, Just Normal Jail"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "WIN",
+               "key" : "choice 29",
+               "name" : "Отлично!"
+            }
+         ],
+         "description" : "Вы свободны! Вы долго путешествуете по Англии (или по крайней мере по её копии), наслаждаясь кухней, людьми и культурой! Наверное, это даёт что-то для изучения общества, но на самом деле вы просто любуетесь видами.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/britain_replica/13.png",
+         "name" : "Sweet Sweet Freedom!"
+      }
+   ],
+   "required_site_traits" : [
+      "in space"
+   ],
+   "scan_band_mods" : {},
+   "starting_node" : "Planet Start",
+   "starting_qualities" : {
+      "Long Range Scan Report" : 0,
+      "UFOs Shot Down" : 0
+   },
+   "triggers" : [],
+   "version" : 1
+}

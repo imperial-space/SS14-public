@@ -1,0 +1,165 @@
+# /datum/exploration_site TG. Признаки (traits) — как в TG: по ним выбираются события и приключения.
+
+- type: imperialExoSite
+  id: AbandonedRefuelingStation
+  name: заброшенная заправочная станция
+  description: Старая заправочная станция для шаттлов, дрейфующая в пустоте.
+  bands:
+    Narrow-band radio waves: 1
+  traits: [ "ruins", "technology present", "space station" ]
+
+- type: imperialExoSite
+  id: TraderPost
+  name: незарегистрированная торговая станция
+  description: Слабая радиопередача рекламирует это место как «RANDOMIZED_NAME».
+  bands:
+    Narrow-band radio waves: 1
+    Hydrocarbons/Molecular oxygen: 1
+  traits: [ "technology present", "space station", "habitable", "civilized" ]
+  fluff: fluff_trading
+  special: trader
+
+- type: imperialExoSite
+  id: CargoWreck
+  name: обломки межзвёздного грузового корабля
+  description: Обломки грузового шаттла дальнего следования.
+  bands:
+    Narrow-band radio waves: 1
+    Increased Density: 1
+  traits: [ "spaceship", "technology present" ]
+
+- type: imperialExoSite
+  id: AlienSpaceship
+  name: древний инопланетный корабль
+  description: Гигантский корабль неизвестного происхождения. На вызовы не отвечает, но и подняться на борт не мешает.
+  bands:
+    Narrow-band radio waves: 1
+    Exotic Radiation: 1
+  traits: [ "spaceship", "habitable", "alien" ]
+
+- type: imperialExoSite
+  id: UnchartedPlanet
+  name: неизвестная планета
+  description: Планета, которой нет на звёздных картах «Нанотрейзен».
+  bands:
+    Hydrocarbons/Molecular oxygen: 3
+  traits: [ "on surface" ]
+  special: planet
+
+- type: imperialExoSite
+  id: AlienRuins
+  name: инопланетные руины
+  description: Инопланетные руины на поверхности маленькой луны.
+  traits: [ "habitable", "on surface", "alien", "ruins" ]
+  fluff: fluff_ruins
+
+- type: imperialExoSite
+  id: AsteroidBelt
+  name: пояс астероидов
+  description: Плотный пояс астероидов.
+  traits: [ "on surface" ]
+  fluff: fluff_space
+
+- type: imperialExoSite
+  id: SpaceMine
+  name: шахтёрский комплекс
+  description: Заброшенный шахтёрский комплекс на богатом рудой астероиде.
+  bands:
+    Plasma absorption band: 3
+  traits: [ "ruins", "habitable", "on surface" ]
+  fluff: fluff_ruins
+
+- type: imperialExoSite
+  id: Junkyard
+  name: поле космического мусора
+  description: Огромное скопление космического мусора.
+  bands:
+    Increased Density: 3
+  traits: [ "technology present", "in space" ]
+  fluff: fluff_space
+
+# strings/exodrone.json
+- type: imperialExoFlavor
+  id: ImperialExodroneFlavor
+  lists:
+    probe_names: [ "Кассини", "Галилео", "Юнона", "Луна", "Маринер", "Пионер", "Розетта", "Соджорнер", "Стардаст", "Вега", "Венера", "Вояджер" ]
+    trading_station_names:
+    - Подержанные мехи Большого Билла Хеллса
+    - Магазинчик на краю Вселенной
+    - Безумные сделки Безумного Редда
+    - Космический универмаг Джима
+    - Ракетные сделки
+    - Галактический рынок
+    - Корабли и торговля Тёрнера
+    alien_fauna: [ "василиск", "неизвестный зверь", "очень злая корова", "ксеноморф-охотник" ]
+    fluff_generic:
+    - Здесь пустее, чем на счёте ассистента.
+    - Вы находите огромную кучу скуки.
+    - Вы не находите ничего интересного.
+    fluff_space:
+    - Поблизости фиксируются следы запуска звёздного двигателя. Когда вы прибываете на место, там лишь космическая пыль.
+    - Вы пролетаете небольшое поле космического мусора. Ничего, кроме бесполезного хлама.
+    fluff_trading:
+    - Вы встречаете дрона-техника за работой. Он вас полностью игнорирует.
+    - Вы пролетаете мимо пьяного местного. Хорошо, что запахи по каналу дрона не передаются.
+    - Вы пролетаете мимо патруля охраны. Вас провожают подозрительными взглядами.
+    fluff_ruins:
+    - Вы находите разбитую статую. Невозможно понять, как она выглядела изначально.
+    - Приходится возвращаться назад из-за обрушившегося прохода.
+    - Вы проходите коридор, полный треснувшей плитки.
+  planets:
+  - name: бесплодная планета
+    description: Бесплодная планета с очень разреженной атмосферой. Одни лишь камни.
+  - name: мир джунглей
+    description: Планета, покрытая густыми джунглями. Фиксируются многочисленные признаки фауны и флоры.
+    habitable: true
+  - name: луна роботов
+    description: Крошечный камень, покрытый фабриками и автоматами, которые по большей части не обращают на вас внимания.
+    habitable: true
+    civilized: true
+    tech: true
+
+# --- Добыча (adventure_loot_generator) ---
+
+- type: imperialExoLoot
+  id: maint
+  tables: [ "MaintToolsTable", "MaintFluffTable" ]
+
+- type: imperialExoLoot
+  id: cash
+  items: [ "SpaceCash1000", "ImperialExodroneAntique", "SpaceCash500" ]
+
+- type: imperialExoLoot
+  id: drugs
+  items: [ "PillCanisterBicaridine", "PillCanisterDexalin", "PillCanisterDermaline", "PillCanisterCharcoal" ]
+
+- type: imperialExoLoot
+  id: materials
+  items: [ "SheetSteel", "SheetPlasteel" ]
+
+- type: imperialExoLoot
+  id: weapons
+  items: [ "WeaponLaserGun", "Stunbaton" ]
+
+- type: imperialExoLoot
+  id: syndicate_fish
+  items: [ "ImperialFishCaseSyndicate" ]
+
+- type: imperialExoLoot
+  id: pets
+  pets: [ "MobCatSpace", "MobCorgi", "MobPenguin" ]
+
+# В TG — геистовые очки, психоделические очки, огненное копьё; здесь — ценные научные данные.
+- type: imperialExoLoot
+  id: unique
+  items: [ "ResearchDisk10000" ]
+
+# Приключения с наградой «research» — научный диск.
+- type: imperialExoLoot
+  id: research
+  items: [ "ResearchDisk5000" ]
+
+# Торговый контракт TG открывает особые ящики карго; здесь вместо него деньги.
+- type: imperialExoLoot
+  id: trade_contract
+  fallback: cash

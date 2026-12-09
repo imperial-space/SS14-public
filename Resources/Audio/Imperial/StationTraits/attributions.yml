@@ -1,0 +1,9 @@
+- files: ["knell1.ogg", "knell2.ogg", "knell3.ogg", "knell4.ogg", "party_horn.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation via BandaStation"
+  source: "https://github.com/ss220club/BandaStation/tree/master/sound/items"
+
+- files: ["creak1.ogg", "creak2.ogg", "creak3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation via BandaStation (hull creaking, SFX_HULL_CREAKING)"
+  source: "https://github.com/ss220club/BandaStation/tree/master/sound/effects/creak"

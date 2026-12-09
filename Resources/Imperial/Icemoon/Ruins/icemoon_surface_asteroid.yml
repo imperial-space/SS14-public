@@ -1,0 +1,63 @@
+# Сконвертировано из icemoon_surface_asteroid.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 40
+height: 40
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["WallRock"]}
+  "b": {t: Plating, e: ["WallClock"]}
+  "c": {t: FloorBrassFilled, e: ["Airlock"]}
+  "d": {t: FloorBrassFilled, e: ["TableBrass"]}
+  "e": {t: FloorBrassFilled}
+  "f": {t: FloorSteel}
+  "g": {t: FloorSteel, e: ["AlwaysPoweredWallLight"]}
+  "h": {t: FloorBrassFilled, e: ["ImperialIcemoonSkeletonCorpse"]}
+  "i": {t: FloorBrassFilled, e: ["Airlock", "AlwaysPoweredWallLight@90"]}
+  "j": {t: FloorSteel, e: ["LightPostSmall"]}
+  "k": {t: FloorSteel, e: ["AlwaysPoweredWallLight@90"]}
+  "l": {t: FloorSteel, e: ["AlwaysPoweredWallLight@-90"]}
+  "m": {t: FloorBrassFilled, e: ["AlwaysPoweredWallLight@90"]}
+  "n": {t: FloorBrassFilled, e: ["Airlock", "AlwaysPoweredWallLight"]}
+  "o": {t: FloorBrassFilled, e: ["Paper", "Pen"]}
+  "p": {t: FloorSteel, e: ["AlwaysPoweredWallLight@180"]}
+  "q": {t: FloorBrassFilled, e: ["AlwaysPoweredWallLight"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "abbbbbbbbbbbbbbbbbbccbbbbbbbbbbbbbbbbbba"
+- "abbbbbbbbbbbbbbbbdeeeedbbbbbbbbbbbbbbbba"
+- "abbfffgffgffgfffbeeheeebfffgffgffgfffbba"
+- "abbfffffffffffffbbbicbbbfffffffffffffbba"
+- "abbfffffffffffffgffffffgfffffffffffffbba"
+- "abbffffffffffffffffffffffffffffffffffbba"
+- "abbffffffffffffffffffffffffffffffffffbba"
+- "abbfffffjfffffffffffffffffjffffffffffbba"
+- "abbkfffffffffjffffffjffffffffffffffflbba"
+- "abbfffffffffffffffffffffffffffjffffffbba"
+- "abbffffffffffffffffffffffffffffffffffbba"
+- "abbkffffffjfffffjffffffjfffffffffffffbba"
+- "abbffffffffffffffffffffffffffffffffflbba"
+- "abbffffffffffffffffffffffffjfffffffffbba"
+- "abbffffffffffjfffffffffffffffffffffffbba"
+- "abbbbffffffffffffffffffffffffffffflbbbba"
+- "abdebkfffffffffffffffffffffffffffffbedba"
+- "abmebfffffjfffffffbmebkffffffjfffffbeeba"
+- "acehcfffffffffffffeheefffffffffffffnheca"
+- "aceecfffffffffjfffeeoefffffffffffffceeca"
+- "abeebfffffffffffffbeebkffffffffffffbeeba"
+- "abdebkffffffffffffgffffffffjfffffffbedba"
+- "abbbbffffffjfffffffffffffffffffffflbbbba"
+- "abbffffffffffffffffffffffffffffffffffbba"
+- "abbffffffffffffjffffffffjfffffjffffffbba"
+- "abbffffjfffffffffffffffffffffffffffffbba"
+- "abbffffffffffffffffjfffffffffffffffffbba"
+- "abbfffffffffjffffffffffffffjfffffffffbba"
+- "abbkfffffffffffffffffffffffffffffffffbba"
+- "abbfffffffffffffjfffffjffffffffffffflbba"
+- "abbfffffjfffffffffffffffffffffjffffffbba"
+- "abbffffffffffffffffffffffffffffffffffbba"
+- "abbffffffffffffffffffffffffffffffffffbba"
+- "abbffffffffffffffffffpfffffffffffffffbba"
+- "abbfffffffffffffbbbccbbbfffffffffffffbba"
+- "abbfpffffffffpffbeqheeebffpffffffpfffbba"
+- "abbbbbbbbbbbbbbbbdeeeedbbbbbbbbbbbbbbbba"
+- "abbbbbbbbbbbbbbbbbbccbbbbbbbbbbbbbbbbbba"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

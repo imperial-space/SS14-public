@@ -1,0 +1,257 @@
+# Сконвертировано из icemoon_underground_syndidome.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 45
+height: 45
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: FloorIce}
+  "ac": {t: Plating, e: ["WallPlastitaniumIndestructible"]}
+  "ad": {t: Plating, e: ["ReinforcedPlasmaWindow", "Grille", "ShuttersNormal", "HospitalCurtainsOpen"]}
+  "ae": {t: Plating, e: ["WallPlastitaniumIndestructible", "SignalButton"]}
+  "af": {t: FloorWood, e: ["TableWood", "BoxFolderBase"]}
+  "ag": {t: FloorWood, e: ["TableWood", "Paper", "Pen"]}
+  "ah": {t: FloorWood, e: ["Dresser"]}
+  "ai": {t: Plating, e: ["ReinforcedPlasmaWindow", "Grille", "HospitalCurtainsOpen"]}
+  "aj": {t: FloorIce, e: ["ImperialExoscanner", "Catwalk"]}
+  "ak": {t: Plating, e: ["WallPlastitaniumIndestructible", "RandomPosterLegit"]}
+  "al": {t: FloorWood, e: ["LockerSyndicatePersonal", "ClothingMaskGas", "AlwaysPoweredSmallLight@90", "ImperialPolymorphBelt", "Pen", "CarpetGreen"]}
+  "am": {t: FloorWood, e: ["CarpetGreen"]}
+  "an": {t: FloorWood, e: ["MobGorilla"]}
+  "ao": {t: FloorWood, e: ["ComfyChair@180"]}
+  "ap": {t: FloorWood, e: ["AlwaysPoweredSmallLight@-90"]}
+  "aq": {t: Plating, e: ["WallPlastitaniumIndestructible", "Mirror"]}
+  "ar": {t: FloorWood, e: ["Bed", "BedsheetSpawner", "AlwaysPoweredSmallLight@-90"]}
+  "as": {t: FloorIce, e: ["Catwalk", "MarkerBeaconStructure"]}
+  "at": {t: FloorIce, e: ["MarkerBeaconStructure"]}
+  "au": {t: Plating, e: ["ReinforcedPlasmaWindow", "Grille", "HospitalCurtainsOpen", "AlwaysPoweredWallLight@-90"]}
+  "av": {t: FloorWood, e: ["ComfyChair", "CarpetGreen"]}
+  "aw": {t: FloorWood, e: ["AlwaysPoweredSmallLight@180"]}
+  "ax": {t: FloorWood}
+  "ay": {t: FloorWood, e: ["DisposalUnit"]}
+  "az": {t: FloorWhite, e: ["KitchenElectricGrill"]}
+  "aA": {t: FloorWhite, e: ["TableReinforced", "KitchenMicrowave"]}
+  "aB": {t: FloorWhite, e: ["KitchenElectricGrill", "ImperialIcemoonSkeletonCorpse"]}
+  "aC": {t: Plating, e: ["AlwaysPoweredSmallLight", "PortableGeneratorPacman", "Catwalk"]}
+  "aD": {t: FloorWood, e: ["TableWood", "CigarCase", "Lighter", "CarpetGreen"]}
+  "aE": {t: FloorWood, e: ["Bed", "BedsheetSpawner", "CarpetGreen"]}
+  "aF": {t: FloorDark, e: ["ImperialPuzzleDoorBlue"]}
+  "aG": {t: FloorWood, e: ["ClosetSteelBase", "ClothingUniformJumpsuitOperative"]}
+  "aH": {t: FloorWood, e: ["TableWood", "LampGold"]}
+  "aI": {t: FloorSteelCheckerLight}
+  "aJ": {t: Plating, e: ["AlwaysPoweredSmallLight", "AirCanister", "Catwalk"]}
+  "aK": {t: Plating, e: ["Catwalk"]}
+  "aL": {t: FloorDark}
+  "aM": {t: FloorDark, e: ["PottedPlantRandom"]}
+  "aN": {t: FloorWhite, e: ["TableReinforced", "BoozeDispenser"]}
+  "aO": {t: FloorRGlass, e: ["TableReinforced"]}
+  "aP": {t: FloorRGlass}
+  "aQ": {t: FloorWhite, e: ["AlwaysPoweredLightSodium@-90", "VendingMachineDinnerware"]}
+  "aR": {t: Plating, e: ["AlwaysPoweredSmallLight@180", "Catwalk"]}
+  "aS": {t: FloorDark, e: ["AlwaysPoweredLightSodium"]}
+  "aT": {t: FloorWood, e: ["TableWood", "AlwaysPoweredSmallLight@90", "FoodSnackPopcorn", "FoodSnackPopcorn", "CarpetBlack"]}
+  "aU": {t: FloorWood, e: ["CarpetBlack"]}
+  "aV": {t: Plating, e: ["SpaceHeaterAnchored", "Catwalk"]}
+  "aW": {t: Plating, e: ["AlwaysPoweredSmallLight", "Catwalk"]}
+  "aX": {t: Plating, e: ["AirCanister", "Catwalk"]}
+  "aY": {t: FloorWhite, e: ["AlwaysPoweredLightSodium@90", "ChemMaster"]}
+  "aZ": {t: FloorRGlass, e: ["TableReinforced", "ButchCleaver"]}
+  "a0": {t: FloorWhite, e: ["LockerFreezer", "FoodMeat", "FoodMeat", "FoodMeatBacon", "FoodMeatBacon", "FoodMeatBacon"]}
+  "a1": {t: FloorDarkMono, e: ["MarkerBeaconStructure", "WindowReinforcedDirectional@-90", "WindowReinforcedDirectional", "WindowReinforcedDirectional@180", "WindowReinforcedDirectional@90"]}
+  "a2": {t: FloorWood, e: ["ComfyChair@180", "CarpetBlack"]}
+  "a3": {t: FloorWhite, e: ["TableReinforced", "SodaDispenser"]}
+  "a4": {t: FloorWhite}
+  "a5": {t: Plating, e: ["AlwaysPoweredSmallLight@-90", "Catwalk"]}
+  "a6": {t: FloorShuttleRed, e: ["ComputerBroken@90"]}
+  "a7": {t: FloorShuttleRed, e: ["OperatingTable", "AlwaysPoweredLightSodium"]}
+  "a8": {t: FloorShuttleRed, e: ["TableReinforced", "ClothingMaskSterile", "ClothingHandsGlovesLatex", "ClothingHandsGlovesLatex"]}
+  "a9": {t: Plating, e: ["AlwaysPoweredSmallLight@90", "Catwalk"]}
+  "ba": {t: FloorWood, e: ["AlwaysPoweredSmallLight@180", "CarpetBlack"]}
+  "bb": {t: Plating, e: ["Catwalk", "AlwaysPoweredWallLight"]}
+  "bc": {t: FloorWhite, e: ["TableReinforced", "Firelock", "AlwaysPoweredLightSodium@90", "ShuttersNormal"]}
+  "bd": {t: FloorWhite, e: ["TableReinforced", "Firelock", "DeskBell", "ShuttersNormal"]}
+  "be": {t: FloorWhite, e: ["TableReinforced", "Firelock", "FoodPizzaMargherita", "ShuttersNormal"]}
+  "bf": {t: FloorWhite, e: ["TableReinforced", "Firelock", "ImperialPlayingCardDeck", "ShuttersNormal"]}
+  "bg": {t: FloorWhite, e: ["TableReinforced", "Firelock", "ShuttersNormal"]}
+  "bh": {t: FloorDarkHerringbone, e: ["AirlockFreezer", "ShuttersNormal"]}
+  "bi": {t: Plating, e: ["AirlockHatch", "ShuttersNormal"]}
+  "bj": {t: FloorShuttleRed}
+  "bk": {t: FloorShuttleRed, e: ["MobGorilla"]}
+  "bl": {t: FloorDark, e: ["AlwaysPoweredLightSodium@90", "MobGorilla"]}
+  "bm": {t: FloorDark, e: ["Airlock"]}
+  "bn": {t: Plating, e: ["AirlockMaint", "Catwalk"]}
+  "bo": {t: FloorShuttleRed, e: ["TableReinforced", "ClothingHandsGlovesLatex", "ClothingMaskSterile"]}
+  "bp": {t: FloorDarkHerringbone, e: ["VendingMachineSnack"]}
+  "bq": {t: FloorWood, e: ["StoolBar"]}
+  "br": {t: FloorDarkHerringbone}
+  "bs": {t: Plating, e: ["ReinforcedPlasmaWindow", "Grille", "ShuttersNormal"]}
+  "bt": {t: FloorDark, e: ["AirlockHatch", "ShuttersNormal"]}
+  "bu": {t: FloorShuttleRed, e: ["MobRandomMedicCorpse"]}
+  "bv": {t: Plating, e: ["ClosetSteelBase", "Catwalk"]}
+  "bw": {t: FloorDarkHerringbone, e: ["VendingMachineCola"]}
+  "bx": {t: FloorDarkHerringbone, e: ["ImperialIcemoonSyndicateCorpse", "AlwaysPoweredSmallLight@180"]}
+  "by": {t: FloorDarkHerringbone, e: ["AlwaysPoweredSmallLight@180"]}
+  "bz": {t: FloorShuttleRed, e: ["ComputerBroken@90", "AlwaysPoweredSmallLight"]}
+  "bA": {t: FloorDark, e: ["ChairOfficeDark@-90", "ImperialIcemoonSyndicateCorpse"]}
+  "bB": {t: FloorDark, e: ["TableReinforced", "PaperBin10", "Pen"]}
+  "bC": {t: FloorWood, e: ["Bed", "BedsheetSpawner", "AlwaysPoweredSmallLight@180"]}
+  "bD": {t: FloorDarkHerringbone, e: ["Railing"]}
+  "bE": {t: Plating, e: ["ShuttersNormal", "HospitalCurtainsOpen"]}
+  "bF": {t: Plating, e: ["ReinforcedPlasmaWindow", "Grille"]}
+  "bG": {t: FloorDarkHerringbone, e: ["AirlockGlass", "Firelock"]}
+  "bH": {t: FloorDarkHerringbone, e: ["AirlockHatch", "Firelock"]}
+  "bI": {t: FloorShuttleRed, e: ["AlwaysPoweredSmallLight"]}
+  "bJ": {t: FloorShuttleRed, e: ["Rack", "Pickaxe", "Pickaxe", "Pickaxe"]}
+  "bK": {t: FloorDark, e: ["Chair@180"]}
+  "bL": {t: FloorDark, e: ["ChairOfficeDark@90"]}
+  "bM": {t: FloorShuttleRed, e: ["ComputerBroken@-90"]}
+  "bN": {t: Plating, e: ["RailingCorner@90", "WallPlastitaniumIndestructible"]}
+  "bO": {t: FloorDark, e: ["Railing", "AlwaysPoweredLightSodium@-90"]}
+  "bP": {t: Plating, e: ["RailingCorner@-90", "WallPlastitaniumIndestructible"]}
+  "bQ": {t: FloorDark, e: ["AlwaysPoweredSmallLight"]}
+  "bR": {t: Plating, e: ["AlwaysPoweredLightSodium@90", "Catwalk"]}
+  "bS": {t: FloorCave}
+  "bT": {t: FloorDarkHerringbone, e: ["AirlockExternal"]}
+  "bU": {t: FloorShuttleRed, e: ["ImperialIcemoonSyndicateCorpse"]}
+  "bV": {t: FloorShuttleRed, e: ["AlwaysPoweredLightSodium@-90"]}
+  "bW": {t: FloorShuttleRed, e: ["ComputerBroken@90", "AlwaysPoweredLightSodium@90"]}
+  "bX": {t: FloorDark, e: ["ChairOfficeDark@-90"]}
+  "bY": {t: FloorDark, e: ["DisposalUnit"]}
+  "bZ": {t: FloorDark, e: ["MobGorilla"]}
+  "b0": {t: FloorDark, e: ["AirlockMaint"]}
+  "b1": {t: Plating, e: ["CrateGenericSteel", "SheetUranium", "SheetUranium", "AlwaysPoweredLightSodium@-90", "Catwalk"]}
+  "b2": {t: FloorShuttleRed, e: ["AlwaysPoweredSmallLight@180", "PlushieNuke"]}
+  "b3": {t: FloorShuttleRed, e: ["Rack", "ClothingMaskGas", "ClothingMaskGas", "ClothingMaskGas", "ClothingOuterHardsuitSyndie", "ClothingOuterHardsuitSyndie", "ClothingOuterHardsuitSyndie"]}
+  "b4": {t: Plating}
+  "b5": {t: Plating, e: ["HospitalCurtainsOpen", "ReinforcedPlasmaWindow", "Grille"]}
+  "b6": {t: FloorDark, e: ["AlwaysPoweredLightSodium@90"]}
+  "b7": {t: Plating, e: ["RailingCorner@-90", "ReinforcedPlasmaWindow", "Grille"]}
+  "b8": {t: Plating, e: ["Firelock", "AirlockMaint"]}
+  "b9": {t: Plating, e: ["AirlockMaint", "Firelock"]}
+  "ca": {t: Plating, e: ["RailingCorner@90", "ReinforcedPlasmaWindow", "Grille"]}
+  "cb": {t: FloorDark, e: ["Bucket"]}
+  "cc": {t: Plating, e: ["CrateGenericSteel", "Catwalk"]}
+  "cd": {t: FloorShuttleRed, e: ["PottedPlantRandom"]}
+  "ce": {t: Plating, e: ["RailingCorner@180", "ReinforcedPlasmaWindow", "Grille"]}
+  "cf": {t: FloorGrass}
+  "cg": {t: FloorGrass, e: ["#Grasse2"]}
+  "ch": {t: FloorDark, e: ["AlwaysPoweredSmallLight@90"]}
+  "ci": {t: Plating, e: ["CrateGenericSteel", "SheetPlasma", "Catwalk"]}
+  "cj": {t: FloorDarkHerringbone, e: ["Firelock"]}
+  "ck": {t: FloorGrass, e: ["#Grassd2"]}
+  "cl": {t: FloorDark, e: ["AlwaysPoweredLightSodium@-90"]}
+  "cm": {t: Plating, e: ["AirlockMaint"]}
+  "cn": {t: FloorDark, e: ["AlwaysPoweredLightSodium@180"]}
+  "co": {t: FloorDark, e: ["ImperialIcemoonSyndicateCorpse"]}
+  "cp": {t: FloorGrass, e: ["#Busha1"]}
+  "cq": {t: FloorGrass, e: ["#Flowersbr3"]}
+  "cr": {t: FloorGrass, e: ["AlwaysPoweredLightLED"]}
+  "cs": {t: FloorGrass, e: ["#Grassb5"]}
+  "ct": {t: FloorShuttleRed, e: ["TableReinforced", "KitchenReagentGrinder"]}
+  "cu": {t: FloorShuttleRed, e: ["TableReinforced", "BookRandom", "Beaker"]}
+  "cv": {t: FloorDarkHerringbone, e: ["LockerSteel"]}
+  "cw": {t: FloorShuttleRed, e: ["ComputerBroken"]}
+  "cx": {t: FloorShuttleRed, e: ["VendingMachineSnack"]}
+  "cy": {t: FloorShuttleRed, e: ["VendingMachineCigs"]}
+  "cz": {t: FloorDirt, e: ["Firelock", "ShuttersNormalOpen"]}
+  "cA": {t: FloorGrass, e: ["ImperialIcemoonSyndicateCorpse"]}
+  "cB": {t: FloorDirt}
+  "cC": {t: FloorShuttleRed, e: ["TableReinforced"]}
+  "cD": {t: FloorShuttleRed, e: ["ChairOfficeDark@-90", "ImperialIcemoonSyndicateCorpse"]}
+  "cE": {t: Plating, e: ["AirlockHatch"]}
+  "cF": {t: FloorShuttleRed, e: ["ChairOfficeDark@180"]}
+  "cG": {t: FloorShuttleRed, e: ["TableReinforced", "SprayBottleSpaceCleaner", "ClothingHandsGlovesLatex", "ClothingHandsGlovesLatex", "ClothingMaskSterile", "ClothingMaskSterile"]}
+  "cH": {t: FloorDarkHerringbone, e: ["Firelock", "AirlockHatch", "ShuttersNormal"]}
+  "cI": {t: Plating, e: ["ShuttersNormal", "ReinforcedPlasmaWindow", "Grille", "HospitalCurtainsOpen"]}
+  "cJ": {t: Plating, e: ["ShuttersNormal", "Firelock"]}
+  "cK": {t: FloorGrass, e: ["MobGorilla"]}
+  "cL": {t: FloorPlanetDirt, e: ["FloorWaterEntity"]}
+  "cM": {t: FloorDarkHerringbone, e: ["AlwaysPoweredLightSodium@90"]}
+  "cN": {t: FloorDarkHerringbone, e: ["MobRandomScienceCorpse"]}
+  "cO": {t: FloorShuttleRed, e: ["ChairOfficeDark@90"]}
+  "cP": {t: FloorShuttleRed, e: ["AlwaysPoweredLightSodium@-90", "TableReinforced"]}
+  "cQ": {t: FloorShuttleRed, e: ["LockerSyndicatePersonal", "AlwaysPoweredLightSodium@-90", "ClothingBeltSecurityWebbing", "WeaponPistolMk58", "MagazinePistol", "MagazinePistol"]}
+  "cR": {t: FloorShuttleRed, e: ["ComputerBroken@90", "AlwaysPoweredSmallLight@90"]}
+  "cS": {t: FloorShuttleRed, e: ["ChairOfficeDark@-90", "MobRandomScienceCorpse"]}
+  "cT": {t: FloorShuttleRed, e: ["TableReinforced", "BoxFolderBlue", "FoodBanana"]}
+  "cU": {t: FloorDarkHerringbone, e: ["MobGorilla"]}
+  "cV": {t: FloorShuttleRed, e: ["TableReinforced", "ImperialKeycardBlue", "BoxFolderBase", "Pen"]}
+  "cW": {t: FloorDark, e: ["ImperialIcemoonSkeletonCorpse"]}
+  "cX": {t: FloorShuttleRed, e: ["LockerSyndicatePersonal", "ClothingBeltSecurityWebbing", "ToolboxSyndicateFilled", "WeaponPistolMk58", "MagazinePistol", "MagazinePistol"]}
+  "cY": {t: FloorDark, e: ["AirlockHatch"]}
+  "cZ": {t: FloorShuttleRed, e: ["ChairOfficeDark"]}
+  "c0": {t: FloorShuttleRed, e: ["Rack", "RollerBedSpawnFolded", "RollerBedSpawnFolded", "RollerBedSpawnFolded"]}
+  "c1": {t: FloorDark, e: ["ImperialAquarium"]}
+  "c2": {t: FloorDark, e: ["filingCabinetRandom", "filingCabinetRandom"]}
+  "c3": {t: FloorDark, e: ["TableReinforced"]}
+  "c4": {t: FloorGrass, e: ["#Grassd1"]}
+  "c5": {t: FloorShuttleRed, e: ["ChairOfficeDark@-90"]}
+  "c6": {t: FloorShuttleRed, e: ["TableReinforced", "BoxFolderBlue", "AlwaysPoweredLightSodium@-90"]}
+  "c7": {t: FloorDarkHerringbone, e: ["AlwaysPoweredLightSodium@180"]}
+  "c8": {t: FloorShuttleRed, e: ["ComputerBroken@180"]}
+  "c9": {t: FloorPlanetDirt, e: ["AlwaysPoweredSmallLight@90", "FloorWaterEntity"]}
+  "da": {t: FloorGrass, e: ["#Flowersy2"]}
+  "db": {t: FloorGrass, e: ["AlwaysPoweredSmallLight"]}
+  "dc": {t: FloorShuttleRed, e: ["ChairPilotSeat@180"]}
+  "dd": {t: FloorShuttleRed, e: ["ChairPilotSeat@180", "AlwaysPoweredLightSodium@180"]}
+  "de": {t: FloorGrass, e: ["AlwaysPoweredSmallLight@180"]}
+  "df": {t: FloorDarkMono, e: ["MarkerBeaconStructure", "WindowReinforcedDirectional@-90", "WindowReinforcedDirectional@180", "WindowReinforcedDirectional@90", "WindowReinforcedDirectional"]}
+  "dg": {t: FloorShuttleRed, e: ["ShuttersNormal", "Firelock"]}
+  "dh": {t: FloorShuttleRed, e: ["Firelock", "ShuttersNormalOpen"]}
+  "di": {t: FloorIce, e: ["AlwaysPoweredLightSodium@-90"]}
+  "dj": {t: FloorDarkHerringbone, e: ["Rack", "ClothingMaskGas", "ClothingOuterHardsuitSyndie", "Pickaxe"]}
+  "dk": {t: FloorIce, e: ["AlwaysPoweredLightSodium@90"]}
+  "dl": {t: FloorShuttleRed, e: ["AlwaysPoweredLightSodium@180"]}
+  "dm": {t: FloorDark, e: ["Firelock", "Airlock"]}
+  "dn": {t: FloorCave, e: ["Railing"]}
+  "do": {t: FloorCave, e: ["RailingCorner@180"]}
+  "dp": {t: FloorCave, e: ["AlwaysPoweredLightSodium"]}
+  "dq": {t: FloorCave, e: ["RailingCorner@90"]}
+  "dr": {t: FloorCave, e: ["RailingCorner@-90"]}
+  "ds": {t: FloorIce, e: ["Lantern"]}
+  "dt": {t: FloorCave, e: ["RailingCorner"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababaaabababababababababaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababaaaaaaaaaaabababababacadadadacababababaaaaaa"
+- "aaaaaaaaaaaaaaaaaaababababababaaaaaaaaabababababaaaaaaababababacacaeafagahacaiaiacababaaaa"
+- "aaaaaaaaaaaaaaaaabababajababababaaaaababababababababababababacakalamanaoapaqaharacabababaa"
+- "aaaaaaaaaaaaaaababasatabatasabababababacaiaiauacabababababacacaeavamawaxaxacayaxacacababab"
+- "aaaaaaaaaaabababatabababababatabababacacazaAaBacacacacacacacaCacaDaEacaFacacaGaxaHacacabab"
+- "aaaaaaaaaaababababababababababababacacaIaIaIaIaIacacacaJaKaKaKacacacacaLaMacacaLacacacacac"
+- "aaaaaaaaabababatabacacacacacabatabacaNaIaOaPaOaIaQacaKaKaKaKaKaKaRaKakaLaLaSaLaLaLacaTaUai"
+- "aaaaaaababababacacacaVaWaXacacacabakaYaIaOaZaOaIa0acaKacacacacacacaKacaLaPaPaPaPaLa1aUa2ai"
+- "aaaaaaababacacacaKaKaKaKaKaKaKacacaea3aIaIaIaIaIa4aka5acaca6a7a8aca9acaLaLaLaLaLaLaLbaaUai"
+- "aaaaabababacbbaKaKacacacacacaKaKacacacbcbdbebfbgbhacaKaKbibjbkbjacaKacblaLacacbmacacacacac"
+- "aaababababacbnacacaca6a7boaca9aKaKacbpbqbqbqbqbqbracaKacacbsbsbsacaKacaLaLakaGaxaxayacacab"
+- "aaabababacacaLaLaLbtbubkbjacbvaKaKacbwbrbrbxbrbrbybnaKacbzbAaLbBacbnacaLaLacahaHbCacacabaa"
+- "ababacacacbDaLacacacadbEadacacacaKacacbFbGbFbGbFacacbnacacaibHaiacaLaLaLaLacacacacacacabaa"
+- "abacacbIacaLaLbJaca6bAbKbLbMacacbnbNbDbjbjbjbjbjbObPaLaLbQaLaLaLbQaLaLaLaLacbRaXaVaKacabab"
+- "bSbTbUbjbTaLaLbVacbWbXaLbLbMacbYaLbZaLaLaLaLaLaLaLaLaLaLaLaLaLaLaLaLaLaLaLb0aKaKaKb1acabab"
+- "bSacacb2acaLaLb3acacb4bHb5acacb6aLaLbDb7acb8acb9accabDaLcbaLaMacacacb0acacacbRaKaKccacabab"
+- "bSabacacacbDaLacacacbjbjcdacaMaLaLbDcebFcfcfcgcfcfbFcabDaLaLakacchaLaKaKaWaKaKaKciacacabaa"
+- "bSbSatabacacaLbZaLaLaLaLaLcjaLaLaLbFbFckcfcfcfcfcfcfbFbFaLclacacacacacaccmacacacacacababab"
+- "aabSbSababacaccnaLaLcoaLaLcjaLaLaLaccfcfcpcqcrcfcfcscfacaLaLbsctcubrcvacbrbrbjbjcwacacabaa"
+- "aaaabSabababacaccxcdbjcdcyacaMaLaLczcfcAcfcfcfcfcfcfcgcBaLaLbscCcDbrbrcEbrbrbjcFbjcGacabaa"
+- "aaaabSabatababacacadcHcIacacacaLaLcJcfckcrcKcLcLcrcfcfcBcoaLacacbsbsbsaccMcNbrbjcOcPacabaa"
+- "aaaabSbSbSababacbWbAaLaLaLcQacaLaLaccfcfcfcLcLcLcfcfcfacb6aLcdaccRcScTacbrcUbrbjbjcVacabab"
+- "aaaaababbSbSabaca6bXbZaLcWcXacb6aLbFbFcfcfcfcrcfcfcfbFbFaLaLbjcYbrbrcUcYcNbrcZbjc0acacabab"
+- "aaaaaaababbSabacakc1aLc2c3aeakaLaLbDbFbFcfcfc4cfcfbFbFbDcoaLcdaccRc5c6acbrc7c8bjacacababaa"
+- "aaaaaaababbSababacadadadacacacaMaLaLbDbFacbFb4cBacbFbDaLaLaLacacbFbFbFaccEacacacacababaaaa"
+- "aaaaabababbSbSatababababababacacaLaLaLaLaLaLaLaLaLaLaLaLbBacacc9dacfcgdbcfacacababababaaaa"
+- "aaaaaaabababbSbSbSbSbSababababacacdcdddcaLaLaLaLaLdcdddcacacaccfcfdecfacacacababababababaa"
+- "aaaaaaaaaaabababababbSbSabatababacacacacdfbjbjbjdfacacacacabacacacacacacabatababababababaa"
+- "aaaaaaaaaaaaaaabatababbSabababababababacacdgacdhacacabatabababababababababababababababaaaa"
+- "aaaaaaaaaaaaaaababababbSbSbSbSabababdiacdjbjbjbjbracdkabababatabababababatabababababaaaaaa"
+- "aaaaaaaaaaaaaaaaabababatababbSababababacacbjdlbjacacabababababasatabatasabababababaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaababababbSabatabababacaLacdmacababababababababajabababababaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaababababbSbSababababdndodpdqdnababababababababatabababababaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaababababbSbSbSbSbSbSabababbSdnababababababababababababaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaabababababababbSabababababbSbSbSababababaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababdndrdsababbSdnabbSbSababaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababdndrbSdtdnababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

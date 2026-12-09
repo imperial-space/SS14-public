@@ -1,0 +1,14 @@
+# Сконвертировано из icemoon_underground_puzzle.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 5
+height: 5
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: FloorIce}
+  "c": {t: FloorIce, e: ["ImperialSlidingPuzzle"]}
+rows:
+- "aaaaa"
+- "abbba"
+- "abcba"
+- "abbba"
+- "aaaaa"

@@ -1,0 +1,117 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/mob/simple/bees.dmi)",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "bee_base",
+                       "delays":  [
+                                      [
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "bee_grey",
+                       "delays":  [
+                                      [
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "bee_wings",
+                       "delays":  [
+                                      [
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "queen_base",
+                       "delays":  [
+                                      [
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "queen_grey",
+                       "delays":  [
+                                      [
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "queen_wings",
+                       "delays":  [
+                                      [
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "queen_item",
+                       "delays":  [
+                                      [
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05,
+                                          0.05
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "bee_item"
+                   },
+                   {
+                       "name":  "bee_item_overlay"
+                   }
+               ]
+}

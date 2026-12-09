@@ -1,0 +1,89 @@
+# События TG для особенностей станции: миграция карпов и радиационная буря.
+# В общих таблицах случайных событий их нет — запускают особенности или админ (addgamerule).
+
+- type: entity
+  parent: BaseStationEventLongDelay
+  id: ImperialCarpMigration
+  components:
+  - type: StationEvent
+    weight: 15
+    earliestStart: 10
+    minimumPlayers: 12
+    maxOccurrences: 6
+    duration: 1
+    startAnnouncement: imperial-carp-migration-announcement
+    startAnnouncementColor: "#d43838"
+    startAudio:
+      path: /Audio/Announcements/attention.ogg
+  - type: ImperialCarpMigrationRule
+
+- type: entity
+  parent: BaseStationEvent
+  id: ImperialRadiationStorm
+  components:
+  - type: GameRule
+    delay:
+      min: 40
+      max: 40
+  - type: StationEvent
+    weight: 10
+    earliestStart: 20
+    maxOccurrences: 1
+    duration: 60
+    maxDuration: 150
+    startAnnouncement: imperial-radstorm-announcement
+    endAnnouncement: imperial-radstorm-end
+    startAnnouncementColor: "#d43838"
+    startAudio:
+      path: /Audio/Announcements/radiation.ogg
+  - type: ImperialRadiationStormRule
+
+# /obj/effect/weakpoint: трещина под плиткой, видна сканером. Сильный взрыв рядом — и она расходится.
+- type: entity
+  id: ImperialWeakpoint
+  name: weakpoint crack
+  description: A suspicious crack runs along the ground.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/StationTraits/weakpoint.rsi
+    state: icon
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: SubFloorHide
+  - type: Damageable
+  - type: ImperialWeakpoint
+
+- type: soundCollection
+  id: ImperialHullCreak
+  files:
+  - /Audio/Imperial/StationTraits/creak1.ogg
+  - /Audio/Imperial/StationTraits/creak2.ogg
+  - /Audio/Imperial/StationTraits/creak3.ogg
+
+# /datum/round_event/wisdomcow.
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialWisdomCowEvent
+  components:
+  - type: StationEvent
+    weight: 20
+    maxOccurrences: 1
+    duration: 1
+    startAnnouncement: imperial-wisdom-cow-announcement
+    startAudio:
+      path: /Audio/Announcements/announce.ogg
+  - type: ImperialWisdomCowRule
+
+# /mob/living/basic/cow/wisdom.
+- type: entity
+  parent: MobCow
+  id: ImperialMobWisdomCow
+  name: wisdom cow
+  description: Known for its wisdom, shares it with all.
+  components:
+  - type: ImperialWisdomCow

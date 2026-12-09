@@ -1,0 +1,4 @@
+- files: ["click.ogg", "ping.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/machines)"
+  source: "https://github.com/tgstation/tgstation"

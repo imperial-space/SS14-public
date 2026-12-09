@@ -1,0 +1,9 @@
+- files: ["printer.ogg", "eject.ogg", "scanner.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/machines)"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["barcodebeep.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/items)"
+  source: "https://github.com/tgstation/tgstation"

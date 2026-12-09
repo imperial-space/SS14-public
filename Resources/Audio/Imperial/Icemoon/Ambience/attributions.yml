@@ -1,0 +1,4 @@
+- files: ["ambiicetheme.ogg", "ambiicemelody1.ogg", "ambiicemelody2.ogg", "ambiicemelody3.ogg", "ambiicemelody4.ogg", "ambiicesting1.ogg", "ambiicesting2.ogg", "ambiicesting3.ogg", "ambiicesting4.ogg", "ambiicesting5.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/ambience/icemoon)"
+  source: "https://github.com/tgstation/tgstation"

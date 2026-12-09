@@ -1,0 +1,28 @@
+# Сконвертировано из holodeck_photobooth.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorWood, e: ["TableWood", "CrayonBox", "Carpet"]}
+  "b": {t: FloorWood, e: ["WallWood", "Mirror", "Carpet"]}
+  "c": {t: FloorWood, e: ["TableWood", "PaperBin10", "Carpet"]}
+  "d": {t: FloorWood, e: ["TableWood", "SprayPainter", "SprayPainter", "SprayPainter", "SprayPainter", "Carpet"]}
+  "e": {t: FloorWood, e: ["TableWood", "ImperialCamera", "ImperialCamera", "Carpet"]}
+  "f": {t: FloorWood, e: ["TableWood", "SprayPainter", "SprayPainter", "Carpet"]}
+  "g": {t: FloorWood, e: ["TableWood", "SprayPainter", "SprayPainter", "Carpet", "LightPostSmall"]}
+  "h": {t: FloorWood, e: ["Carpet"]}
+  "i": {t: FloorWood, e: ["Dresser", "Carpet"]}
+  "j": {t: FloorWhiteMono}
+  "k": {t: FloorWhiteMono, e: ["AlwaysPoweredWallLight"]}
+  "l": {t: FloorWhiteMono, e: ["LightPostSmall"]}
+rows:
+- "abcdefghi"
+- "jkjjjjjjj"
+- "jjjjjjjjj"
+- "jjjjjjjjj"
+- "jjjjljjjj"
+- "jjjjjjjjj"
+- "ljjjjjjjl"
+- "jjjjjjjjj"
+- "jjjjjjjjj"
+- "jjjljjjjj"

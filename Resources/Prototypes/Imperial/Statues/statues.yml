@@ -1,0 +1,888 @@
+# Скульптура TG: code/modules/art/statues.dm.
+
+- type: soundCollection
+  id: ImperialChisel
+  files:
+  - /Audio/Imperial/Statues/picaxe1.ogg
+  - /Audio/Imperial/Statues/picaxe2.ogg
+  - /Audio/Imperial/Statues/picaxe3.ogg
+
+# --- Основа статуи ---
+
+- type: entity
+  abstract: true
+  parent: BaseStructureDynamic
+  id: ImperialStatueStructureBase
+  name: статуя
+  components:
+  - type: Sprite
+    sprite: Imperial/Statues/statue.rsi
+    drawdepth: Objects
+    noRot: false
+  - type: Rotatable
+  - type: Anchorable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.45,0.35,0.45"
+        density: 300
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Imperial/Statues/break_stone.ogg
+  - type: StaticPrice
+    price: 300
+
+- type: entity
+  abstract: true
+  parent: ImperialStatueStructureBase
+  id: ImperialStatueBase
+  components:
+  - type: ImperialArt
+    impressiveness: 15
+
+# --- Уран ---
+
+- type: entity
+  abstract: true
+  parent: ImperialStatueBase
+  id: ImperialStatueUraniumBase
+  components:
+  - type: ImperialStatue
+    material: Uranium
+  - type: ImperialArt
+    impressiveness: 25
+  - type: PointLight
+    radius: 3
+    energy: 0.7
+    color: "#8AFF5C"
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: ImperialStatueUraniumBase
+  id: ImperialStatueNuke
+  name: статуя ядерной бомбы
+  description: Величественная статуя ядерного заряда. Тошнотворно-зелёного цвета.
+  components:
+  - type: Sprite
+    state: nuke
+
+- type: entity
+  parent: ImperialStatueUraniumBase
+  id: ImperialStatueEngineer
+  name: статуя инженера
+  description: Статуя тошнотворно-зелёного цвета.
+  components:
+  - type: Sprite
+    state: eng
+
+# --- Плазма ---
+
+- type: entity
+  abstract: true
+  parent: ImperialStatueBase
+  id: ImperialStatuePlasmaBase
+  description: Статуя, как и полагается, из плазмы.
+  components:
+  - type: ImperialStatue
+    material: Plasma
+  - type: ImperialArt
+    impressiveness: 20
+
+- type: entity
+  parent: ImperialStatuePlasmaBase
+  id: ImperialStatueScientist
+  name: статуя учёного
+  components:
+  - type: Sprite
+    state: sci
+
+- type: entity
+  parent: ImperialStatuePlasmaBase
+  id: ImperialStatueXeno
+  name: статуя ксеноморфа
+  components:
+  - type: Sprite
+    state: xeno
+
+# --- Золото ---
+
+- type: entity
+  abstract: true
+  parent: ImperialStatueBase
+  id: ImperialStatueGoldBase
+  description: Очень ценная статуя из золота.
+  components:
+  - type: ImperialStatue
+    material: Gold
+  - type: ImperialArt
+    impressiveness: 25
+
+- type: entity
+  parent: ImperialStatueGoldBase
+  id: ImperialStatueHos
+  name: статуя главы службы безопасности
+  components:
+  - type: Sprite
+    state: hos
+
+- type: entity
+  parent: ImperialStatueGoldBase
+  id: ImperialStatueHop
+  name: статуя главы персонала
+  components:
+  - type: Sprite
+    state: hop
+
+- type: entity
+  parent: ImperialStatueGoldBase
+  id: ImperialStatueCmo
+  name: статуя главного врача
+  components:
+  - type: Sprite
+    state: cmo
+
+- type: entity
+  parent: ImperialStatueGoldBase
+  id: ImperialStatueCe
+  name: статуя старшего инженера
+  components:
+  - type: Sprite
+    state: ce
+
+- type: entity
+  parent: ImperialStatueGoldBase
+  id: ImperialStatueRd
+  name: статуя научного руководителя
+  components:
+  - type: Sprite
+    state: rd
+
+- type: entity
+  parent: ImperialStatueGoldBase
+  id: ImperialStatueQm
+  name: статуя квартирмейстера
+  components:
+  - type: Sprite
+    state: qm
+
+# --- Серебро ---
+
+- type: entity
+  abstract: true
+  parent: ImperialStatueBase
+  id: ImperialStatueSilverBase
+  description: Ценная статуя из серебра.
+  components:
+  - type: ImperialStatue
+    material: Silver
+  - type: ImperialArt
+    impressiveness: 25
+
+- type: entity
+  parent: ImperialStatueSilverBase
+  id: ImperialStatueDoctor
+  name: статуя врача
+  components:
+  - type: Sprite
+    state: md
+
+- type: entity
+  parent: ImperialStatueSilverBase
+  id: ImperialStatueJanitor
+  name: статуя уборщика
+  components:
+  - type: Sprite
+    state: jani
+
+- type: entity
+  parent: ImperialStatueSilverBase
+  id: ImperialStatueSecurity
+  name: статуя офицера службы безопасности
+  components:
+  - type: Sprite
+    state: sec
+
+- type: entity
+  parent: ImperialStatueSilverBase
+  id: ImperialStatueSecborg
+  name: статуя киборга службы безопасности
+  components:
+  - type: Sprite
+    state: secborg
+
+- type: entity
+  parent: ImperialStatueSilverBase
+  id: ImperialStatueMedborg
+  name: статуя медицинского киборга
+  components:
+  - type: Sprite
+    state: medborg
+
+# --- Алмаз ---
+
+- type: entity
+  abstract: true
+  parent: ImperialStatueBase
+  id: ImperialStatueDiamondBase
+  description: Очень дорогая алмазная статуя.
+  components:
+  - type: ImperialStatue
+    material: Diamond
+  - type: ImperialArt
+    impressiveness: 50
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: ImperialStatueDiamondBase
+  id: ImperialStatueCaptain
+  name: статуя САМОГО капитана
+  components:
+  - type: Sprite
+    state: cap
+
+- type: entity
+  parent: ImperialStatueDiamondBase
+  id: ImperialStatueAiHologram
+  name: статуя голограммы ИИ
+  components:
+  - type: Sprite
+    state: ai1
+
+- type: entity
+  parent: ImperialStatueDiamondBase
+  id: ImperialStatueAiCore
+  name: статуя ядра ИИ
+  components:
+  - type: Sprite
+    state: ai2
+
+# --- Бананиум ---
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueClown
+  name: статуя клоуна
+  description: "Бананиумовая статуя с маленькой гравировкой: «ХОООООООНК»."
+  components:
+  - type: Sprite
+    state: clown
+  - type: ImperialStatue
+    material: Bananium
+  - type: ImperialArt
+    impressiveness: 50
+
+# --- Дерево (в TG — песчаник) ---
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueAssistant
+  name: статуя ассистента
+  description: Дешёвая статуя для серых комбинезонов.
+  components:
+  - type: Sprite
+    state: assist
+  - type: ImperialStatue
+    material: Wood
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+
+- type: entity
+  parent: ImperialStatueAssistant
+  id: ImperialStatueVenus
+  name: статуя чистой девы
+  description: Древняя мраморная статуя. У девы коса до пола и ящик с инструментами в руке. Клянусь Юпитером, прекраснее изображения женщины вы не видели. Жаль только сломанную руку.
+  components:
+  - type: Sprite
+    sprite: Imperial/Statues/statuelarge.rsi
+    state: venus
+    offset: 0, 0.5
+
+# --- Латунь (в TG — бронза) ---
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueMarx
+  name: бюст Карла Маркса
+  description: Бюст некоего экономиста XIX века. Кажется, по станции бродит призрак.
+  components:
+  - type: Sprite
+    state: marx
+  - type: ImperialStatue
+    material: Brass
+  - type: ImperialArt
+    impressiveness: 15
+    kind: Revolutionary
+
+# --- Не высекаются ---
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueDrake
+  name: статуя дрейка
+  description: Статуя малого дрейка. Вырезанные глазницы слегка светятся.
+  components:
+  - type: Sprite
+    layers:
+    - state: drake
+    - state: drake_emissive
+      shader: unshaded
+  - type: ImperialStatue
+    uncarveable: true
+  - type: Transform
+    anchored: true
+
+- type: entity
+  parent: ImperialStatueDrake
+  id: ImperialStatueDrakeHeadless
+  description: Статуя малого дрейка. Время её не пощадило.
+  components:
+  - type: Sprite
+    layers:
+    - state: drake_headless
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueDragonman
+  name: статуя драконочеловека
+  description: Статуя драконоподобного воина. Сверкающие глаза будто следят за вами.
+  components:
+  - type: Sprite
+    layers:
+    - state: dragonman
+    - state: dragonman_emissive
+      shader: unshaded
+  - type: ImperialStatue
+    uncarveable: true
+  - type: Transform
+    anchored: true
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueSnowman
+  name: снеговик
+  description: Несколько комков снега, сложенных в снеговика.
+  components:
+  - type: Sprite
+    state: snowman
+  - type: ImperialStatue
+    uncarveable: true
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: ImperialStatueSnowman
+  id: ImperialStatueSnowLegion
+  name: снежный легион
+  description: Похоже, тот странный ребёнок с плюшевым тигром снова был здесь.
+  components:
+  - type: Sprite
+    state: snowlegion
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueElderAtmosian
+  name: Старейший Атмосианин
+  description: Статуя Старейшего Атмосианина, способного подчинить себе законы термодинамики.
+  components:
+  - type: Sprite
+    state: eng
+  - type: ImperialStatue
+    uncarveable: true
+  - type: ImperialArt
+    impressiveness: 100
+
+# --- Статуя по образцу ---
+
+- type: entity
+  parent: ImperialStatueBase
+  id: ImperialStatueCustom
+  name: статуя
+  description: Высеченная статуя.
+  components:
+  - type: Sprite
+    state: base
+  - type: ImperialCustomStatue
+  - type: ImperialStatue
+
+# --- Блоки для резьбы ---
+
+- type: entity
+  abstract: true
+  parent: ImperialStatueStructureBase
+  id: ImperialCarvingBlockBase
+  name: блок
+  description: Готов к резьбе. Ударьте по нему зубилом, затем выберите образец или готовую статую (ПКМ по блоку с зубилом в руке) и ударьте ещё раз.
+  components:
+  - type: Sprite
+    state: block
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockSteel
+  name: стальной блок
+  components:
+  - type: Sprite
+    color: "#8c8c8c"
+  - type: ImperialCarvingBlock
+    material: Steel
+  - type: ImperialStatue
+    material: Steel
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: steel
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockGlass
+  name: стеклянный блок
+  components:
+  - type: Sprite
+    color: "#a8ccd7"
+  - type: ImperialCarvingBlock
+    material: Glass
+  - type: ImperialStatue
+    material: Glass
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: glass
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockPlasma
+  name: плазменный блок
+  components:
+  - type: Sprite
+    color: "#a13dc4"
+  - type: ImperialCarvingBlock
+    material: Plasma
+  - type: ImperialStatue
+    material: Plasma
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: plasma
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockUranium
+  name: урановый блок
+  components:
+  - type: Sprite
+    color: "#32a852"
+  - type: ImperialCarvingBlock
+    material: Uranium
+  - type: ImperialStatue
+    material: Uranium
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: uranium
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockGold
+  name: золотой блок
+  components:
+  - type: Sprite
+    color: "#FFD700"
+  - type: ImperialCarvingBlock
+    material: Gold
+  - type: ImperialStatue
+    material: Gold
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: gold
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockSilver
+  name: серебряный блок
+  components:
+  - type: Sprite
+    color: "#C0C0C0"
+  - type: ImperialCarvingBlock
+    material: Silver
+  - type: ImperialStatue
+    material: Silver
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: silver
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockDiamond
+  name: алмазный блок
+  components:
+  - type: Sprite
+    color: "#80ffff"
+  - type: ImperialCarvingBlock
+    material: Diamond
+  - type: ImperialStatue
+    material: Diamond
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: diamond
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockBananium
+  name: бананиумовый блок
+  components:
+  - type: Sprite
+    color: "#ffef3d"
+  - type: ImperialCarvingBlock
+    material: Bananium
+  - type: ImperialStatue
+    material: Bananium
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: bananium
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockWood
+  name: деревянный блок
+  components:
+  - type: Sprite
+    color: "#966F33"
+  - type: ImperialCarvingBlock
+    material: Wood
+  - type: ImperialStatue
+    material: Wood
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: wood
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockPlastic
+  name: пластиковый блок
+  components:
+  - type: Sprite
+    color: "#d9d9d9"
+  - type: ImperialCarvingBlock
+    material: Plastic
+  - type: ImperialStatue
+    material: Plastic
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: plastic
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockBrass
+  name: латунный блок
+  components:
+  - type: Sprite
+    color: "#b18b25"
+  - type: ImperialCarvingBlock
+    material: Brass
+  - type: ImperialStatue
+    material: Brass
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: brass
+
+- type: entity
+  parent: ImperialCarvingBlockBase
+  id: ImperialCarvingBlockPlasteel
+  name: пласталевый блок
+  components:
+  - type: Sprite
+    color: "#696969"
+  - type: ImperialCarvingBlock
+    material: Plasteel
+  - type: ImperialStatue
+    material: Plasteel
+    uncarveable: true
+  - type: Construction
+    graph: ImperialCarvingBlock
+    node: plasteel
+
+# Carving block: stack_recipe «Carving block» на 5 листов любого материала.
+
+- type: constructionGraph
+  id: ImperialCarvingBlock
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: steel
+      steps:
+      - material: Steel
+        amount: 5
+        doAfter: 3
+    - to: glass
+      steps:
+      - material: Glass
+        amount: 5
+        doAfter: 3
+    - to: plasma
+      steps:
+      - material: Plasma
+        amount: 5
+        doAfter: 3
+    - to: uranium
+      steps:
+      - material: Uranium
+        amount: 5
+        doAfter: 3
+    - to: gold
+      steps:
+      - material: Gold
+        amount: 5
+        doAfter: 3
+    - to: silver
+      steps:
+      - material: Silver
+        amount: 5
+        doAfter: 3
+    - to: diamond
+      steps:
+      - material: Diamond
+        amount: 5
+        doAfter: 3
+    - to: bananium
+      steps:
+      - material: Bananium
+        amount: 5
+        doAfter: 3
+    - to: wood
+      steps:
+      - material: WoodPlank
+        amount: 5
+        doAfter: 3
+    - to: plastic
+      steps:
+      - material: Plastic
+        amount: 5
+        doAfter: 3
+    - to: brass
+      steps:
+      - material: Brass
+        amount: 5
+        doAfter: 3
+    - to: plasteel
+      steps:
+      - material: Plasteel
+        amount: 5
+        doAfter: 3
+  - node: steel
+    entity: ImperialCarvingBlockSteel
+  - node: glass
+    entity: ImperialCarvingBlockGlass
+  - node: plasma
+    entity: ImperialCarvingBlockPlasma
+  - node: uranium
+    entity: ImperialCarvingBlockUranium
+  - node: gold
+    entity: ImperialCarvingBlockGold
+  - node: silver
+    entity: ImperialCarvingBlockSilver
+  - node: diamond
+    entity: ImperialCarvingBlockDiamond
+  - node: bananium
+    entity: ImperialCarvingBlockBananium
+  - node: wood
+    entity: ImperialCarvingBlockWood
+  - node: plastic
+    entity: ImperialCarvingBlockPlastic
+  - node: brass
+    entity: ImperialCarvingBlockBrass
+  - node: plasteel
+    entity: ImperialCarvingBlockPlasteel
+
+- type: construction
+  id: ImperialCarvingBlockSteel
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: steel
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockGlass
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: glass
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockPlasma
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: plasma
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockUranium
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: uranium
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockGold
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: gold
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockSilver
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: silver
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockDiamond
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: diamond
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockBananium
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: bananium
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockWood
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: wood
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockPlastic
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: plastic
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockBrass
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: brass
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialCarvingBlockPlasteel
+  graph: ImperialCarvingBlock
+  startNode: start
+  targetNode: plasteel
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

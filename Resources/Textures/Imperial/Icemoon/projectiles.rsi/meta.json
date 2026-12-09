@@ -1,0 +1,20 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/obj/weapons/guns/projectiles.dmi)",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "ice_1"
+                   },
+                   {
+                       "name":  "ice_2"
+                   },
+                   {
+                       "name":  "nuclear_particle"
+                   }
+               ]
+}

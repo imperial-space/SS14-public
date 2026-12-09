@@ -1,0 +1,41 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/obj/machines/computer.dmi)",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "oldcomp",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "oldcomp_broken",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "library",
+                       "directions":  4,
+                       "delays":  [
+                                      [
+                                          0.5,
+                                          0.2
+                                      ],
+                                      [
+                                          0.5,
+                                          0.2
+                                      ],
+                                      [
+                                          0.5,
+                                          0.2
+                                      ],
+                                      [
+                                          0.5,
+                                          0.2
+                                      ]
+                                  ]
+                   }
+               ]
+}

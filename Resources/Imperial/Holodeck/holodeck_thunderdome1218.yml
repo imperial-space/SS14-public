@@ -1,0 +1,40 @@
+# Сконвертировано из holodeck_thunderdome1218.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorGrass, e: ["StatueVenusRed", "LightPostSmall"]}
+  "b": {t: FloorGrass, e: ["#Grassa5"]}
+  "c": {t: FloorGrass, e: ["TableFancyBlack", "ClothingOuterArmorRiot", "ClothingHeadHelmetRiot"]}
+  "d": {t: FloorGrass, e: ["TableFancyBlack", "ClothingOuterArmorRiot", "ClothingHeadHelmetRiot", "Claymore"]}
+  "e": {t: FloorGrass, e: ["TableFancyBlack"]}
+  "f": {t: FloorGrass, e: ["TableFancyBlack", "ClothingOuterArmorRiot", "ClothingHeadHelmetRiot", "LightPostSmall"]}
+  "g": {t: FloorGrass}
+  "h": {t: FloorGrass, e: ["StatueVenusRed"]}
+  "i": {t: FloorGrass, e: ["WindowReinforcedDirectional"]}
+  "j": {t: FloorGrass, e: ["Windoor"]}
+  "k": {t: FloorAsteroidSand, e: ["TableWood", "Spear"]}
+  "l": {t: FloorAsteroidSand, e: ["TableWood", "Spear", "Spear", "Spear"]}
+  "m": {t: FloorSteel}
+  "n": {t: FloorAsteroidSand, e: ["TableWood", "Spear", "Spear"]}
+  "o": {t: FloorAsteroidSand}
+  "p": {t: FloorAsteroidSand, e: ["#Rock03"]}
+  "q": {t: FloorAsteroidSand, e: ["WindowReinforcedDirectional", "BannerBlue"]}
+  "r": {t: FloorAsteroidSand, e: ["WindowReinforcedDirectional"]}
+  "s": {t: FloorAsteroidSand, e: ["Windoor"]}
+  "t": {t: FloorAsteroidSand, e: ["WindowReinforcedDirectional", "BannerRed"]}
+  "u": {t: FloorGrass, e: ["LightPostSmall"]}
+  "v": {t: FloorGrass, e: ["#Grassd3"]}
+  "w": {t: FloorGrass, e: ["#Grassd2"]}
+  "x": {t: FloorGrass, e: ["ChairWood@180"]}
+rows:
+- "abcdedfgh"
+- "iijiiijii"
+- "klmnnnmnn"
+- "ooooooooo"
+- "ooooooooo"
+- "ooooooooo"
+- "oopoooooo"
+- "qrrsrsrrt"
+- "ugvggwugg"
+- "xxxxxxxxx"

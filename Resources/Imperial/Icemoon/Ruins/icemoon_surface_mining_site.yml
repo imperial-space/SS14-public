@@ -1,0 +1,57 @@
+# Сконвертировано из icemoon_surface_mining_site.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 31
+height: 27
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: FloorIce, e: ["GlowstickRed"]}
+  "c": {t: FloorIce}
+  "d": {t: Plating, e: ["WallRock"]}
+  "e": {t: FloorIce, e: ["FenceMetalStraight@-90"]}
+  "f": {t: FloorIce, e: ["FenceMetalGate"]}
+  "g": {t: PlatingSnow}
+  "h": {t: FloorIce, e: ["FenceMetalCorner"]}
+  "i": {t: FloorImperialOpenSpace}
+  "j": {t: FloorIce, e: ["FenceMetalStraight"]}
+  "k": {t: PlatingSnow, e: ["GlowstickRed"]}
+  "l": {t: PlatingSnow, e: ["#Rock06"]}
+  "m": {t: FloorIce, e: ["RailingCorner"]}
+  "n": {t: Plating, e: ["RailingCorner@-90", "WallRock"]}
+  "o": {t: PlatingSnow, e: ["RailingCorner@90"]}
+  "p": {t: FloorIce, e: ["Railing", "ZLadder"]}
+  "q": {t: FloorIce, e: ["RailingCorner@90"]}
+  "r": {t: FloorIce, e: ["Railing"]}
+  "s": {t: PlatingSnow, e: ["RailingCorner@-90"]}
+  "t": {t: PlatingSnow, e: ["MobRandomCargoCorpse"]}
+  "u": {t: FloorIce, e: ["RailingCorner@180", "RailingCorner"]}
+  "v": {t: PlatingSnow, e: ["RailingCorner"]}
+  "w": {t: FloorIce, e: ["RailingCorner@90", "Railing@-90"]}
+  "x": {t: FloorIce, e: ["Railing", "Table", "Binoculars", "Lantern"]}
+rows:
+- "aabcaaaddaaaaaadeeefeedaaaaaaaa"
+- "acccccddddaaaaddcccgccddaaaaaaa"
+- "achfedddiiiiiddcccggccdddaaaaaa"
+- "acjggcgciiiiiidcgggkggcdddaaaaa"
+- "acdcgggciiiiiiiccggligmniiaaaaa"
+- "adddclgopiiiiiiiqrrsgqriiiaaaaa"
+- "addiccgtuiiiiiiiiiiiiiiiiiiaaaa"
+- "aadiiqsvriiiiiiiiiiiiiiiiiiiaaa"
+- "aaiiiiwxiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaiiiiiiiiiiiiiiiiiiiiiiiiiiiaa"
+- "aaaiiiiiiiiiiiiiiiiiiiiiiiiiaaa"
+- "aaaaiiiiiiiiiiiiiiiiiiiiiiiaaaa"
+- "aaaaaiiiiiiiiiiiiiiiiiiiiiaaaaa"
+- "aaaaaaiiiiiiiiiiiiiiiiiiiaaaaaa"
+- "aaaaaaaiiiiiiickcciiiiiiaaaaaaa"
+- "aaaaaaaaiiiiiccgggciiiiaaaaaaaa"
+- "aaaaaaaaaaadddccgcccddaaaaaaaaa"
+- "aaaaaaaaaaaddeeeeeeedaaaaaaaaaa"

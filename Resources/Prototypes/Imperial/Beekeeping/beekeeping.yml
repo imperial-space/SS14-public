@@ -1,0 +1,464 @@
+# Пчеловодство TG: code/modules/hydroponics/beekeeping, code/modules/mob/living/basic/farm_animals/bee.
+
+# --- ИИ пчелы: бой, полёт к цели, которую ставит ImperialBeekeepingSystem, иначе безделье ---
+
+- type: htnCompound
+  id: ImperialBeeCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  - preconditions:
+    - !type:KeyBoolEqualsPrecondition
+      key: ImperialBeeHasTarget
+      value: true
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: ImperialBeeTarget
+        pathfindInPlanning: false
+        removeKeyOnFinish: false
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+# --- Пчёлы ---
+
+- type: entity
+  parent: MobBee
+  id: ImperialBee
+  name: пчела
+  description: Жужжащая пчёлка, жалящая жа— Ай!
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Beekeeping/bees.rsi
+    layers:
+    - state: bee_base
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+    - state: bee_grey
+      map: [ "enum.ImperialBeeVisualLayers.Stripes" ]
+      color: "#e5e500"
+    - state: bee_wings
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: bee_base
+      Critical:
+        Base: bee_base
+      Dead:
+        Base: bee_base
+  - type: ImperialBee
+  - type: CombatMode
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    damage:
+      types:
+        Piercing: 1
+  - type: HTN
+    rootTask:
+      task: ImperialBeeCompound
+    blackboard:
+      IdleRange: !type:Single
+        3
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: MobPrice
+    price: 30
+
+- type: entity
+  parent: ImperialBee
+  id: ImperialBeeToxin
+  suffix: Токсин
+  description: Эта пчела несёт какую-то жидкость.
+  components:
+  - type: ImperialBee
+    randomToxin: true
+
+- type: entity
+  parent: ImperialBee
+  id: ImperialBeeQueen
+  name: пчелиная королева
+  description: Она королева пчёл, ЖЖ-ЖЖ!
+  components:
+  - type: Sprite
+    layers:
+    - state: queen_base
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+    - state: queen_grey
+      map: [ "enum.ImperialBeeVisualLayers.Stripes" ]
+      color: "#e5e500"
+    - state: queen_wings
+  - type: ImperialBee
+    queen: true
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: queen_base
+      Critical:
+        Base: queen_base
+      Dead:
+        Base: queen_base
+  - type: MobPrice
+    price: 150
+
+- type: entity
+  parent: BaseItem
+  id: ImperialBeeCorpse
+  name: мёртвая пчела
+  description: Больше она никого не ужалит.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/bees.rsi
+    layers:
+    - state: bee_item
+    - state: bee_item_overlay
+      color: "#e5e500"
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - Trash
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: GroundBee
+          Quantity: 1
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: BaseItem
+  id: ImperialQueenBeeItem
+  name: пчелиная королева
+  description: Она королева пчёл, ЖЖ-ЖЖ! Посадите её в улей. Шприц с 5 единицами реагента меняет её ДНК, маточное молочко делит её надвое.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/bees.rsi
+    state: queen_item
+  - type: Item
+    size: Tiny
+  - type: ImperialQueenBeeItem
+  - type: StaticPrice
+    price: 150
+
+# --- Улей ---
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: ImperialApiary
+  name: улей
+  description: Доктор Майлз Мэннерс днём — обычный супергерой в осином стиле, а ночью — ДОКТОР ПЧЁЛ! Вставьте рамки и посадите королеву. Без защитного костюма пчёлы будут жалить.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/equipment.rsi
+    state: beebox
+    drawdepth: Objects
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ImperialApiary
+  - type: ContainerContainer
+    containers:
+      honey_frames: !type:Container
+      honeycombs: !type:Container
+      bees: !type:Container
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 10
+            max: 10
+  - type: Construction
+    graph: ImperialBeekeeping
+    node: apiary
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: ImperialApiary
+  id: ImperialApiaryUnanchored
+  suffix: Не прикручен
+  components:
+  - type: Transform
+    anchored: false
+
+- type: entity
+  parent: ImperialApiary
+  id: ImperialApiaryPremade
+  suffix: С пчёлами
+  components:
+  - type: ImperialApiary
+    premade: true
+
+- type: entity
+  parent: ImperialApiary
+  id: ImperialApiaryRandom
+  suffix: Случайный реагент
+  components:
+  - type: Sprite
+    state: random_beebox
+  - type: ImperialApiary
+    premade: true
+    randomReagent: true
+
+- type: entity
+  parent: BaseItem
+  id: ImperialHoneyFrame
+  name: медовая рамка
+  description: Каркас, на котором пчёлы строят соты. До 10 сот на рамку.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/equipment.rsi
+    state: honey_frame
+  - type: Item
+    size: Normal
+  - type: ImperialHoneyFrame
+  - type: Construction
+    graph: ImperialBeekeeping
+    node: frame
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: FoodBase
+  id: ImperialHoneycomb
+  name: соты
+  description: Шестиугольная сетка медовых сот.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/honeycomb.rsi
+    layers:
+    - state: honeycomb
+    - state: honey
+      map: [ "enum.ImperialBeeVisualLayers.Honey" ]
+  - type: ImperialHoneycomb
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: ImperialHoney
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - imperialhoney
+  - type: Extractable
+    grindableSolutionName: food
+  - type: StaticPrice
+    price: 20
+
+# --- Дымарь ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialBeekeeperSmoker
+  name: дымарь
+  description: Устройство, которым можно загипнотизировать пчёл. Включается в руке, дым по улью или пчёлам успокаивает их. Заправляется листьями конопли.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/equipment.rsi
+    state: bee_smoker
+  - type: Item
+    size: Small
+  - type: ImperialBeeSmoker
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  id: ImperialBeeSmokePuff
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Effects/chempuff.rsi
+    state: chempuff
+    color: "#cccccc"
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 0.5
+
+# --- Одежда пчеловода ---
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ImperialClothingHeadBeekeeper
+  name: шляпа пчеловода
+  description: Не пускает маленьких жужжащих паршивцев к глазам.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/beekeeper_hat.rsi
+  - type: Clothing
+    sprite: Imperial/Beekeeping/beekeeper_hat.rsi
+  - type: ImperialBeeProof
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ImperialClothingOuterBeekeeper
+  name: костюм пчеловода
+  description: Защищает ваши мягкие места от маленьких жужжащих паршивцев.
+  components:
+  - type: Sprite
+    sprite: Imperial/Beekeeping/beekeeper_suit.rsi
+  - type: Clothing
+    sprite: Imperial/Beekeeping/beekeeper_suit.rsi
+  - type: ImperialBeeProof
+
+# --- Маточное молочко ---
+
+- type: reagent
+  id: ImperialRoyalBeeJelly
+  name: reagent-name-imperial-royal-bee-jelly
+  group: Biological
+  desc: reagent-desc-imperial-royal-bee-jelly
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: sweet
+  color: "#00ff80"
+  metabolisms:
+    Poison:
+      effects:
+      - !type:PopupMessage
+        type: Local
+        visualType: Medium
+        messages: [ "imperial-royal-bee-jelly-buzz" ]
+        probability: 0.02
+
+- type: reaction
+  id: ImperialRoyalBeeJelly
+  reactants:
+    UnstableMutagen:
+      amount: 10
+    ImperialHoney:
+      amount: 40
+  products:
+    ImperialRoyalBeeJelly: 5
+
+# --- Крафт ---
+
+- type: constructionGraph
+  id: ImperialBeekeeping
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: apiary
+      steps:
+      - material: WoodPlank
+        amount: 20
+        doAfter: 5
+    - to: frame
+      steps:
+      - material: WoodPlank
+        amount: 5
+        doAfter: 2
+  - node: apiary
+    entity: ImperialApiary
+  - node: frame
+    entity: ImperialHoneyFrame
+
+- type: construction
+  id: ImperialApiary
+  graph: ImperialBeekeeping
+  startNode: start
+  targetNode: apiary
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: ImperialHoneyFrame
+  graph: ImperialBeekeeping
+  startNode: start
+  targetNode: frame
+  category: construction-category-misc
+  objectType: Item
+
+# --- Карго (organic.dm) ---
+
+- type: entity
+  parent: CrateHydroponics
+  id: ImperialCargoBeekeepingSuitsCrate
+  name: ящик костюмов пчеловода
+  suffix: TG
+  components:
+  - type: ImperialCargoPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ImperialClothingHeadBeekeeper
+          amount: 2
+        - id: ImperialClothingOuterBeekeeper
+          amount: 2
+
+- type: cargoProduct
+  id: ImperialCargoBeekeepingSuits
+  name: imperial-cargo-ImperialCargoBeekeepingSuits-name
+  description: imperial-cargo-ImperialCargoBeekeepingSuits-desc
+  icon:
+    entity: ImperialClothingOuterBeekeeper
+  product: ImperialCargoBeekeepingSuitsCrate
+  cost: 400
+  category: imperial-cargo-category-food
+  group: ImperialCargo
+
+- type: entity
+  parent: CrateHydroponics
+  id: ImperialCargoBeekeepingStarterCrate
+  name: стартовый ящик пчеловода
+  suffix: TG
+  components:
+  - type: ImperialCargoPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ImperialApiaryUnanchored
+        - id: ImperialHoneyFrame
+          amount: 3
+        - id: ImperialQueenBeeItem
+        - id: ImperialClothingHeadBeekeeper
+        - id: ImperialClothingOuterBeekeeper
+        - id: ImperialBeekeeperSmoker
+
+- type: cargoProduct
+  id: ImperialCargoBeekeepingStarter
+  name: imperial-cargo-ImperialCargoBeekeepingStarter-name
+  description: imperial-cargo-ImperialCargoBeekeepingStarter-desc
+  icon:
+    entity: ImperialApiary
+  product: ImperialCargoBeekeepingStarterCrate
+  cost: 600
+  category: imperial-cargo-category-food
+  group: ImperialCargo

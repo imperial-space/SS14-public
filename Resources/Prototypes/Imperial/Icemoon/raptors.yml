@@ -1,0 +1,1027 @@
+# Рапторы TG (mob/living/basic/lavaland/raptor): 7 окрасов, птенец → подросток → взрослый.
+# Сгенерировано скриптом из таблицы raptor_color.
+
+- type: npcFaction
+  id: ImperialRaptorAggressive
+  hostile:
+  - SimpleHostile
+
+- type: entity
+  abstract: true
+  parent: [ BaseMobAsteroid, MobBloodstream ]
+  id: ImperialRaptorBase
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: FactionException
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: NoSlip
+  - type: LavalandStormImmune
+  - type: Strap
+    enabled: false
+    position: Stand
+    buckleOffset: "0,0.3"
+  - type: IcemoonTameable
+    tameChance: 25
+    bonusTameChance: 15
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyRaptorFeather
+    dropChance: 100
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatChicken
+      amount: 4
+    - id: MaterialBones1
+      amount: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 12
+  - type: Tag
+    tags:
+    - FootstepSound
+    - DoorBumpOpener
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorRed
+  name: красный раптор
+  description: Надёжный и сильный скакун. Приручить его будет непросто...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: raptor_red
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: raptor_red
+      Dead:
+        Base: raptor_red_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 17.5
+  - type: IcemoonRaptor
+    color: red
+    stage: Adult
+  - type: NpcFactionMember
+    factions:
+    - ImperialRaptorAggressive
+  - type: IcemoonTameable
+    tameChance: 25
+    bonusTameChance: 15
+    tameByFeeding: false
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYoungRed
+  name: красный раптор-подросток
+  description: Молодой раптор, из которого вырастет надёжный скакун. Наивен — приручить несложно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: young_red
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: young_red
+      Dead:
+        Base: young_red_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 8
+  - type: IcemoonRaptor
+    color: red
+    stage: Young
+  - type: NpcFactionMember
+    factions:
+    - ImperialRaptorAggressive
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBabyRed
+  name: красный птенец раптора
+  description: Вырастет ли из этого что-нибудь полезное?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: baby_red
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: baby_red
+      Dead:
+        Base: baby_red_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      37.5: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 5
+  - type: IcemoonRaptor
+    color: red
+    stage: Baby
+  - type: Strap
+    enabled: false
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorPurple
+  name: фиолетовый раптор
+  description: Надёжный и сильный скакун. Приручить его будет непросто...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: raptor_purple
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: raptor_purple
+      Dead:
+        Base: raptor_purple_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      140: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 12.5
+  - type: IcemoonRaptor
+    color: purple
+    stage: Adult
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYoungPurple
+  name: фиолетовый раптор-подросток
+  description: Молодой раптор, из которого вырастет надёжный скакун. Наивен — приручить несложно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: young_purple
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: young_purple
+      Dead:
+        Base: young_purple_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      70: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 6
+  - type: IcemoonRaptor
+    color: purple
+    stage: Young
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBabyPurple
+  name: фиолетовый птенец раптора
+  description: Вырастет ли из этого что-нибудь полезное?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: baby_purple
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: baby_purple
+      Dead:
+        Base: baby_purple_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      17.5: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 4
+  - type: IcemoonRaptor
+    color: purple
+    stage: Baby
+  - type: Strap
+    enabled: false
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorGreen
+  name: зелёный раптор
+  description: Надёжный и сильный скакун. Приручить его будет непросто...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: raptor_green
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: raptor_green
+      Dead:
+        Base: raptor_green_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      400: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 12.5
+  - type: IcemoonRaptor
+    color: green
+    stage: Adult
+  - type: IcemoonTameable
+    tameChance: 25
+    bonusTameChance: 15
+    tameByFeeding: false
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYoungGreen
+  name: зелёный раптор-подросток
+  description: Молодой раптор, из которого вырастет надёжный скакун. Наивен — приручить несложно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: young_green
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: young_green
+      Dead:
+        Base: young_green_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 6
+  - type: IcemoonRaptor
+    color: green
+    stage: Young
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBabyGreen
+  name: зелёный птенец раптора
+  description: Вырастет ли из этого что-нибудь полезное?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: baby_green
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: baby_green
+      Dead:
+        Base: baby_green_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      50: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 4
+  - type: IcemoonRaptor
+    color: green
+    stage: Baby
+  - type: Strap
+    enabled: false
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorWhite
+  name: белый раптор
+  description: Надёжный и сильный скакун. Приручить его будет непросто...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: raptor_white
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: raptor_white
+      Dead:
+        Base: raptor_white_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      220: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 12.5
+  - type: IcemoonRaptor
+    color: white
+    stage: Adult
+    healAmount: 15
+  - type: IcemoonTameable
+    tameChance: 25
+    bonusTameChance: 15
+    tameByFeeding: false
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYoungWhite
+  name: белый раптор-подросток
+  description: Молодой раптор, из которого вырастет надёжный скакун. Наивен — приручить несложно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: young_white
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: young_white
+      Dead:
+        Base: young_white_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      110: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 6
+  - type: IcemoonRaptor
+    color: white
+    stage: Young
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBabyWhite
+  name: белый птенец раптора
+  description: Вырастет ли из этого что-нибудь полезное?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: baby_white
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: baby_white
+      Dead:
+        Base: baby_white_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      27.5: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 4
+  - type: IcemoonRaptor
+    color: white
+    stage: Baby
+  - type: Strap
+    enabled: false
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYellow
+  name: жёлтый раптор
+  description: Надёжный и сильный скакун. Приручить его будет непросто...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: raptor_yellow
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: raptor_yellow
+      Dead:
+        Base: raptor_yellow_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      220: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 6.5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 12.5
+  - type: IcemoonRaptor
+    color: yellow
+    stage: Adult
+  - type: IcemoonTameable
+    tameChance: 25
+    bonusTameChance: 15
+    tameByFeeding: false
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYoungYellow
+  name: жёлтый раптор-подросток
+  description: Молодой раптор, из которого вырастет надёжный скакун. Наивен — приручить несложно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: young_yellow
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: young_yellow
+      Dead:
+        Base: young_yellow_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      110: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 6.5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 6
+  - type: IcemoonRaptor
+    color: yellow
+    stage: Young
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBabyYellow
+  name: жёлтый птенец раптора
+  description: Вырастет ли из этого что-нибудь полезное?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: baby_yellow
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: baby_yellow
+      Dead:
+        Base: baby_yellow_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      27.5: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 4
+  - type: IcemoonRaptor
+    color: yellow
+    stage: Baby
+  - type: Strap
+    enabled: false
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBlue
+  name: синий раптор
+  description: Надёжный и сильный скакун. Приручить его будет непросто...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: raptor_blue
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: raptor_blue
+      Dead:
+        Base: raptor_blue_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 12.5
+  - type: IcemoonRaptor
+    color: blue
+    stage: Adult
+  - type: IcemoonTameable
+    tameChance: 25
+    bonusTameChance: 15
+    tameByFeeding: false
+  # TRAIT_LAVA_IMMUNE: не загорается.
+  - type: Flammable
+    fireSpread: false
+    canResistFire: true
+    damage:
+      types: {}
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYoungBlue
+  name: синий раптор-подросток
+  description: Молодой раптор, из которого вырастет надёжный скакун. Наивен — приручить несложно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: young_blue
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: young_blue
+      Dead:
+        Base: young_blue_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 6
+  - type: IcemoonRaptor
+    color: blue
+    stage: Young
+  # TRAIT_LAVA_IMMUNE: не загорается.
+  - type: Flammable
+    fireSpread: false
+    canResistFire: true
+    damage:
+      types: {}
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBabyBlue
+  name: синий птенец раптора
+  description: Вырастет ли из этого что-нибудь полезное?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: baby_blue
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: baby_blue
+      Dead:
+        Base: baby_blue_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      37.5: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 4
+  - type: IcemoonRaptor
+    color: blue
+    stage: Baby
+  - type: Strap
+    enabled: false
+  - type: Item
+    size: Normal
+  # TRAIT_LAVA_IMMUNE: не загорается.
+  - type: Flammable
+    fireSpread: false
+    canResistFire: true
+    damage:
+      types: {}
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBlack
+  name: чёрный раптор
+  description: Надёжный и сильный скакун. Приручить его будет непросто...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: raptor_black
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: raptor_black
+      Dead:
+        Base: raptor_black_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      400: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 6.5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 22.5
+  - type: IcemoonRaptor
+    color: black
+    stage: Adult
+  - type: NpcFactionMember
+    factions:
+    - ImperialRaptorAggressive
+  - type: IcemoonTameable
+    tameChance: 25
+    bonusTameChance: 15
+    tameByFeeding: false
+  # TRAIT_LAVA_IMMUNE: не загорается.
+  - type: Flammable
+    fireSpread: false
+    canResistFire: true
+    damage:
+      types: {}
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorYoungBlack
+  name: чёрный раптор-подросток
+  description: Молодой раптор, из которого вырастет надёжный скакун. Наивен — приручить несложно.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: young_black
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: young_black
+      Dead:
+        Base: young_black_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 6.5
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 11
+  - type: IcemoonRaptor
+    color: black
+    stage: Young
+  - type: NpcFactionMember
+    factions:
+    - ImperialRaptorAggressive
+  # TRAIT_LAVA_IMMUNE: не загорается.
+  - type: Flammable
+    fireSpread: false
+    canResistFire: true
+    damage:
+      types: {}
+
+- type: entity
+  parent: ImperialRaptorBase
+  id: MobImperialRaptorBabyBlack
+  name: чёрный птенец раптора
+  description: Вырастет ли из этого что-нибудь полезное?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: baby_black
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: baby_black
+      Dead:
+        Base: baby_black_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      50: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 7
+  - type: IcemoonRaptor
+    color: black
+    stage: Baby
+  - type: Strap
+    enabled: false
+  - type: Item
+    size: Normal
+  # TRAIT_LAVA_IMMUNE: не загорается.
+  - type: Flammable
+    fireSpread: false
+    canResistFire: true
+    damage:
+      types: {}
+
+- type: entity
+  parent: BaseItem
+  id: ImperialRaptorEgg
+  name: яйцо раптора
+  description: Неровное яйцо с толстой шершавой скорлупой.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/raptor_baby.rsi
+    state: raptor_egg
+  - type: Item
+    size: Small
+  - type: IcemoonRaptorEgg
+
+# raptor_trough: кормушка, рапторы едят из неё руду.
+- type: entity
+  id: ImperialRaptorTrough
+  name: кормушка для рапторов
+  description: Рапторы будут есть из неё!
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/raptor_trough.rsi
+    state: raptor_trough
+    drawdepth: Objects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.3,0.4,0.3"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - TableLayer
+  - type: Storage
+    grid:
+    - 0,0,5,3
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+
+# spawner/random/lavaland_mob/raptor: случайный окрас.
+- type: entity
+  parent: MarkerBase
+  id: ImperialRaptorSpawner
+  name: случайный раптор
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Imperial/Icemoon/raptor_baby.rsi
+      state: baby_red
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: MobImperialRaptorRed
+      - id: MobImperialRaptorWhite
+      - id: MobImperialRaptorPurple
+      - id: MobImperialRaptorGreen
+      - id: MobImperialRaptorYellow
+      - id: MobImperialRaptorBlue

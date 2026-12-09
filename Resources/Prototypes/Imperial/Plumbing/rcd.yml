@@ -1,0 +1,331 @@
+# Пункты сантехнического конструктора (RPLD TG).
+
+- type: rcd
+  id: ImperialRcdDuct1
+  name: imperial-rcd-duct-1
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/ducts.rsi
+    state: ducts
+  mode: ConstructObject
+  prototype: ImperialDuct1
+  cost: 1
+  delay: 1
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdDuct2
+  name: imperial-rcd-duct-2
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/ducts.rsi
+    state: ducts
+  mode: ConstructObject
+  prototype: ImperialDuct2
+  cost: 1
+  delay: 1
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdDuct3
+  name: imperial-rcd-duct-3
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/ducts.rsi
+    state: ducts
+  mode: ConstructObject
+  prototype: ImperialDuct3
+  cost: 1
+  delay: 1
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdDuct4
+  name: imperial-rcd-duct-4
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/ducts.rsi
+    state: ducts
+  mode: ConstructObject
+  prototype: ImperialDuct4
+  cost: 1
+  delay: 1
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdDuct5
+  name: imperial-rcd-duct-5
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/ducts.rsi
+    state: ducts
+  mode: ConstructObject
+  prototype: ImperialDuct5
+  cost: 1
+  delay: 1
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingManifold
+  name: imperial-rcd-plumbing-manifold
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: manifold
+  mode: ConstructObject
+  prototype: ImperialPlumbingManifold
+  cost: 5
+  delay: 2
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingInput
+  name: imperial-rcd-plumbing-input
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: pipe_input
+  mode: ConstructObject
+  prototype: ImperialPlumbingInput
+  cost: 5
+  delay: 2
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingOutput
+  name: imperial-rcd-plumbing-output
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: pipe_output
+  mode: ConstructObject
+  prototype: ImperialPlumbingOutput
+  cost: 5
+  delay: 2
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingTank
+  name: imperial-rcd-plumbing-tank
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: tank
+  mode: ConstructObject
+  prototype: ImperialPlumbingTank
+  cost: 15
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingAcclimator
+  name: imperial-rcd-plumbing-acclimator
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: acclimator
+  mode: ConstructObject
+  prototype: ImperialPlumbingAcclimator
+  cost: 10
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingFilter
+  name: imperial-rcd-plumbing-filter
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: filter
+  mode: ConstructObject
+  prototype: ImperialPlumbingFilter
+  cost: 5
+  delay: 2
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingSplitter
+  name: imperial-rcd-plumbing-splitter
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: splitter
+  mode: ConstructObject
+  prototype: ImperialPlumbingSplitter
+  cost: 5
+  delay: 2
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingDisposer
+  name: imperial-rcd-plumbing-disposer
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: disposal
+  mode: ConstructObject
+  prototype: ImperialPlumbingDisposer
+  cost: 10
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingSynthesizer
+  name: imperial-rcd-plumbing-synthesizer
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: synthesizer
+  mode: ConstructObject
+  prototype: ImperialPlumbingSynthesizer
+  cost: 15
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingReactionChamber
+  name: imperial-rcd-plumbing-reaction-chamber
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: reaction_chamber
+  mode: ConstructObject
+  prototype: ImperialPlumbingReactionChamber
+  cost: 15
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingPillPress
+  name: imperial-rcd-plumbing-pill-press
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: pill_press
+  mode: ConstructObject
+  prototype: ImperialPlumbingPillPress
+  cost: 20
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingBottler
+  name: imperial-rcd-plumbing-bottler
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: bottler
+  mode: ConstructObject
+  prototype: ImperialPlumbingBottler
+  cost: 20
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingGrinder
+  name: imperial-rcd-plumbing-grinder
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: grinder_chemical
+  mode: ConstructObject
+  prototype: ImperialPlumbingGrinder
+  cost: 15
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingFermenter
+  name: imperial-rcd-plumbing-fermenter
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: fermenter
+  mode: ConstructObject
+  prototype: ImperialPlumbingFermenter
+  cost: 15
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingBuffer
+  name: imperial-rcd-plumbing-buffer
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: buffer
+  mode: ConstructObject
+  prototype: ImperialPlumbingBuffer
+  cost: 10
+  delay: 2
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingSender
+  name: imperial-rcd-plumbing-sender
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: beacon_idle
+  mode: ConstructObject
+  prototype: ImperialPlumbingSender
+  cost: 20
+  delay: 3
+  collisionMask: None
+  rotation: User
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: ImperialRcdPlumbingReceiver
+  name: imperial-rcd-plumbing-receiver
+  category: Main
+  sprite:
+    sprite: Imperial/Plumbing/plumbers.rsi
+    state: recipient
+  mode: ConstructObject
+  prototype: ImperialPlumbingReceiver
+  cost: 20
+  delay: 3
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct1

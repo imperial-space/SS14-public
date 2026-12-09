@@ -1,0 +1,39 @@
+# Сконвертировано из holodeck_chapelcourt.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorDark, e: ["LightPostSmall"]}
+  "b": {t: FloorDark, e: ["ToyFigurineChaplain", "TableFancyBlack"]}
+  "c": {t: FloorDark, e: ["ClothingOuterRobesJudge", "ClothingHeadHatPwig", "TableFancyBlack"]}
+  "d": {t: FloorDark, e: ["TableFancyBlack", "ClothingOuterNunRobe", "ClothingOuterNunRobe"]}
+  "e": {t: FloorDark, e: ["TableFancyBlack", "Bible"]}
+  "f": {t: FloorDark, e: ["TableFancyBlack", "BookRandom"]}
+  "g": {t: FloorDark, e: ["TableFancyBlack", "LightPostSmall"]}
+  "h": {t: FloorDark, e: ["ClothingOuterNunRobe", "TableFancyBlack"]}
+  "i": {t: FloorDark}
+  "j": {t: FloorDarkMarble}
+  "k": {t: FloorDark, e: ["Chair"]}
+  "l": {t: FloorDark, e: ["TableWood"]}
+  "m": {t: FloorDarkMarble, e: ["LightPostSmall"]}
+  "n": {t: FloorDarkMarble, e: ["Chair@180"]}
+  "o": {t: FloorDarkMarble, e: ["Chair@180", "LightPostSmall"]}
+  "p": {t: FloorDark, e: ["Chair@180"]}
+  "q": {t: FloorDark, e: ["Chair@180", "LightPostSmall"]}
+  "r": {t: FloorDark, e: ["LockerSteel"]}
+  "s": {t: FloorDark, e: ["TableWood", "PaperBin10"]}
+  "t": {t: FloorDark, e: ["TableWood", "BoxFolderRed", "Pen"]}
+  "u": {t: FloorDark, e: ["TableWood", "BoxFolderBlue", "Pen"]}
+  "v": {t: FloorDark, e: ["TableWood", "FoodPoppy", "FoodPoppy", "FoodPoppy", "FoodPoppy", "FoodPoppy"]}
+  "w": {t: FloorDark, e: ["TableWood", "HandLabeler"]}
+rows:
+- "abcdefghi"
+- "jjiikiijj"
+- "jjilllijj"
+- "jjjmijjjj"
+- "nnnninnno"
+- "nnnninnnn"
+- "mjjjijjjj"
+- "ppppiqppp"
+- "ppppipppp"
+- "rstuvvlwr"

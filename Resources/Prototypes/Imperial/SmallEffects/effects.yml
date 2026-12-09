@@ -1,0 +1,29 @@
+# Мелкие эффекты TG.
+
+# electrocution_animation(): скелет, мигающий сквозь почерневшее тело. Клиентская сущность поверх моба.
+- type: entity
+  id: ImperialElectrocutedOverlay
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/SmallEffects/electrocuted.rsi
+    state: base
+    drawdepth: OverMobs
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 4
+
+# /datum/cogbar: крутящаяся шестерёнка над головой у того, кто чем-то занят (видна остальным).
+- type: entity
+  id: ImperialCogbar
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/SmallEffects/cogbar.rsi
+    state: cog
+    drawdepth: Overlays
+    noRot: true
+    offset: 0, 0.95
+    color: "#ffffff00"
+  - type: AnimationPlayer
+

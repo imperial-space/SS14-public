@@ -1,0 +1,366 @@
+# Программы NtOS TG картриджами КПК. Загрузчик NTNet ставится в КПК при появлении,
+# остальные скачиваются им (ImperialNtosProgram: категория, доступ для скачивания).
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosDownloaderCartridge
+  name: NTNet downloader cartridge
+  description: NTNet Software Download Tool.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ImperialNtosDownloaderUi
+  - type: Cartridge
+    programName: imperial-ntos-downloader-name
+    icon:
+      sprite: Interface/Misc/job_icons.rsi
+      state: ResearchDirector
+  - type: ImperialNtosDownloader
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosNewsCartridge
+  name: newscaster cartridge
+  description: Newscaster app for reading and posting station news.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ImperialNtosNewsUi
+  - type: Cartridge
+    programName: imperial-ntos-news-name
+    icon:
+      sprite: Imperial/Newscaster/newspaper.rsi
+      state: icon
+  - type: ImperialNtosNews
+  - type: ImperialNtosProgram
+    description: imperial-ntos-news-desc
+    category: Misc
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosBountyCartridge
+  name: bounty board cartridge
+  description: Bounty board app.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ImperialNtosBountyUi
+  - type: Cartridge
+    programName: imperial-ntos-bounty-name
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash
+  - type: ImperialNtosBounty
+  - type: ImperialNtosProgram
+    description: imperial-ntos-bounty-desc
+    category: Supply
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosAtmosCartridge
+  name: AtmoZphere cartridge
+  description: Atmospheric scanner app.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ImperialNtosAtmosUi
+  - type: Cartridge
+    programName: imperial-ntos-atmos-name
+    icon:
+      sprite: Objects/Specific/Atmos/gasanalyzer.rsi
+      state: icon
+  - type: ImperialNtosAtmosScan
+  - type: ImperialNtosProgram
+    description: imperial-ntos-atmos-desc
+    category: Engineering
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosJobsCartridge
+  name: Plexagon HR Core cartridge
+  description: Job management app.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ImperialNtosJobsUi
+  - type: Cartridge
+    programName: imperial-ntos-jobs-name
+    icon:
+      sprite: Interface/Misc/job_icons.rsi
+      state: HeadOfPersonnel
+  - type: ImperialNtosJobs
+  - type: ImperialNtosProgram
+    description: imperial-ntos-jobs-desc
+    category: Command
+    access: [ HeadOfPersonnel, Captain ]
+
+# ───────────── Вторая партия программ TG ─────────────
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosAlarmsCartridge
+  name: station alert cartridge
+  description: Station Alert Console.
+  components:
+  - type: Sprite
+    state: cart-e
+  - type: UIFragment
+    ui: !type:ImperialNtosAlarmsUi
+  - type: Cartridge
+    programName: imperial-ntos-alarms-name
+    icon:
+      sprite: Imperial/Ntos/laptop.rsi
+      state: alarm_monitor
+  - type: ImperialNtosAlarms
+  - type: ImperialNtosProgram
+    description: imperial-ntos-alarms-desc
+    category: Engineering
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosSupermatterCartridge
+  name: supermatter monitor cartridge
+  description: NT CIMS (Crystal Integrity Monitoring System).
+  components:
+  - type: Sprite
+    state: cart-e
+  - type: UIFragment
+    ui: !type:ImperialNtosSupermatterUi
+  - type: Cartridge
+    programName: imperial-ntos-supermatter-name
+    icon:
+      sprite: Imperial/Ntos/laptop.rsi
+      state: smmon_1
+  - type: ImperialNtosSupermatter
+  - type: ImperialNtosProgram
+    description: imperial-ntos-supermatter-desc
+    category: Engineering
+    size: 2
+    access: [ Engineering ]
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosBotsCartridge
+  name: bot remote controller cartridge
+  description: Bot Remote Controller.
+  components:
+  - type: Sprite
+    state: cart-s
+  - type: UIFragment
+    ui: !type:ImperialNtosBotsUi
+  - type: Cartridge
+    programName: imperial-ntos-bots-name
+    icon:
+      sprite: Imperial/Ntos/laptop.rsi
+      state: robot
+  - type: ImperialNtosBots
+  - type: ImperialNtosProgram
+    description: imperial-ntos-bots-desc
+    category: Science
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosBorgsCartridge
+  name: cyborg remote monitor cartridge
+  description: Cyborg Remote Monitoring.
+  components:
+  - type: Sprite
+    state: cart-s
+  - type: UIFragment
+    ui: !type:ImperialNtosBorgsUi
+  - type: Cartridge
+    programName: imperial-ntos-borgs-name
+    icon:
+      sprite: Imperial/Ntos/laptop.rsi
+      state: robot
+  - type: ImperialNtosBorgs
+  - type: ImperialNtosProgram
+    description: imperial-ntos-borgs-desc
+    category: Science
+    access: [ Research ]
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosRestockCartridge
+  name: restock tracker cartridge
+  description: NT Restock Tracker.
+  components:
+  - type: Sprite
+    state: cart-q
+  - type: UIFragment
+    ui: !type:ImperialNtosRestockUi
+  - type: Cartridge
+    programName: imperial-ntos-restock-name
+    icon:
+      sprite: Imperial/Ntos/laptop.rsi
+      state: supply
+  - type: ImperialNtosRestock
+  - type: ImperialNtosProgram
+    description: imperial-ntos-restock-desc
+    category: Supply
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosArcadeCartridge
+  name: Donksoft Micro Arcade cartridge
+  description: Outbomb Cuban Pete.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ImperialNtosArcadeUi
+  - type: Cartridge
+    programName: imperial-ntos-arcade-name
+    icon:
+      sprite: Imperial/Ntos/laptop.rsi
+      state: arcade
+  - type: ImperialNtosArcade
+  - type: ImperialNtosProgram
+    description: imperial-ntos-arcade-desc
+    category: Games
+    size: 2
+
+- type: entity
+  parent: BasePDACartridge
+  id: ImperialNtosChatCartridge
+  name: NTNet relay chat cartridge
+  description: NTNet Relay Chat Client.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ImperialNtosChatUi
+  - type: Cartridge
+    programName: imperial-ntos-chat-name
+    icon:
+      sprite: Imperial/Ntos/laptop.rsi
+      state: generic
+  - type: ImperialNtosChat
+  - type: ImperialNtosProgram
+    description: imperial-ntos-chat-desc
+    category: Misc
+
+# ───────────── Устройства: ноутбук и планшет ─────────────
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ImperialNtosDeviceBase
+  components:
+  - type: ImperialNtosDevice
+  - type: Appearance
+  - type: CartridgeLoader
+    uiKey: enum.ImperialNtosDeviceUiKey.Key
+    diskSpace: 16
+    preinstalled:
+    - ImperialNtosDownloaderCartridge
+    - NotekeeperCartridge
+    - CrewManifestCartridge
+    cartridgeSlot:
+      priority: -1
+      name: device-pda-slot-component-slot-name-cartridge
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      insertSound: /Audio/Machines/id_insert.ogg
+      whitelist:
+        components:
+        - Cartridge
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      Cartridge-Slot: !type:ContainerSlot {}
+      program-container: !type:Container
+  - type: ActivatableUI
+    key: enum.ImperialNtosDeviceUiKey.Key
+    inHandsOnly: false
+  - type: UserInterface
+    interfaces:
+      enum.ImperialNtosDeviceUiKey.Key:
+        type: ImperialNtosDeviceBoundUserInterface
+
+# /obj/item/modular_computer/laptop
+- type: entity
+  parent: ImperialNtosDeviceBase
+  id: ImperialNtosLaptop
+  name: ноутбук
+  description: Переносной компьютер NtOS. Откройте, чтобы работать с программами; картридж вставляется в слот.
+  components:
+  - type: Sprite
+    sprite: Imperial/Ntos/laptop.rsi
+    layers:
+    - state: laptop-closed
+      map: [ "base" ]
+    - state: menu
+      map: [ "screen" ]
+      shader: unshaded
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.ImperialNtosDeviceVisuals.Open:
+        base:
+          True: { state: laptop }
+          False: { state: laptop-closed }
+        screen:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Item
+    size: Normal
+  - type: CartridgeLoader
+    uiKey: enum.ImperialNtosDeviceUiKey.Key
+    diskSpace: 24
+    preinstalled:
+    - ImperialNtosDownloaderCartridge
+    - NotekeeperCartridge
+    - CrewManifestCartridge
+    cartridgeSlot:
+      priority: -1
+      name: device-pda-slot-component-slot-name-cartridge
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      insertSound: /Audio/Machines/id_insert.ogg
+      whitelist:
+        components:
+        - Cartridge
+  - type: StaticPrice
+    price: 150
+
+# /obj/item/modular_computer/pda (планшет)
+- type: entity
+  parent: ImperialNtosDeviceBase
+  id: ImperialNtosTablet
+  name: планшет
+  description: Компактный планшет NtOS. Меньше места под программы, зато помещается в карман.
+  components:
+  - type: Sprite
+    sprite: Imperial/Ntos/tablet.rsi
+    layers:
+    - state: pda_base
+    - state: pda_screen_borders
+    - state: menu
+      shader: unshaded
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 80
+
+- type: latheRecipe
+  id: ImperialTgRecipeNtosLaptop
+  result: ImperialNtosLaptop
+  completetime: 6
+  materials:
+    Steel: 600
+    Glass: 400
+    Plastic: 200
+    Gold: 50
+
+- type: latheRecipe
+  id: ImperialTgRecipeNtosTablet
+  result: ImperialNtosTablet
+  completetime: 4
+  materials:
+    Steel: 300
+    Glass: 200
+    Plastic: 100

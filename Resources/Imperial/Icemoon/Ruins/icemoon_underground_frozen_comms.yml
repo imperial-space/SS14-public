@@ -1,0 +1,76 @@
+# Сконвертировано из icemoon_underground_frozen_comms.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 15
+height: 17
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["LightPostSmall"]}
+  "b": {t: FloorSteel}
+  "c": {t: FloorIce}
+  "d": {t: FloorSteel, e: ["AlwaysPoweredWallLight@180"]}
+  "e": {t: Plating, e: ["WallIce"]}
+  "f": {t: Plating, e: ["WindowReinforcedDirectional", "WindowDirectional"]}
+  "g": {t: Plating, e: ["WindowDirectional", "ShardGlass"]}
+  "h": {t: Plating, e: ["WindowReinforcedDirectional", "Grille", "ShardGlass", "AlwaysPoweredWallLight@-90"]}
+  "i": {t: Plating}
+  "j": {t: FloorSteelDirty, e: ["Dresser", "AlwaysPoweredSmallLight@90"]}
+  "k": {t: FloorSteelDirty}
+  "l": {t: FloorSteelDirty, e: ["Bed", "BedsheetSpawner"]}
+  "m": {t: Plating, e: ["WeldingFuelTankFull"]}
+  "n": {t: Plating, e: ["MobImperialIcemoonWolf"]}
+  "o": {t: Plating, e: ["Rack"]}
+  "p": {t: FloorSteelDirty, e: ["AirlockShuttle"]}
+  "q": {t: Plating, e: ["FireExtinguisher", "SignalButton"]}
+  "r": {t: Plating, e: ["FoodPlate", "Screwdriver"]}
+  "s": {t: Plating, e: ["Rack", "CableApcStack1", "Wirecutter"]}
+  "t": {t: Plating, e: ["WindowDirectional"]}
+  "u": {t: FloorShowroom, e: ["TableReinforced", "PaperBin10"]}
+  "v": {t: FloorShowroom, e: ["TableReinforced", "Pen", "CrayonBox", "AlwaysPoweredSmallLight"]}
+  "w": {t: FloorShowroom}
+  "x": {t: FloorShowroom, e: ["SinkWide"]}
+  "y": {t: FloorShowroom, e: ["Airlock"]}
+  "z": {t: Plating, e: ["AlwaysPoweredSmallLight@180"]}
+  "A": {t: Plating, e: ["Rack", "Wrench", "Crowbar", "AlwaysPoweredSmallLight@180"]}
+  "B": {t: Plating, e: ["Grille", "ShardGlass"]}
+  "C": {t: FloorShowroom, e: ["TableReinforced", "IntercomCommon"]}
+  "D": {t: FloorShowroom, e: ["MobImperialIcemoonWolf"]}
+  "E": {t: FloorShowroom, e: ["ClosetSteelBase", "MaintenanceFluffSpawner"]}
+  "F": {t: PlatingSnow, e: ["ShuttersNormal"]}
+  "G": {t: FloorShowroom, e: ["ChairFolding"]}
+  "H": {t: FloorShowroom, e: ["ClosetSteelBase"]}
+  "I": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight"]}
+  "J": {t: PlatingSnow}
+  "K": {t: PlatingSnow, e: ["MobImperialIcemoonWolf", "AlwaysPoweredSmallLight"]}
+  "L": {t: FloorIce, e: ["FenceMetalStraight"]}
+  "M": {t: FloorShowroom, e: ["TableReinforced"]}
+  "N": {t: FloorShowroom, e: ["ComputerFrame", "AlwaysPoweredSmallLight@180"]}
+  "O": {t: PlatingSnow, e: ["FenceMetalStraight"]}
+  "P": {t: FloorSteelMono, e: ["AirlockExternal"]}
+  "Q": {t: PlatingSnow, e: ["MobImperialIcemoonWolf"]}
+  "R": {t: Plating, e: ["WindowReinforcedDirectional@90", "WindowReinforcedDirectional@-90", "Grille"]}
+  "S": {t: FloorSteelMono}
+  "T": {t: FloorSteelMono, e: ["ClothingHeadHelmetBasic", "ClothingMaskBreath"]}
+  "U": {t: FloorIce, e: ["FenceMetalEnd@90"]}
+  "V": {t: PlatingSnow, e: ["#Rock04"]}
+  "W": {t: PlatingSnow, e: ["FenceMetalEnd@-90"]}
+  "X": {t: PlatingSnow, e: ["FenceMetalCorner"]}
+  "Y": {t: PlatingSnow, e: ["#Rock03"]}
+  "Z": {t: FloorIce, e: ["AlwaysPoweredSmallLight"]}
+  "0": {t: FloorIce, e: ["FenceMetalEnd"]}
+rows:
+- "abbbbbbbbbbbbbb"
+- "bbbbbcccccbbdbb"
+- "bbbbccccceeeebb"
+- "bbbcefgheeiieeb"
+- "bbccejkleminoeb"
+- "bbceeepeeqirsec"
+- "bbctuvwxyziiAec"
+- "accBCwDEeeFFeeb"
+- "bcctCGwHeIJJKLb"
+- "cccgMNwHeJJcJOb"
+- "ccceeePeeQcJcOb"
+- "ccccRSSTRcJJJLb"
+- "bccceePeeUcVWXa"
+- "bccbLIYZLcccbbb"
+- "abbb0JcJ0bJcbbb"
+- "bbbbbcJbbbbJbbb"
+- "bbbbbbcbbbabbbb"

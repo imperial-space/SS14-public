@@ -1,0 +1,115 @@
+# Сконвертировано из icemoon_surface_pizza.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 24
+height: 22
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: FloorIce}
+  "ac": {t: PlatingSnow}
+  "ad": {t: Plating, e: ["WallSolid", "RandomPosterLegit"]}
+  "ae": {t: Plating, e: ["WallSolid"]}
+  "af": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight@180"]}
+  "ag": {t: PlatingSnow, e: ["ChairFolding"]}
+  "ah": {t: Plating, e: ["AirlockMaint"]}
+  "ai": {t: Plating, e: ["Wrench", "Screwdriver", "Crowbar", "Rack"]}
+  "aj": {t: Plating, e: ["AlwaysPoweredSmallLight", "PortableGeneratorPacman"]}
+  "ak": {t: Plating, e: ["MopItem", "Bucket", "TrashBag", "WaterTankFull"]}
+  "al": {t: PlatingSnow, e: ["Girder"]}
+  "am": {t: Plating}
+  "an": {t: Plating, e: ["Table", "SheetPlasma"]}
+  "ao": {t: Plating, e: ["SpaceHeaterAnchored"]}
+  "ap": {t: PlatingSnow, e: ["Grille"]}
+  "aq": {t: FloorSteelCheckerLight, e: ["KitchenElectricGrill", "AlwaysPoweredLightLED"]}
+  "ar": {t: FloorSteelCheckerLight, e: ["Table", "FoodPlate", "FoodCondimentBottleEnzyme"]}
+  "as": {t: FloorSteelCheckerLight, e: ["Table", "FoodPlate", "FoodPlate"]}
+  "at": {t: FloorSteelCheckerLight, e: ["KitchenElectricGrill"]}
+  "au": {t: FloorFreezer, e: ["AirlockMaint"]}
+  "av": {t: PlatingSnow, e: ["FenceMetalStraight@-90"]}
+  "aw": {t: PlatingSnow, e: ["FenceMetalGate"]}
+  "ax": {t: PlatingSnow, e: ["FenceMetalCorner"]}
+  "ay": {t: Plating, e: ["ReinforcedWindow", "Grille"]}
+  "az": {t: FloorSteelCheckerLight, e: ["Table", "KitchenMicrowave"]}
+  "aA": {t: FloorSteelCheckerLight}
+  "aB": {t: FloorSteelCheckerLight, e: ["KitchenReagentGrinder"]}
+  "aC": {t: FloorFreezer}
+  "aD": {t: FloorFreezer, e: ["Airlock"]}
+  "aE": {t: FloorFreezer, e: ["ToiletEmpty@-90", "AlwaysPoweredSmallLight@180"]}
+  "aF": {t: PlatingSnow, e: ["CrateGenericSteel", "CrayonBox", "ImperialCamera", "AlwaysPoweredSmallLight@90", "TomatoSeeds", "WheatSeeds"]}
+  "aG": {t: PlatingSnow, e: ["FenceMetalStraight"]}
+  "aH": {t: FloorSteelCheckerLight, e: ["Table", "RollingPin"]}
+  "aI": {t: FloorWhite}
+  "aJ": {t: FloorSteelCheckerLight, e: ["VendingMachineDinnerware"]}
+  "aK": {t: Plating, e: ["WallSolid", "Mirror"]}
+  "aL": {t: FloorFreezer, e: ["SinkWide@90"]}
+  "aM": {t: FloorFreezer, e: ["AlwaysPoweredSmallLight@-90"]}
+  "aN": {t: FloorSteelCheckerLight, e: ["Table", "KitchenReagentGrinder"]}
+  "aO": {t: FloorSteelCheckerLight, e: ["LockerFreezer"]}
+  "aP": {t: FloorSteelCheckerLight, e: ["LockerFreezer", "ReagentContainerFlour", "DrinkMilkCarton", "DrinkMilkCarton", "DrinkMilkCarton", "DrinkMilkCarton"]}
+  "aQ": {t: FloorSteelCheckerLight, e: ["AlwaysPoweredLightLED@180", "CrateFreezer", "FoodTomato", "FoodTomato", "FoodTomato", "FoodTomato", "FoodTomato", "FoodTomato", "FoodTomato", "FoodTomato", "FoodTomato", "FoodTomato", "FoodGarlic", "FoodGarlic", "FoodGarlic", "FoodGarlic", "FoodGarlic"]}
+  "aR": {t: FloorSteelCheckerLight, e: ["DisposalUnit"]}
+  "aS": {t: FloorFreezer, e: ["AlwaysPoweredSmallLight@180", "ToiletEmpty@-90"]}
+  "aT": {t: FloorWhite, e: ["Airlock"]}
+  "aU": {t: Plating, e: ["WallSolid", "ExtinguisherCabinetFilled"]}
+  "aV": {t: FloorDark, e: ["ChairPilotSeat@90"]}
+  "aW": {t: FloorDark, e: ["ChairPilotSeat", "AlwaysPoweredSmallLight"]}
+  "aX": {t: FloorDark, e: ["ChairPilotSeat"]}
+  "aY": {t: FloorSteelCheckerDark, e: ["Table", "SodaDispenser"]}
+  "aZ": {t: FloorSteelCheckerDark, e: ["TableReinforced", "Pen", "NoticeBoard"]}
+  "a0": {t: FloorDark}
+  "a1": {t: FloorDark, e: ["AlwaysPoweredLightSodium"]}
+  "a2": {t: FloorDark, e: ["ComputerBroken"]}
+  "a3": {t: FloorDark, e: ["Table", "FoodShakerSalt", "FoodShakerPepper"]}
+  "a4": {t: FloorDark, e: ["Table", "FoodPacketChipsTrash", "DrinkGlass"]}
+  "a5": {t: FloorSteelCheckerDark, e: ["Table", "MaterialCardboard1"]}
+  "a6": {t: FloorSteelCheckerDark, e: ["TableReinforced"]}
+  "a7": {t: FloorDark, e: ["VendingMachineCola"]}
+  "a8": {t: FloorDark, e: ["Chair"]}
+  "a9": {t: FloorDark, e: ["Chair", "PlushieMoth"]}
+  "ba": {t: FloorDark, e: ["Stool"]}
+  "bb": {t: FloorDark, e: ["FoodPacketChipsTrash"]}
+  "bc": {t: FloorSteelCheckerDark, e: ["Table", "PaperBin10"]}
+  "bd": {t: FloorSteelCheckerDark, e: ["TableReinforced", "DrinkGlass"]}
+  "be": {t: FloorDark, e: ["VendingMachineSnack"]}
+  "bf": {t: FloorDark, e: ["Table"]}
+  "bg": {t: FloorDarkMono}
+  "bh": {t: FloorDark, e: ["Table", "FoodPlate"]}
+  "bi": {t: FloorDark, e: ["FoodPlate", "FoodPlate"]}
+  "bj": {t: FloorDark, e: ["AlwaysPoweredSmallLight@180", "ChairFolding"]}
+  "bk": {t: FloorDark, e: ["Table", "FoodPacketChipsTrash"]}
+  "bl": {t: FloorSteelCheckerLight, e: ["AlwaysPoweredLightSodium@90"]}
+  "bm": {t: FloorDark, e: ["VendingMachineCigs"]}
+  "bn": {t: FloorDark, e: ["Chair@180"]}
+  "bo": {t: FloorDark, e: ["ChairFolding"]}
+  "bp": {t: FloorDark, e: ["Chair", "AlwaysPoweredSmallLight@-90"]}
+  "bq": {t: FloorSteelMono, e: ["TableReinforced", "Windoor", "Windoor@180"]}
+  "br": {t: FloorDark, e: ["DisposalUnit", "FoodPacketChipsTrash", "FoodPacketChipsTrash"]}
+  "bs": {t: FloorDark, e: ["Table", "DrinkGlass"]}
+  "bt": {t: FloorIce, e: ["Railing@90"]}
+  "bu": {t: FloorDarkMono, e: ["AirlockGlass"]}
+  "bv": {t: FloorDark, e: ["ChairPilotSeat@90", "AlwaysPoweredSmallLight@90"]}
+  "bw": {t: FloorDark, e: ["ChairPilotSeat@-90", "DrinkColaCanEmpty", "AlwaysPoweredSmallLight@-90"]}
+  "bx": {t: FloorDark, e: ["ChairPilotSeat@-90"]}
+  "by": {t: FloorIce, e: ["Railing@90", "AlwaysPoweredSmallLight"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaabababaaababaaaaaaaaababababaaaaaaaaaaaaaaaa"
+- "aaaaabababacacacacadadaeaeaeabababababaaaaaaaaaa"
+- "aaabababacafagaeahaeaiajakaeaealalababababaaaaaa"
+- "aaabaeaeadaeaeaeamaeanamaoamaeacapacababababaaaa"
+- "aaaeaeaqarasataeahaeaeauaeaeaeaeaeavavawaxabaaaa"
+- "abayazaAaAaAaAaAaAaBaeaCaCaDaEaeaFacacacaGabaaaa"
+- "abayaHaAaAaAaAaIaAaJaKaLaMaeaeaeacacacacaGabaaaa"
+- "abayaNaAaAaOaPaQaAaRaeaCaCaDaSaeaeaeaeaeaxabaaaa"
+- "aaaeaeaeaTaeaeaeaTaeaeaDaeaUaeaeaVaWaXaeababaaaa"
+- "aaabayaYaAaAaZa0a0a1a0a0a0a0a0a2aVa3a4ayabaaaaaa"
+- "aaabaya5aAaAa6a0a0a7a8a0a9a0a0babba0a0ayabaaaaaa"
+- "aaabaybcaAaAbda0bbbebfbgbha0a0bia0bjbkayabaaaaaa"
+- "aaabaeaeblaAbda0a0bmbna0boa0a0bobpaeaeaeababaaaa"
+- "aaababaebqayaea0a0a0a0a0a0a0bra3bsayababababaaaa"
+- "aaaaabbtacacaebubuaebva3bwaeayayayayababababaaaa"
+- "aaaaabbtacacaybgbgayaVbhbxayababababababababaaaa"
+- "aaaaababacacaebubuadayayayaeababababababababaaaa"
+- "aaaaabababacbyacacabababababababaaaaabababaaaaaa"
+- "aaaaaaababababacacabababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaacacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

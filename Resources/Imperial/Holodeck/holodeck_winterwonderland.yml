@@ -1,0 +1,31 @@
+# Сконвертировано из holodeck_winterwonderland.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorSnow, e: ["#Grassb1"]}
+  "b": {t: FloorSnow}
+  "c": {t: FloorSnow, e: ["ClothingNeckScarfStripedRed"]}
+  "d": {t: FloorSnow, e: ["#bushsnowa1"]}
+  "e": {t: FloorSnow, e: ["FloraTreeConifer"]}
+  "f": {t: FloorSnow, e: ["ClothingHeadHatTophat"]}
+  "g": {t: FloorSnow, e: ["StatueVenusRed"]}
+  "h": {t: FloorSnow, e: ["Coal1"]}
+  "i": {t: FloorSnow, e: ["Snowball", "Snowball", "Snowball"]}
+  "j": {t: FloorSnow, e: ["MobPenguin"]}
+  "k": {t: FloorSnow, e: ["#Rock07"]}
+  "l": {t: FloorSnow, e: ["ClothingOuterWinterCoat"]}
+  "m": {t: FloorSnow, e: ["ClothingHandsGlovesColorGreen"]}
+  "n": {t: FloorSnow, e: ["ClothingShoesBootsWinter"]}
+  "o": {t: FloorSnow, e: ["ClothingHeadHatUshanka"]}
+rows:
+- "abbcdbbbb"
+- "befghbbba"
+- "bbibbjebb"
+- "bbbbbbdbb"
+- "dbbbkbbbb"
+- "bbbbebbba"
+- "bbbbjbbbb"
+- "bbbbbibbb"
+- "bebjlmbbb"
+- "abdbnobea"

@@ -1,0 +1,359 @@
+{
+   "adventure_name" : "Посреди космоса растёт дерево.",
+   "deep_scan_description" : "",
+   "loot_categories" : [
+      "research"
+   ],
+   "nodes" : [
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Пусть ботаники с этим разбираются.",
+               "exit_node" : "FAIL",
+               "key" : "choice 0",
+               "name" : "Пропустить место."
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "Соберём данные.",
+               "exit_node" : "Biological Scan",
+               "key" : "choice 1",
+               "name" : "Начать сканирование датчиками."
+            }
+         ],
+         "description" : "Камера включена. Визуально обнаружено полностью взрослое, по всей видимости биологическое и живое дерево посреди вакуума.\nДатчики показывают, что кислород оно не выделяет, но собирает энергию за счёт пассивного света ближайшей звезды.\nНепостижимо.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/0.png",
+         "name" : "Tree Start"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 50,
+               "delay_message" : "Не может быть.",
+               "exit_node" : "Its Not You...",
+               "key" : "choice 2",
+               "name" : "Проверить исправность датчиков.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Confusion",
+                     "value" : 5
+                  }
+               ]
+            },
+            {
+               "delay" : 40,
+               "delay_message" : "Чик-чик.",
+               "exit_node" : "Sample Taken",
+               "key" : "choice 4",
+               "name" : "Попытаться взять образец.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Confusion",
+                     "value" : 3
+                  }
+               ]
+            },
+            {
+               "delay" : 10,
+               "exit_node" : "Examine Roots",
+               "key" : "choice 6",
+               "name" : "Изучить корни дерева."
+            },
+            {
+               "delay" : 0,
+               "delay_message" : "Это не может быть правдой.",
+               "exit_node" : "Background Analysis",
+               "key" : "choice 9",
+               "name" : "Сопоставить излучение образца с фоновым шумом.",
+               "requirements" : [
+                  {
+                     "operator" : ">=",
+                     "quality" : "Sample",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL",
+               "key" : "choice 40",
+               "name" : "Улететь."
+            }
+         ],
+         "description" : "Вы пытаетесь найти подсказки о природе дерева. Похоже, это полностью взрослый дуб.\n\nПримерная высота — 4 м 13 см.\n\nНикаких признаков внешнего покрытия или другого слоя, защищающего его от космической пустоты.\n\nТемпература поверхности — 293,7 кельвина, будто он стоит в помещении.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/1.png",
+         "name" : "Biological Scan"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 25,
+               "delay_message" : "Да чтоб тебя.",
+               "exit_node" : "Biological Scan",
+               "key" : "choice 3",
+               "name" : "Перезапустить биологическое сканирование."
+            }
+         ],
+         "description" : "После переподключения датчики в порядке. Дерево не сдвинулось ни на миллиметр. Температура поднялась на 0,2 кельвина, как и положено растению под прямым светом.\nПопробуем ещё раз.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/2.png",
+         "name" : "Its Not You..."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "delay_message" : "Может, что-то другое сработает лучше.",
+               "exit_node" : "Biological Scan",
+               "key" : "choice 5",
+               "name" : "Ну, это было... неожиданно.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Sample",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Вы отбираете небольшой образец коры. В тот же миг, будто вспомнив, что она такое, влага в коре замерзает, и кора взрывается мелкой щепой.\nОбнаружен слабый радиоактивный след.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/3.png",
+         "name" : "Sample Taken"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "delay_message" : "Что это вообще ЗА дерево такое?",
+               "exit_node" : "Biological Scan",
+               "key" : "choice 7",
+               "name" : "Это какая-то хрень.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Confusion",
+                     "value" : {
+                        "high" : 10,
+                        "low" : 6,
+                        "value_type" : "random"
+                     }
+                  }
+               ]
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "Вот для этого и нанимают ботаников на месте.",
+               "exit_node" : "Sample Taken",
+               "key" : "choice 8",
+               "name" : "Взять биологический образец с корней."
+            }
+         ],
+         "description" : "Любое растение должно откуда-то брать энергию и влагу. Корни дуба расходятся в стороны, как у обычного дерева, но затем заворачивают обратно в само дерево. Похоже, дерево питается... само собой.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/4.png",
+         "name" : "Examine Roots"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 50,
+               "delay_message" : "Никакая зарплата не стоит возни с волшебной растительной фигнёй.",
+               "exit_node" : "FAIL",
+               "key" : "choice 10",
+               "name" : "В ярости разбить стол."
+            },
+            {
+               "delay" : 900,
+               "delay_message" : "Вам НУЖЕН ответ. Вы ЗАСЛУЖИВАЕТЕ ответа.",
+               "exit_node" : "Sample Match Found",
+               "key" : "choice 11",
+               "name" : "Проверить все известные базы данных энергетической спектроскопии."
+            }
+         ],
+         "description" : "Вы сравниваете радиоактивные полосы собранного образца с окружающей солнечной средой.\nНичего.\nПоблизости нет ничего, что совпадало бы с пассивным сигналом дерева, коры или чего-то похожего.\nЭто начинает действовать вам на нервы.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/5.png",
+         "name" : "Background Analysis",
+         "on_enter_effects" : [
+            {
+               "effect_type" : "Add",
+               "quality" : "Confusion",
+               "value" : {
+                  "high" : 5,
+                  "low" : 3,
+                  "value_type" : "random"
+               }
+            }
+         ]
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 30,
+               "delay_message" : "Паршивая железяка, видно, сканирует станцию вместо цели.",
+               "exit_node" : "Its Not You...",
+               "key" : "choice 12",
+               "name" : "С дроном явно что-то не так.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Confusion",
+                     "value" : {
+                        "high" : 10,
+                        "low" : 6,
+                        "value_type" : "random"
+                     }
+                  }
+               ]
+            },
+            {
+               "delay" : 60,
+               "delay_message" : "Попробуем ещё раз, но аккуратно.",
+               "exit_node" : "Sample Taken",
+               "key" : "choice 13",
+               "name" : "Возможно, образец загрязнён. Взять новый."
+            },
+            {
+               "delay" : 100,
+               "delay_message" : "Погодите-ка, чёрт возьми, секундочку.",
+               "exit_node" : "The Christmas Party",
+               "key" : "choice 14",
+               "name" : "Вспомнить рождественскую вечеринку.",
+               "requirements" : [
+                  {
+                     "operator" : "<=",
+                     "quality" : "Confusion",
+                     "value" : 25
+                  }
+               ]
+            }
+         ],
+         "description" : "После долгого перебора на стороне пульта найдено единственное совпадение с этой полосой и типом энергии.\nПроблема в том, что источник этого излучения — не просто Космическая станция 13, нет.\nОн исходит из отдела исследований Космической станции 13.\nЧто за чёрт?",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/6.png",
+         "name" : "Sample Match Found",
+         "on_enter_effects" : [
+            {
+               "effect_type" : "Add",
+               "quality" : "Confusion",
+               "value" : 10
+            }
+         ]
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 100,
+               "delay_message" : "Неподвижный стержень?",
+               "exit_node" : "Rod.",
+               "key" : "choice 15",
+               "name" : "Подождите, это что, чёртов..."
+            }
+         ],
+         "description" : "Стоп. На прошлое Рождество научрук надрался в стельку. Он громко хвастался, что его новенький праздничный шест на самом деле какая-то астрологическая... что-то там. Подробностей вы не помните — вы и сами были в хлам. Но, кажется, научрук какое-то время держал этот шест у себя, может, он и до сих пор где-то лежит.\nМожет быть...?",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/tree_in_the_middle_of_space/7.png",
+         "name" : "The Christmas Party"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 40,
+               "delay_message" : "За такие открытия можно запросто получить премию!",
+               "exit_node" : "Epilogue.",
+               "key" : "choice 16",
+               "name" : "Сделать снимок"
+            }
+         ],
+         "description" : "Вы сверяетесь с документацией. Так и есть: тот самый «праздничный стержень» на самом деле был неподвижным стержнем.\nЭнергия стержня в точности совпадает с энергией дерева. Теперь всё сходится. Неподвижный стержень испускает особое чернотельное излучение, дающее тепло и свет для своего рода внутреннего холодного синтеза, и его ровно хватает, чтобы создать вокруг дерева микроклиматический пузырь.\n\nЭто первый известный случай, когда неподвижный стержень существует в связке с биологическим объектом. Вы записываете заметки об открытии — из них наверняка выйдет какая-нибудь экспериментальная технология.",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Rod."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Некоторые вещи человеку знать не положено.",
+               "exit_node" : "WIN",
+               "key" : "choice 17",
+               "name" : "Да чтоб тебя."
+            }
+         ],
+         "description" : "Вы делаете снимок бортовой камерой дрона. Внезапно неподвижный стержень вырывается из деревянной оболочки, и снимок выходит пустым и размытым.\nЧто за чёрт?",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Epilogue.",
+         "on_enter_effects" : [
+            {
+               "effect_type" : "Set",
+               "quality" : "Confusion",
+               "value" : 9999
+            }
+         ]
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 60,
+               "delay_message" : "Активация самоуничтожения дрона.",
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 18",
+               "name" : "Мир никогда не узнает об этом дурацком растении."
+            },
+            {
+               "delay" : 20,
+               "delay_message" : "Дышите.",
+               "exit_node" : "Biological Scan",
+               "key" : "choice 19",
+               "name" : "Немного успокоиться.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "Confusion",
+                     "value" : {
+                        "high" : -5,
+                        "low" : -3,
+                        "value_type" : "random"
+                     }
+                  }
+               ]
+            }
+         ],
+         "description" : "Это смешно. В этом дурацком дереве нет никакого смысла. Никакого! Оно просто торчит тут, живёт и ИЗДЕВАЕТСЯ над всей наукой!\nНе для этого вы получали степень по продвинутой физике плазмы!",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "What is wrong with this tree?"
+      }
+   ],
+   "required_site_traits" : [
+      "in space"
+   ],
+   "scan_band_mods" : {
+      "Exotic Radiation" : 10
+   },
+   "starting_node" : "Tree Start",
+   "starting_qualities" : {
+      "Confusion" : 0
+   },
+   "triggers" : [
+      {
+         "name" : "Confusion Trigger",
+         "requirements" : [
+            {
+               "operator" : ">",
+               "quality" : "Confusion",
+               "value" : 30
+            }
+         ],
+         "target_node" : "What is wrong with this tree?"
+      }
+   ],
+   "version" : 1
+}

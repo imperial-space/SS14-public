@@ -1,0 +1,4 @@
+- files: ["raptor_1.ogg", "raptor_2.ogg", "raptor_3.ogg", "raptor_4.ogg", "raptor_5.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/mobs/non-humanoids/raptor)"
+  source: "https://github.com/tgstation/tgstation"

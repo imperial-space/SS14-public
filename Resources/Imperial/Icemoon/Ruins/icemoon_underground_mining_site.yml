@@ -1,0 +1,51 @@
+# Сконвертировано из icemoon_underground_mining_site.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 31
+height: 27
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: Plating, e: ["WallRockSnow"]}
+  "c": {t: FloorIce, e: ["ImperialFrostMinerPrism"]}
+  "d": {t: FloorIce}
+  "e": {t: FloorIce, e: ["Table", "Lantern"]}
+  "f": {t: PlatingSnow, e: ["Paper"]}
+  "g": {t: PlatingSnow, e: ["CrateGenericSteel", "PlasmaOre", "SteelOre"]}
+  "h": {t: PlatingSnow, e: ["Pickaxe"]}
+  "i": {t: PlatingSnow, e: ["Table", "BoxFolderBlue"]}
+  "j": {t: FloorIce, e: ["CombatKnife"]}
+  "k": {t: PlatingSnow}
+  "l": {t: FloorIce, e: ["ZLadder"]}
+  "m": {t: FloorIce, e: ["GlowstickRed"]}
+  "n": {t: FloorIce, e: ["Pickaxe"]}
+  "o": {t: FloorIce, e: ["ImperialRegenerativeCore"]}
+  "p": {t: FloorIce, e: ["MobRandomCargoCorpse"]}
+  "q": {t: FloorIce, e: ["ImperialFrostMinerPrism", "MobImperialFrostMiner"]}
+  "r": {t: FloorIce, e: ["FoodPacketChipsTrash"]}
+rows:
+- "aaaaaabbbbbbbbbbbbbbbbbbbaaaaaa"
+- "aaaaabbbbbbbbbbbbbbbbbbbbbaaaaa"
+- "aaaabbbbcddddddcefghidcbbbbaaaa"
+- "aaabbbbddddddddddjkkkdddbbbbaaa"
+- "aabbbbdddddddddddddkkdddddbbbaa"
+- "abbbbdddldddddddddddddddddbbbba"
+- "bbbbdddddddddddddddddddddddbbbb"
+- "bbbddmdbbddddddcddddddddddddbbb"
+- "bbcddddbddddddddddddddddddddcbb"
+- "bbdddddddcdddddddddddcdddddddbb"
+- "bbdddddddddddddddddddddddddddbb"
+- "bbdddddddddddddddddddddddddndbb"
+- "bbddddddddddddoddddddddddddpdbb"
+- "bbcddddcpddddddqoddddddcddrdcbb"
+- "bbdddddddddddddodddddddddddddbb"
+- "bbdddddddddddddddddddddddddddbb"
+- "bbdddddddddddddddddddddddddddbb"
+- "bbdddddddcdddddddddddcdddddddbb"
+- "bbcdddddddddddddddddddddddddcbb"
+- "bbbddddddddddddcddddddddddddbbb"
+- "bbbbdddddddddddddddddddddddbbbb"
+- "abbbbdddddpdddddddddddddddbbbba"
+- "aabbbbdddddddmdddddddddddbbbbaa"
+- "aaabbbbdddddddddddddddddbbbbaaa"
+- "aaaabbbbcddndddcddddddcbbbbaaaa"
+- "aaaaabbbbbbbbbbbbbbbbbbbbbaaaaa"
+- "aaaaaabbbbbbbbbbbbbbbbbbbaaaaaa"

@@ -1,0 +1,4 @@
+- files: [ "spy.ogg", "pshoom.ogg", "wewewew.ogg" ]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation (sound/music/antag/spy.ogg, sound/items/pshoom/pshoom.ogg, sound/machines/wewewew.ogg)"
+  source: "https://github.com/tgstation/tgstation"

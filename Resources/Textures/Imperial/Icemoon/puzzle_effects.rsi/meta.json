@@ -1,0 +1,86 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "wave2",
+                       "delays":  [
+                                      [
+                                          0.2,
+                                          0.2,
+                                          0.2,
+                                          0.2,
+                                          0.2,
+                                          0.2,
+                                          0.2,
+                                          0.2
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "laserbox"
+                   },
+                   {
+                       "name":  "laserbox_burn",
+                       "delays":  [
+                                      [
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.3
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "lasergrid",
+                       "delays":  [
+                                      [
+                                          0.3,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "lasergrid_full",
+                       "delays":  [
+                                      [
+                                          0.3,
+                                          0.3
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "lasergrid_a",
+                       "delays":  [
+                                      [
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "puzzle_dots"
+                   }
+               ]
+}

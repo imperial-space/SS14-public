@@ -1,0 +1,98 @@
+# Сконвертировано из golem_ship.dmm (_maps/RandomRuins/AnywhereRuins) (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 20
+height: 16
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: Plating, e: ["WallShuttle"]}
+  "ac": {t: Plating, e: ["ReinforcedWindow", "Grille"]}
+  "ad": {t: FloorWood, e: ["SteelOre", "Bed"]}
+  "ae": {t: FloorWood, e: ["Railing@-90", "filingCabinetRandom", "CrayonBox", "Pen", "ImperialPlayingCardDeck", "ImperialPlayingCardDeck", "ImperialPlayingCardDeck", "ImperialPlayingCardDeck", "ImperialPlayingCardDeck", "SpaceCash500"]}
+  "af": {t: FloorWood, e: ["ImperialAquarium"]}
+  "ag": {t: FloorWood, e: ["BookshelfFilled"]}
+  "ah": {t: FloorWood, e: ["GoldOre", "TableWood", "LampGold", "BookRandom"]}
+  "ai": {t: FloorWood, e: ["GoldOre", "SteelOre", "GoldOre", "SteelOre", "StatueVenusRed", "GoldOre"]}
+  "aj": {t: FloorWood, e: ["Railing@-90"]}
+  "ak": {t: FloorWood}
+  "al": {t: FloorWood, e: ["ChairOfficeDark@90"]}
+  "am": {t: FloorWood, e: ["TableWood", "PaperBin10", "Pen"]}
+  "an": {t: FloorWood, e: ["TableWood", "BedsheetSpawner"]}
+  "ao": {t: FloorWood, e: ["PlasmaOre", "GoldOre", "SteelOre"]}
+  "ap": {t: FloorWood, e: ["Railing@-90", "ChairWood"]}
+  "aq": {t: FloorWood, e: ["AlwaysPoweredWallLight@180"]}
+  "ar": {t: FloorWood, e: ["TableWood"]}
+  "as": {t: FloorWood, e: ["AirlockShuttle"]}
+  "at": {t: FloorShuttlePurple, e: ["WaterTankFull"]}
+  "au": {t: FloorShuttlePurple, e: ["ChairOfficeDark@90"]}
+  "av": {t: FloorShuttlePurple, e: ["Table", "Pen", "AlwaysPoweredWallLight"]}
+  "aw": {t: FloorShuttlePurple, e: ["ChairOfficeDark@-90"]}
+  "ax": {t: FloorShuttlePurple, e: ["WeldingFuelTankFull"]}
+  "ay": {t: Plating, e: ["WindowReinforcedDirectional@-90"]}
+  "az": {t: Plating}
+  "aA": {t: FloorShuttlePurple, e: ["Table", "ImperialFishingToolboxSmall", "ImperialFishingToolboxSmall", "ImperialFishingToolboxSmall"]}
+  "aB": {t: FloorShuttleWhite}
+  "aC": {t: FloorShuttlePurple}
+  "aD": {t: FloorShuttlePurple, e: ["Table", "ImperialFishingLineReinforced", "ImperialFishingLineReinforced"]}
+  "aE": {t: FloorShuttleBlack}
+  "aF": {t: FloorShuttleWhite, e: ["ImperialFreeGolemSpawner"]}
+  "aG": {t: FloorShuttlePurple, e: ["ImperialFreeGolemSpawner", "SinkWide@-90", "AlwaysPoweredWallLight@-90"]}
+  "aH": {t: Plating, e: ["WallShuttle", "Mirror"]}
+  "aI": {t: FloorShuttlePurple, e: ["VendingMachineGames"]}
+  "aJ": {t: FloorShuttlePurple, e: ["VendingMachineCigs"]}
+  "aK": {t: FloorShuttleWhite, e: ["ImperialFishingPortalGenerator"]}
+  "aL": {t: FloorShuttlePurple, e: ["TableReinforced", "Igniter", "AlwaysPoweredWallLight"]}
+  "aM": {t: FloorShuttlePurple, e: ["Autolathe"]}
+  "aN": {t: FloorShuttlePurple, e: ["ComputerBroken"]}
+  "aO": {t: FloorShuttleWhite, e: ["CrayonBox", "AlwaysPoweredWallLight@90"]}
+  "aP": {t: FloorShuttlePurple, e: ["AirlockShuttle"]}
+  "aQ": {t: FloorShuttlePurple, e: ["ComputerBroken@90"]}
+  "aR": {t: FloorShuttlePurple, e: ["AirlockShuttle", "AlwaysPoweredWallLight@180"]}
+  "aS": {t: FloorShuttlePurple, e: ["Table", "BoxFolderBlue", "PaperBin10", "VoiceTrigger"]}
+  "aT": {t: FloorShuttleWhite, e: ["ChairOfficeDark@-90"]}
+  "aU": {t: FloorShuttleWhite, e: ["ChairOfficeDark@90"]}
+  "aV": {t: FloorShuttleWhite, e: ["Table", "ImperialTapeRecorder"]}
+  "aW": {t: FloorShuttlePurple, e: ["ImperialFreeGolemSpawner"]}
+  "aX": {t: FloorShuttlePurple, e: ["Table", "HarmonicaInstrument"]}
+  "aY": {t: FloorShuttlePurple, e: ["Table", "Pen"]}
+  "aZ": {t: FloorShuttleWhite, e: ["Table", "RemoteSignaller"]}
+  "a0": {t: FloorShuttlePurple, e: ["DisposalUnit"]}
+  "a1": {t: FloorShuttlePurple, e: ["Pickaxe", "ImperialFreeGolemSpawner"]}
+  "a2": {t: Plating, e: ["SheetGlass1", "CableApcStack1"]}
+  "a3": {t: Plating, e: ["MachineFrame"]}
+  "a4": {t: FloorShuttlePurple, e: ["ComputerFrame"]}
+  "a5": {t: FloorShuttlePurple, e: ["TableReinforced", "KitchenReagentGrinder"]}
+  "a6": {t: FloorShuttlePurple, e: ["CrateGenericSteel", "Pickaxe", "Pickaxe", "Pickaxe", "Pickaxe", "Shovel", "Shovel", "Shovel", "Shovel", "ImperialFishingRod", "ImperialFishingRod", "ImperialFishingRod", "AlwaysPoweredWallLight"]}
+  "a7": {t: Plating, e: ["SheetGlass1"]}
+  "a8": {t: FloorShuttlePurple, e: ["MedkitBurnFilled", "MedkitBurnFilled", "Table", "AlwaysPoweredWallLight@180"]}
+  "a9": {t: FloorShuttlePurple, e: ["MedkitBruteFilled", "MedkitBruteFilled", "Table", "TimerTrigger"]}
+  "ba": {t: FloorShuttlePurple, e: ["Table"]}
+  "bb": {t: FloorShuttlePurple, e: ["MedkitBurnFilled", "BedsheetMedical", "Table"]}
+  "bc": {t: FloorShuttlePurple, e: ["ToolboxMechanicalFilled", "ToolboxMechanicalFilled", "Table", "AlwaysPoweredWallLight@-90"]}
+  "bd": {t: Plating, e: ["WallShuttle", "ExtinguisherCabinetFilled"]}
+  "be": {t: FloorShuttlePurple, e: ["KitchenElectricGrill"]}
+  "bf": {t: FloorShuttlePurple, e: ["TableReinforced", "MedkitBurnFilled"]}
+  "bg": {t: Plating, e: ["OreBox"]}
+  "bh": {t: Plating, e: ["OreBag"]}
+  "bi": {t: Plating, e: ["Shovel"]}
+  "bj": {t: Plating, e: ["ReinforcedWindow", "Grille", "AlwaysPoweredWallLight@-90"]}
+  "bk": {t: FloorShuttlePurple, e: ["OreBox"]}
+  "bl": {t: Plating, e: ["CrateGenericSteel", "Pickaxe", "Pickaxe", "Pickaxe", "Pickaxe", "Shovel", "Shovel", "Shovel", "Shovel", "ImperialFishingRod", "ImperialFishingRod"]}
+  "bm": {t: Plating, e: ["ClosetSteelBase", "OreBag", "OreBag", "OreBag", "OreBag", "OreBag", "OreBag", "OreBag", "OreBag", "OreBag", "Lantern", "Lantern", "Lantern", "Lantern", "Lantern", "Lantern", "Lantern", "Lantern", "Lantern"]}
+  "bn": {t: FloorShuttlePurple, e: ["ClosetSteelBase", "SalvageIDCard", "SalvageIDCard", "SalvageIDCard", "SalvageIDCard", "SalvageIDCard", "SalvageIDCard", "SalvageIDCard", "SalvageIDCard", "SalvageIDCard", "MineralScanner", "MineralScanner", "MineralScanner", "MineralScanner", "MineralScanner", "MineralScanner", "MineralScanner", "MineralScanner", "MineralScanner"]}
+rows:
+- "aaababacacabababaaaaaaaaaaaaaaaaaaaaaaaa"
+- "ababadaeafagagabaaaaaaaaaaaaaaaaaaaaaaaa"
+- "acahaiajakalamacaaaaaaaaaaaaaaaaaaaaaaaa"
+- "acanaoapakaqarabaaaaababacacabacacababab"
+- "abacacabasabababaaababatatauavawaxaxayaz"
+- "aaaaaaacakacaaaaaaabaAaBaBaBaBaBaBaCayaz"
+- "aaaaaaacakacaaabacabaDaBaEaEaEaBaFaGaHab"
+- "aaacababasabababaIaJaKaBaEaEaEaBabababaa"
+- "acacaLaMaCaNaNabaOaBaBaBaBaBaBaBaPaCaPaa"
+- "acaQawaBaBaBaBaBaBaBaBaBaCaCaCaCaRaCaPaa"
+- "acaSaTaBaUaVaTaBaBaBaWaXababaPababababaa"
+- "acaYaTaBaUaZaTaBaBa0abababa1aCa2a3aNabaa"
+- "aca4awaBaBaBaBaBaBa5aba6aCaCaCa7a7a7abab"
+- "acaca8a9babbbcbdbebfabbgbgbgbhaCazbiayaz"
+- "aaacabacacacababacbjabbkbgbkbgblbmbnayaz"
+- "aaaaaaaaaaaaaaaaaaaaabababababababababab"

@@ -1,0 +1,25 @@
+# Сконвертировано из holodeck_spacecheckers.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["BlackKing", "BlackKing", "BlackKing", "BlackKing", "BlackKing", "LightPostSmall"]}
+  "b": {t: Plating}
+  "c": {t: Plating, e: ["LightPostSmall"]}
+  "d": {t: FloorSteel}
+  "e": {t: FloorDark, e: ["BlackPawn"]}
+  "f": {t: FloorSteel, e: ["LightPostSmall"]}
+  "g": {t: FloorDark}
+  "h": {t: FloorDark, e: ["WhitePawn"]}
+  "i": {t: Plating, e: ["WhiteKing", "WhiteKing", "WhiteKing", "WhiteKing", "WhiteKing"]}
+rows:
+- "abbbbbcbb"
+- "bdededede"
+- "bedededed"
+- "bdefedede"
+- "bgdgdgdgf"
+- "bdgdgdgdg"
+- "chdhdhdhd"
+- "bdhdhfhdh"
+- "bhdhdhdhd"
+- "ibbbbbbbb"
