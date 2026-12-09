@@ -1,0 +1,30 @@
+- type: centComPaper
+  id: GoalReportRequest
+  name: centcom-paper-goal-report-request-name
+  content: centcom-paper-goal-report-request
+
+- type: centComPaper
+  id: CrewShiftSuccess
+  name: centcom-paper-crew-shift-success-name
+  content: centcom-paper-crew-shift-success
+
+- type: centComPaper
+  id: CrewShiftFail
+  name: centcom-paper-crew-shift-fail-name
+  content: centcom-paper-crew-shift-fail
+
+- type: centComPaper
+  id: FrontierInspectorReply
+  name: centcom-paper-frontier-inspector-reply-name
+  content: centcom-paper-frontier-inspector-reply
+  requiresDecision: true
+
+- type: centComPaper
+  id: DocumentationRequest
+  name: centcom-paper-documentation-request-name
+  content: centcom-paper-documentation-request
+
+- type: centComPaper
+  id: ActingCaptainAppointment
+  name: centcom-paper-acting-captain-appointment-name
+  content: centcom-paper-acting-captain-appointment
