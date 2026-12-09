@@ -202,7 +202,7 @@ namespace Content.Server.Preferences.Managers
                 return;
             }
 
-            if (index < 0 || index >= GetMaxUserCharacterSlots(userId)) // Imperial Pass
+            if (index < 0) // Imperial Space Characters Beyond Slot Limit
             {
                 return;
             }
@@ -242,8 +242,14 @@ namespace Content.Server.Preferences.Managers
                 return;
             }
 
-            if (slot < 0 || slot >= GetMaxUserCharacterSlots(userId)) // Imperial Pass
+            // Imperial Space Start Characters Beyond Slot Limit
+            if (slot < 0)
                 return;
+
+            // The limit only stops new characters: ones already beyond it stay editable.
+            if (slot >= GetMaxUserCharacterSlots(userId) && !prefsData.Prefs!.Characters.ContainsKey(slot))
+                return;
+            // Imperial Space End Characters Beyond Slot Limit
 
             var curPrefs = prefsData.Prefs!;
             var session = _playerManager.GetSessionById(userId);
@@ -255,7 +261,10 @@ namespace Content.Server.Preferences.Managers
                 [slot] = profile
             };
 
-            prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            // Imperial Space Start Keep Selected Character
+            // prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            prefsData.Prefs = new PlayerPreferences(profiles, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            // Imperial Space End Keep Selected Character
 
             if (ShouldStorePrefs(session.Channel.AuthType))
                 await _db.SaveCharacterSlotAsync(userId, profile, slot);
@@ -288,7 +297,7 @@ namespace Content.Server.Preferences.Managers
                 return;
             }
 
-            if (slot < 0 || slot >= GetMaxUserCharacterSlots(userId)) // Imperial Pass
+            if (slot < 0) // Imperial Space Characters Beyond Slot Limit
             {
                 return;
             }
