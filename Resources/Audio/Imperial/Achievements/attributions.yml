@@ -1,0 +1,4 @@
+- files: ["glockenspiel_ping.ogg", "beeps_jingle.ogg", "tada_fanfare.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/effects/achievement)"
+  source: "https://github.com/tgstation/tgstation"

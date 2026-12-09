@@ -1,0 +1,4 @@
+- files: ["break_stone.ogg", "picaxe1.ogg", "picaxe2.ogg", "picaxe3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/effects)"
+  source: "https://github.com/tgstation/tgstation"

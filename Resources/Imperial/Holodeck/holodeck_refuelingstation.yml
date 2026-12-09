@@ -1,0 +1,21 @@
+# Сконвертировано из holodeck_refuelingstation.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["LightPostSmall"]}
+  "b": {t: Plating}
+  "c": {t: Plating, e: ["WeldingFuelTankFull"]}
+  "d": {t: Plating, e: ["Welder"]}
+  "e": {t: Plating, e: ["WeldingFuelTankFull", "LightPostSmall"]}
+rows:
+- "abbbbbabb"
+- "bbbcccbbb"
+- "bbbcccbbb"
+- "bbbadbbbb"
+- "bbbcccbba"
+- "bbbcccbbb"
+- "abbbdbbbb"
+- "bbbccebbb"
+- "bbbcccbbb"
+- "bbbbbbbbb"

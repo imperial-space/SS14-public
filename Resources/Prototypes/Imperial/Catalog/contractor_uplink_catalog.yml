@@ -1,0 +1,76 @@
+# code/modules/uplink/uplink_items/contractor.dm
+
+- type: listing
+  id: UplinkContractorKit
+  name: uplink-contractor-kit-name
+  description: uplink-contractor-kit-desc
+  productEntity: BoxContractorKit
+  cost:
+    Telecrystal: 20
+  conditions:
+  - !type:BuyerAntagCondition
+    whitelist:
+    - Traitor
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  categories:
+  - UplinkJob
+
+- type: listing
+  id: UplinkContractorReroll
+  name: uplink-contractor-reroll-name
+  description: uplink-contractor-reroll-desc
+  icon: { sprite: /Textures/Imperial/contractor/uplink/uplink.rsi, state: icon }
+  productEvent: !type:ContractorRerollEvent {}
+  raiseProductEventOnUser: true
+  cost:
+    Telecrystal: 0
+  conditions:
+  - !type:ContractorHubCondition
+  - !type:ListingLimitedStockCondition
+    stock: 2
+  categories:
+  - UplinkJob
+
+- type: listing
+  id: UplinkContractorPinpointer
+  name: uplink-contractor-pinpointer-name
+  description: uplink-contractor-pinpointer-desc
+  productEntity: ContractorPinpointer
+  cost:
+    Telecrystal: 1
+  conditions:
+  - !type:ContractorHubCondition
+  - !type:ListingLimitedStockCondition
+    stock: 2
+  categories:
+  - UplinkJob
+
+- type: listing
+  id: UplinkContractorExtraction
+  name: uplink-contractor-extraction-name
+  description: uplink-contractor-extraction-desc
+  icon: { sprite: /Textures/Objects/Tools/fulton.rsi, state: extraction_pack }
+  productEntity: BoxContractorExtraction
+  cost:
+    Telecrystal: 1
+  conditions:
+  - !type:ContractorHubCondition
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  categories:
+  - UplinkJob
+
+- type: listing
+  id: UplinkContractorPartner
+  name: uplink-contractor-partner-name
+  description: uplink-contractor-partner-desc
+  productEntity: ContractorReinforcementRadio
+  cost:
+    Telecrystal: 2
+  conditions:
+  - !type:ContractorHubCondition
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  categories:
+  - UplinkJob

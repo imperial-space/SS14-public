@@ -1,0 +1,4 @@
+- files: ["pageturn1.ogg", "pageturn2.ogg", "pageturn3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation via BandaStation (SFX_PAGE_TURN)"
+  source: "https://github.com/ss220club/BandaStation/tree/master/sound/effects/page_turn"

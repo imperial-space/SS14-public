@@ -1,0 +1,101 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/obj/art/statue.dmi)",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "ai1"
+                   },
+                   {
+                       "name":  "eng"
+                   },
+                   {
+                       "name":  "ai2"
+                   },
+                   {
+                       "name":  "assist"
+                   },
+                   {
+                       "name":  "cap"
+                   },
+                   {
+                       "name":  "ce"
+                   },
+                   {
+                       "name":  "clown"
+                   },
+                   {
+                       "name":  "cmo"
+                   },
+                   {
+                       "name":  "sci"
+                   },
+                   {
+                       "name":  "hop"
+                   },
+                   {
+                       "name":  "hos"
+                   },
+                   {
+                       "name":  "jani"
+                   },
+                   {
+                       "name":  "md"
+                   },
+                   {
+                       "name":  "medborg"
+                   },
+                   {
+                       "name":  "nuke"
+                   },
+                   {
+                       "name":  "rd"
+                   },
+                   {
+                       "name":  "xeno"
+                   },
+                   {
+                       "name":  "secborg"
+                   },
+                   {
+                       "name":  "sec"
+                   },
+                   {
+                       "name":  "snowman"
+                   },
+                   {
+                       "name":  "snowlegion"
+                   },
+                   {
+                       "name":  "marx"
+                   },
+                   {
+                       "name":  "base"
+                   },
+                   {
+                       "name":  "block"
+                   },
+                   {
+                       "name":  "qm"
+                   },
+                   {
+                       "name":  "dragonman"
+                   },
+                   {
+                       "name":  "dragonman_emissive"
+                   },
+                   {
+                       "name":  "drake"
+                   },
+                   {
+                       "name":  "drake_headless"
+                   },
+                   {
+                       "name":  "drake_emissive"
+                   }
+               ]
+}

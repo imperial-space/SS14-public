@@ -1,0 +1,42 @@
+# Сконвертировано из holodeck_spacechess.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorWood, e: ["LightPostSmall"]}
+  "b": {t: FloorWood}
+  "c": {t: FloorWhite, e: ["BlackRook"]}
+  "d": {t: FloorDark, e: ["BlackKnight"]}
+  "e": {t: FloorWhite, e: ["BlackBishop"]}
+  "f": {t: FloorDark, e: ["BlackQueen"]}
+  "g": {t: FloorWhite, e: ["BlackKing"]}
+  "h": {t: FloorDark, e: ["BlackBishop"]}
+  "i": {t: FloorWhite, e: ["BlackKnight"]}
+  "j": {t: FloorDark, e: ["BlackRook"]}
+  "k": {t: FloorDark, e: ["BlackPawn"]}
+  "l": {t: FloorWhite, e: ["BlackPawn"]}
+  "m": {t: FloorWhite}
+  "n": {t: FloorDark}
+  "o": {t: FloorWhite, e: ["LightPostSmall"]}
+  "p": {t: FloorWhite, e: ["WhitePawn"]}
+  "q": {t: FloorDark, e: ["WhitePawn"]}
+  "r": {t: FloorWhite, e: ["WhitePawn", "LightPostSmall"]}
+  "s": {t: FloorDark, e: ["WhiteRook"]}
+  "t": {t: FloorWhite, e: ["WhiteKnight"]}
+  "u": {t: FloorDark, e: ["WhiteBishop"]}
+  "v": {t: FloorWhite, e: ["WhiteQueen"]}
+  "w": {t: FloorDark, e: ["WhiteKing"]}
+  "x": {t: FloorWhite, e: ["WhiteBishop"]}
+  "y": {t: FloorDark, e: ["WhiteKnight"]}
+  "z": {t: FloorWhite, e: ["WhiteRook"]}
+rows:
+- "abbbbbabb"
+- "bcdefghij"
+- "bklklklkl"
+- "bmnonmnmn"
+- "bnmnmnmno"
+- "bmnmnmnmn"
+- "anmnmnmnm"
+- "bpqpqrqpq"
+- "bstuvwxyz"
+- "bbbbbbbbb"

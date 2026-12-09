@@ -1,0 +1,244 @@
+# Достижения TG: code/datums/achievements. Только те, что можно получить на нашем сервере.
+
+# --- Боссы (boss_achievements.dm, megafauna kill_achievement) ---
+
+- type: imperialAchievement
+  id: ImperialAchievementBossKiller
+  name: imperial-achievement-boss-killer
+  description: imperial-achievement-boss-killer-desc
+  category: Bosses
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: firstboss }
+  kills: [ MobAshDrake, MobLavalandBubblegum, MobColossus, MobDeadMiner, MobHierophant ]
+
+- type: imperialAchievement
+  id: ImperialAchievementBloodMinerKill
+  name: imperial-achievement-blood-miner-kill
+  description: imperial-achievement-blood-miner-kill-desc
+  category: Bosses
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: miner }
+  kills: [ MobDeadMiner ]
+
+- type: imperialAchievement
+  id: ImperialAchievementBubblegumKill
+  name: imperial-achievement-bubblegum-kill
+  description: imperial-achievement-bubblegum-kill-desc
+  category: Bosses
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: bbgum }
+  kills: [ MobLavalandBubblegum ]
+
+- type: imperialAchievement
+  id: ImperialAchievementColossusKill
+  name: imperial-achievement-colossus-kill
+  description: imperial-achievement-colossus-kill-desc
+  category: Bosses
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: colossus }
+  kills: [ MobColossus ]
+
+- type: imperialAchievement
+  id: ImperialAchievementDrakeKill
+  name: imperial-achievement-drake-kill
+  description: imperial-achievement-drake-kill-desc
+  category: Bosses
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: drake }
+  kills: [ MobAshDrake ]
+
+- type: imperialAchievement
+  id: ImperialAchievementHierophantKill
+  name: imperial-achievement-hierophant-kill
+  description: imperial-achievement-hierophant-kill-desc
+  category: Bosses
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: hierophant }
+  kills: [ MobHierophant ]
+
+# Легион делится: награда только за последнего (legion.dm, last_legion).
+- type: imperialAchievement
+  id: ImperialAchievementLegionKill
+  name: imperial-achievement-legion-kill
+  description: imperial-achievement-legion-kill-desc
+  category: Bosses
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: legion }
+  requireLast: true
+  kills: [ MobMegaLegionLavaland, MobLegionMediumLeftLavaland, MobLegionMediumRightLavaland, MobLegionMediumEyeLavaland, MobLegionSmallLavaland ]
+
+# --- Счёт боссов (boss_scores.dm) ---
+
+- type: imperialAchievement
+  id: ImperialAchievementBossScore
+  name: imperial-achievement-boss-score
+  description: imperial-achievement-score-desc
+  category: Scores
+  score: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: baseboss }
+  kills: [ MobAshDrake, MobLavalandBubblegum, MobColossus, MobDeadMiner, MobHierophant ]
+
+- type: imperialAchievement
+  id: ImperialAchievementBloodMinerScore
+  name: imperial-achievement-blood-miner-score
+  description: imperial-achievement-score-desc
+  category: Scores
+  score: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: miner }
+  kills: [ MobDeadMiner ]
+
+- type: imperialAchievement
+  id: ImperialAchievementBubblegumScore
+  name: imperial-achievement-bubblegum-score
+  description: imperial-achievement-score-desc
+  category: Scores
+  score: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: bbgum }
+  kills: [ MobLavalandBubblegum ]
+
+- type: imperialAchievement
+  id: ImperialAchievementColossusScore
+  name: imperial-achievement-colossus-score
+  description: imperial-achievement-score-desc
+  category: Scores
+  score: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: colossus }
+  kills: [ MobColossus ]
+
+- type: imperialAchievement
+  id: ImperialAchievementDrakeScore
+  name: imperial-achievement-drake-score
+  description: imperial-achievement-score-desc
+  category: Scores
+  score: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: drake }
+  kills: [ MobAshDrake ]
+
+- type: imperialAchievement
+  id: ImperialAchievementHierophantScore
+  name: imperial-achievement-hierophant-score
+  description: imperial-achievement-score-desc
+  category: Scores
+  score: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: hierophant }
+  kills: [ MobHierophant ]
+
+- type: imperialAchievement
+  id: ImperialAchievementLegionScore
+  name: imperial-achievement-legion-score
+  description: imperial-achievement-score-desc
+  category: Scores
+  score: true
+  requireLast: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: legion }
+  kills: [ MobMegaLegionLavaland, MobLegionMediumLeftLavaland, MobLegionMediumRightLavaland, MobLegionMediumEyeLavaland, MobLegionSmallLavaland ]
+
+# progress_scores.dm: виды пойманных рыб.
+- type: imperialAchievement
+  id: ImperialAchievementFishScore
+  name: imperial-achievement-fish-score
+  description: imperial-achievement-fish-score-desc
+  category: Scores
+  score: true
+  progress: true
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: fishing_hat }
+
+# --- Навыки (skill_achievements.dm) ---
+
+- type: imperialAchievement
+  id: ImperialAchievementLegendaryFisher
+  name: imperial-achievement-legendary-fisher
+  description: imperial-achievement-legendary-fisher-desc
+  category: Skills
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: fishing_hat }
+
+# --- Разное (misc_achievements.dm) ---
+
+- type: imperialAchievement
+  id: ImperialAchievementMeteorExamine
+  name: imperial-achievement-meteor-examine
+  description: imperial-achievement-meteor-examine-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: meteors }
+
+- type: imperialAchievement
+  id: ImperialAchievementRoundAndFull
+  name: imperial-achievement-round-and-full
+  description: imperial-achievement-round-and-full-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: clownking }
+
+- type: imperialAchievement
+  id: ImperialAchievementBestDriver
+  name: imperial-achievement-best-driver
+  description: imperial-achievement-best-driver-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: clownthanks }
+
+- type: imperialAchievement
+  id: ImperialAchievementSelfOuch
+  name: imperial-achievement-selfouch
+  description: imperial-achievement-selfouch-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: basemisc }
+
+- type: imperialAchievement
+  id: ImperialAchievementSpeedRound
+  name: imperial-achievement-speed-round
+  description: imperial-achievement-speed-round-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: longshift }
+
+- type: imperialAchievement
+  id: ImperialAchievementAshAscension
+  name: imperial-achievement-ash-ascension
+  description: imperial-achievement-ash-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: ashascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementFleshAscension
+  name: imperial-achievement-flesh-ascension
+  description: imperial-achievement-flesh-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: fleshascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementRustAscension
+  name: imperial-achievement-rust-ascension
+  description: imperial-achievement-rust-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: rustascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementVoidAscension
+  name: imperial-achievement-void-ascension
+  description: imperial-achievement-void-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: voidascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementBladeAscension
+  name: imperial-achievement-blade-ascension
+  description: imperial-achievement-blade-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: bladeascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementCosmicAscension
+  name: imperial-achievement-cosmic-ascension
+  description: imperial-achievement-cosmic-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: cosmicascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementLockAscension
+  name: imperial-achievement-lock-ascension
+  description: imperial-achievement-lock-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: lockascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementMoonAscension
+  name: imperial-achievement-moon-ascension
+  description: imperial-achievement-moon-ascension-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: moonascend }
+
+- type: imperialAchievement
+  id: ImperialAchievementArchmage
+  name: imperial-achievement-archmage
+  description: imperial-achievement-archmage-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: archmage }
+
+- type: imperialAchievement
+  id: ImperialAchievementCultShuttleOmfg
+  name: imperial-achievement-cult-shuttle-omfg
+  description: imperial-achievement-cult-shuttle-omfg-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: cult_shuttle_omfg }
+
+- type: imperialAchievement
+  id: ImperialAchievementDesensitized
+  name: imperial-achievement-desensitized
+  description: imperial-achievement-desensitized-desc
+  icon: { sprite: Imperial/Achievements/achievements.rsi, state: desensitized }

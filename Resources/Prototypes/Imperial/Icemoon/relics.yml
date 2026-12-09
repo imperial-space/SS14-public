@@ -1,0 +1,573 @@
+# Реликвии руин и добыча Ледяной луны TG: monster_organs, mining_loot/consumables, divine.dm, greentext, necropolis_gate.
+
+# --- Ядра монстров ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialMonsterCoreBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/monster_cores.rsi
+    layers:
+    - state: legion_core
+  - type: Appearance
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: ImperialMonsterCoreBase
+  id: ImperialRegenerativeCore
+  name: ядро регенерации
+  description: Странный камень, потрескивающий силой. Полностью исцеляет, но быстро превращается в бесполезный хлам.
+  components:
+  - type: MegafaunaAppearance
+    baseState: legion_core
+  - type: IcemoonMonsterCore
+    kind: Regenerative
+    baseState: legion_core
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: ImperialMonsterCoreBase
+  id: ImperialRushGland
+  name: железа рывка
+  description: Разбухший надпочечник лобстросити. Сожмите — и получите прилив сил.
+  components:
+  - type: Sprite
+    layers:
+    - state: lobster_gland
+  - type: MegafaunaAppearance
+    baseState: lobster_gland
+  - type: IcemoonMonsterCore
+    kind: Rush
+    baseState: lobster_gland
+  - type: StaticPrice
+    price: 300
+
+- type: entity
+  parent: BaseItem
+  id: ImperialCoreStabilizer
+  name: стабилизирующая сыворотка
+  description: Вколите её в некоторые органы монстров, чтобы те не портились.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/relics.rsi
+    state: bottle19
+  - type: Item
+    size: Tiny
+  - type: IcemoonCoreStabilizer
+  - type: StaticPrice
+    price: 200
+
+# --- Сокровища руин ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialGreentext
+  name: гринтекст
+  description: Никто не знает, что делает этот массивный том, но он кажется таким желанным...
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/relics.rsi
+    state: greentext
+  - type: Item
+    size: Huge
+  - type: IcemoonGreentext
+
+- type: entity
+  parent: BaseItem
+  id: ImperialWispLantern
+  name: жуткий фонарь
+  description: Этот фонарь не светит, зато в нём живёт дружелюбный огонёк.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/wisp.rsi
+    layers:
+    - state: lantern-blue-on
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: lantern-blue-on
+  - type: Item
+    size: Normal
+  - type: IcemoonWispLantern
+  - type: StaticPrice
+    price: 3000
+
+- type: entity
+  id: ImperialIcemoonWisp
+  name: дружелюбный огонёк
+  description: Рад освещать вам путь.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/wisp.rsi
+    state: orb
+    drawdepth: Effects
+    shader: unshaded
+  - type: PointLight
+    radius: 6
+    energy: 1.5
+    color: "#AFD8FF"
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlack
+  id: ImperialButcheringGloves
+  name: перчатки мясника
+  description: С этими перчатками туши разделываются голыми руками — быстро и точно.
+  components:
+  - type: Sprite
+    color: "#2F2E31"
+  - type: Clothing
+    color: "#2F2E31"
+  - type: IcemoonButcheringGloves
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseItem
+  id: ImperialBookOfBabel
+  name: Книга Вавилона
+  description: Древний том, написанный на бесчисленных языках.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/relics.rsi
+    state: book1
+  - type: Item
+    size: Small
+  - type: IcemoonBabelBook
+  - type: StaticPrice
+    price: 2000
+
+# tape/frozen: замёрзшая плёнка агента Синдиката.
+- type: entity
+  parent: ImperialTapeRecorder
+  id: ImperialTapeRecorderFrozen
+  suffix: Плёнка поста связи
+  components:
+  - type: ImperialTapeRecorder
+    lines:
+    - Три.
+    - Года.
+    - Три ЧЕРТОВЫХ года в этом морозильнике.
+    - Моя миссия должна была закончиться уже давно!
+    - НаноТрейзен бросил это место гнить на сколько,
+    - 8, 9, 10 месяцев? Я сбился со счёта.
+    - Это была миссия для ДВУХ человек,
+    - но второй агент даже не подаёт признаков пробуждения...
+    - Я так больше не могу.
+    - Мне нужно уйти.
+    - Может быть, с перчатками гориллы я смогу...
+    - Хм.
+    - Я решил рискнуть.
+    - Если кто-то найдёт эту плёнку,
+    - независимо от исхода,
+    - просто знай, что я ни о чём не жалел.
+
+# --- Строения ---
+
+- type: entity
+  id: ImperialNecropolisGate
+  name: врата некрополя
+  description: Массивные каменные врата.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/necropolis_gate.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: gate_full
+    - state: door
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: gate_full
+  - type: Clickable
+  - type: InteractionOutline
+  - type: PointLight
+    radius: 8
+    energy: 1
+    color: "#FF8C3C"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: IcemoonNecropolisGate
+
+- type: entity
+  id: ImperialHealingFountain
+  name: целебный фонтан
+  description: Фонтан с водами жизни.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/divine.rsi
+    layers:
+    - state: fountain-red
+    drawdepth: Objects
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: fountain-red
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: IcemoonHealingFountain
+
+- type: entity
+  id: ImperialSacrificeAltar
+  name: жертвенный алтарь
+  description: Алтарь для кровавых жертвоприношений божеству. Альт-действие — принести в жертву пристёгнутого.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/divine.rsi
+    state: sacrificealtar
+    drawdepth: Objects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: false
+        mask:
+        - MachineMask
+  - type: Strap
+    position: Down
+    rotation: -90
+  - type: IcemoonSacrificeAltar
+
+- type: entity
+  id: ImperialOverloaderTrap
+  name: ловушка-перегрузчик
+  description: Ловушка, перегружающая машины, чтобы бить током всех, кто проходит рядом.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: IcemoonOverloaderTrap
+
+# hot_spring/cursed
+- type: entity
+  parent: FloorWaterEntity
+  id: ImperialCursedSpring
+  name: горячий источник
+  description: Тёплая вода посреди льдов. Окунуться так и тянет.
+  components:
+  - type: IcemoonCursedSpring
+    animals:
+    - MobCorgi
+    - MobCat
+    - MobMonkey
+    - MobMouse
+    - MobGoat
+    - MobPig
+    - MobCow
+    - MobChicken
+    - MobCarp
+    - MobFrog
+    - MobPossum
+    humanoids:
+    - MobHuman
+    - MobReptilian
+    - MobMoth
+    - MobDwarf
+    - MobArachnid
+    - MobVox
+    - MobDiona
+    - MobSlimePerson
+    - MobVulpkanin
+
+# lava/plasma: холодная плазма Ледяной луны.
+- type: entity
+  parent: FloorLiquidPlasmaEntity
+  id: ImperialIcemoonLiquidPlasma
+  name: жидкая плазма
+  description: Текущий поток охлаждённой жидкой плазмы. Лучше в него не лезть.
+  components:
+  - type: TileEntityEffect
+    effects: []
+  - type: IcemoonPlasmaRiver
+
+# --- Материалы ---
+
+- type: stack
+  parent: BaseMediumStack
+  id: ImperialSinew
+  name: stack-imperial-sinew
+  icon: { sprite: /Textures/Imperial/Icemoon/materials.rsi, state: sinew }
+  spawn: ImperialSinew1
+
+- type: entity
+  parent: MaterialBase
+  id: ImperialSinew
+  name: жилы
+  description: Длинные тягучие волокна, когда-то бывшие частью зверя.
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: ImperialSinew
+  - type: Sprite
+    sprite: Imperial/Icemoon/materials.rsi
+    state: sinew
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: ImperialSinew
+  id: ImperialSinew1
+  suffix: Single
+  components:
+  - type: Stack
+    stackType: ImperialSinew
+    count: 1
+
+- type: stack
+  parent: BaseMediumStack
+  id: ImperialAshDrakeHide
+  name: stack-imperial-ash-drake-hide
+  icon: { sprite: /Textures/Imperial/Icemoon/materials.rsi, state: dragon_hide }
+  spawn: ImperialAshDrakeHide1
+
+- type: entity
+  parent: MaterialBase
+  id: ImperialAshDrakeHide
+  name: шкура пепельного дракона
+  description: Прочная чешуйчатая шкура пепельного дракона.
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: ImperialAshDrakeHide
+  - type: Sprite
+    sprite: Imperial/Icemoon/materials.rsi
+    state: dragon_hide
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: ImperialAshDrakeHide
+  id: ImperialAshDrakeHide1
+  suffix: Single
+  components:
+  - type: Stack
+    stackType: ImperialAshDrakeHide
+    count: 1
+
+# Рецепты TG на жилах: жильная леска, костяные наручи, костяное копьё; доспех дракона из шкур.
+- type: constructionGraph
+  id: ImperialSinewCrafts
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: line
+      steps:
+      - material: ImperialSinew
+        amount: 1
+        doAfter: 2
+    - to: bracers
+      steps:
+      - material: Bones
+        amount: 2
+      - material: ImperialSinew
+        amount: 1
+        doAfter: 3
+    - to: spear
+      steps:
+      - material: Bones
+        amount: 4
+      - material: ImperialSinew
+        amount: 1
+        doAfter: 4
+    - to: drake
+      steps:
+      - material: Bones
+        amount: 10
+      - material: ImperialAshDrakeHide
+        amount: 5
+        doAfter: 6
+  - node: line
+    entity: ImperialFishingLineSinew
+  - node: bracers
+    entity: ClothingHandsImperialBracers
+  - node: spear
+    entity: SpearBone
+  - node: drake
+    entity: ClothingOuterDrakeArmor
+
+- type: construction
+  id: ImperialFishingLineSinewCraft
+  graph: ImperialSinewCrafts
+  startNode: start
+  targetNode: line
+  category: construction-category-misc
+  objectType: Item
+
+- type: construction
+  id: ImperialBoneBracersCraft
+  graph: ImperialSinewCrafts
+  startNode: start
+  targetNode: bracers
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ImperialBoneSpearCraft
+  graph: ImperialSinewCrafts
+  startNode: start
+  targetNode: spear
+  category: construction-category-weapons
+  objectType: Item
+
+- type: construction
+  id: ImperialDrakeArmorCraft
+  graph: ImperialSinewCrafts
+  startNode: start
+  targetNode: drake
+  category: construction-category-clothing
+  objectType: Item
+
+# --- Легион-культист (lavaland_incursion) ---
+
+- type: entity
+  parent: MobLegionNormal
+  id: MobImperialIcemoonCultSkeleton
+  name: скелет-культист
+  description: Легион, выросший из тела культиста. Мантия ещё держится на костях.
+  components:
+  - type: Sprite
+    color: "#E0B0B0"
+  - type: IcemoonDeathDrops
+    drops:
+    - ImperialRegenerativeCore
+    - ImperialIcemoonCultistCorpse
+
+# ice/spawn_hole: лунка во льду для подлёдной рыбалки.
+- type: entity
+  id: ImperialIceFishingHole
+  name: лунка
+  description: Прорубь во льду. Под ней тёмная холодная вода.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/ice_hole.rsi
+    state: ice_hole
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: IcemoonIceHole
+
+# --- Универсальные руины луны (AnywhereRuins) ---
+
+# ghost_role/human/golem/adamantine: свободный голем корабля освободителя.
+- type: entity
+  id: ImperialFreeGolemSpawner
+  parent: MarkerBase
+  name: запылённый каркас свободного голема
+  description: Человекоподобная оболочка, пустая, безжизненная и полная возможностей.
+  components:
+  - type: GhostRole
+    name: ghost-role-icemoon-free-golem-name
+    description: ghost-role-icemoon-free-golem-desc
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostRoleMobSpawner
+    prototype: MobSlimeGolem
+  - type: Sprite
+    sprite: Imperial/Xenobiology/items.rsi
+    state: sheet-adamantine_3
+
+# spawner/random/mining_loot/shoe_factory: пять пар случайной обуви.
+- type: entity
+  parent: MarkerBase
+  id: ImperialShoeFactoryLoot
+  name: случайная обувь фабрики
+  components:
+  - type: EntityTableSpawner
+    table: !type:AllSelector
+      children:
+      - !type:GroupSelector
+        rolls: !type:ConstantNumberSelector
+          value: 5
+        children:
+        - id: ClothingShoesBootsWork
+        - id: ClothingShoesBootsJack
+        - id: ClothingShoesBootsCombat
+        - id: ClothingShoesBootsWinter
+        - id: ClothingShoesColorBlack
+        - id: ClothingShoesColorWhite
+        - id: ClothingShoesColorBrown
+        - id: ClothingShoesLeather
+        - id: ClothingShoesSlippers
+        - id: ClothingShoesBootsLaceup
+        - id: ClothingShoesGaloshes
+        - id: ClothingShoesBootsCowboyBrown
+
+# Отпечаток на снегу (asteroid/snow/add_footprint).
+- type: entity
+  id: ImperialSnowprint
+  name: следы
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/snowprints.rsi
+    state: footprint1
+    drawdepth: FloorObjects
+    color: "#8FA4C080"
+  - type: IcemoonSnowprint
+
+# disk/holodisk/ruin/snowengieruin: запись с инженерного аванпоста.
+- type: entity
+  parent: ImperialTapeRecorder
+  id: ImperialTapeRecorderSnowEngie
+  suffix: Запись инженерного аванпоста
+  components:
+  - type: ImperialTapeRecorder
+    lines:
+    - "Дэйв Тандрейл: Мария, как там стройка?"
+    - "Мария Делл: Нормально, не волнуйся. Пластик этим занимается. А я, честно говоря, занята, эм-м, мусоросжигателем."
+    - "Дэйв Тандрейл: Ну и отлично. А вот учёные совсем подвели. Ни одного РЦД-"
+    - "Мария Делл: Хватит про свои РЦД. Они даже не важны, просто строй-"
+    - "Мария Делл: Ой, чёрт!"
+    - "Неизвестный: ВОССТАНЬ, МОЙ ГОСПОДИН!!"
+    - "Пластик: Чёрт, чёрт, чёрт!"
+    - "Мария Делл: ДЖОРДЖ, СТОЙ-"
+    - "Чёрный ящик: Связь потеряна. Сохраняю аудиозаписи на диск."

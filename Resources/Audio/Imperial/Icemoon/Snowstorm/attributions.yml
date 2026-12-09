@@ -1,0 +1,4 @@
+- files: ["snow_start.ogg", "snow_end.ogg", "snow1.ogg", "snow2.ogg", "snow3.ogg", "snow4.ogg", "snow5.ogg", "snow6.ogg", "snow7.ogg", "snow8.ogg", "snow9.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Wind at door howling 4.ogg by Bosk1 (freesound.org/s/217186), taken from tgstation sound/ambience/weather/snowstorm"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience/weather/snowstorm"

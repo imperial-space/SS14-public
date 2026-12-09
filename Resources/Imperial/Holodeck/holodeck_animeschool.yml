@@ -1,0 +1,29 @@
+# Сконвертировано из holodeck_animeschool.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["LightPostSmall"]}
+  "b": {t: FloorSteel}
+  "c": {t: FloorSteel, e: ["Chair"]}
+  "d": {t: FloorSteel, e: ["TableWood", "BoxFolderBlue", "Stunbaton"]}
+  "e": {t: FloorSteel, e: ["TableWood", "CrayonWhite"]}
+  "f": {t: FloorSteel, e: ["TableWood", "FoodApple"]}
+  "g": {t: FloorSteel, e: ["Table", "Paper", "Pen", "ImperialClothingUniformCostumeSeifukuTeal"]}
+  "h": {t: FloorSteel, e: ["Table", "Paper", "Pen", "ImperialClothingUniformCostumeSeifuku", "LightPostSmall"]}
+  "i": {t: FloorSteel, e: ["Chair@180"]}
+  "j": {t: FloorSteel, e: ["Table", "Paper", "Pen", "ImperialClothingUniformCostumeSeifuku", "Katana"]}
+  "k": {t: FloorSteel, e: ["Table", "Paper", "Pen", "ImperialClothingUniformCostumeSeifukuTan"]}
+  "l": {t: FloorSteel, e: ["Table", "Paper", "Pen", "ImperialClothingUniformCostumeSeifukuRed"]}
+  "m": {t: FloorSteel, e: ["Table", "Paper", "Pen", "ImperialClothingUniformCostumeSeifuku"]}
+rows:
+- "abbbcbabb"
+- "bbbdefbbb"
+- "bbbbbbbbb"
+- "bgbhbgbgb"
+- "bibibibia"
+- "bjbkblbgb"
+- "aibibibib"
+- "bmblbhbkb"
+- "bibibibib"
+- "bbbbbbbbb"

@@ -1,0 +1,37 @@
+# Сконвертировано из holodeck_card_battle.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorDark, e: ["LightPostSmall"]}
+  "b": {t: FloorDark}
+  "c": {t: FloorDarkMono}
+  "d": {t: Plating, e: ["TableReinforced", "BookRandom"]}
+  "e": {t: Plating}
+  "f": {t: Plating, e: ["TableReinforced", "d6Dice"]}
+  "g": {t: FloorDark, e: ["WindowReinforcedDirectional"]}
+  "h": {t: Plating, e: ["TableReinforced", "WindowReinforcedDirectional", "Table", "Table", "LightPostSmall"]}
+  "i": {t: Plating, e: ["TableReinforced", "WindowReinforcedDirectional", "Table", "Table", "Table"]}
+  "j": {t: Plating, e: ["TableReinforced", "WindowReinforcedDirectional", "Table", "Table"]}
+  "k": {t: FloorDark, e: ["WindowReinforcedDirectional@90"]}
+  "l": {t: FloorGlass}
+  "m": {t: FloorDark, e: ["WindowReinforcedDirectional@-90", "LightPostSmall"]}
+  "n": {t: FloorWhite, e: ["WindowReinforcedDirectional@90"]}
+  "o": {t: FloorWhite, e: ["WindowReinforcedDirectional@-90"]}
+  "p": {t: FloorWhite, e: ["LightPostSmall"]}
+  "q": {t: FloorWhite, e: ["WindowReinforcedDirectional@180"]}
+  "r": {t: Plating, e: ["WindowReinforcedDirectional@180", "Table", "Table", "TableReinforced"]}
+  "s": {t: Plating, e: ["WindowReinforcedDirectional@180", "Table", "Table", "Table", "TableReinforced"]}
+  "t": {t: FloorWhite}
+  "u": {t: Plating, e: ["TableReinforced", "BookRandom", "LightPostSmall"]}
+rows:
+- "abbbbbabb"
+- "bbbcccbbb"
+- "bbbdefbbb"
+- "bgghijggb"
+- "klllllllm"
+- "nlllllllo"
+- "pqqrsrqqt"
+- "tttfeuttt"
+- "tttcccttt"
+- "ttttttttt"

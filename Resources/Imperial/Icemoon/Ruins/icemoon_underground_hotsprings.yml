@@ -1,0 +1,24 @@
+# Сконвертировано из icemoon_underground_hotsprings.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 11
+height: 11
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["WallRock"]}
+  "b": {t: FloorIce}
+  "c": {t: FloorIce, e: ["ImperialFishingToolboxSmall"]}
+  "d": {t: FloorIce, e: ["ChairFolding"]}
+  "e": {t: FloorPlanetDirt, e: ["ImperialCursedSpring", "LightPostSmall"]}
+  "f": {t: FloorPlanetDirt, e: ["ImperialCursedSpring"]}
+  "g": {t: FloorIce, e: ["Paper"]}
+rows:
+- "aaaaaaaaaaa"
+- "aaabbbbbaaa"
+- "aabbcdbbbaa"
+- "abbbeffbbba"
+- "abbfffffbba"
+- "abbfffffgba"
+- "abbffffebba"
+- "abbbfffbbba"
+- "aabbbbbbbaa"
+- "aaabbbbbaaa"
+- "aaaaaaaaaaa"

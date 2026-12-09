@@ -1,0 +1,116 @@
+# Сконвертировано из shoe_factory.dmm (_maps/RandomRuins/AnywhereRuins) (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 23
+height: 19
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: Plating, e: ["WallSolid"]}
+  "ac": {t: Plating, e: ["WallSolidRust"]}
+  "ad": {t: FloorWood, e: ["Table"]}
+  "ae": {t: FloorWood, e: ["Table", "FoodPlate", "Fork", "ComputerBroken@180"]}
+  "af": {t: FloorWood, e: ["Table", "FoodShakerSalt", "FoodShakerPepper", "AlwaysPoweredSmallLight"]}
+  "ag": {t: FloorWood, e: ["PottedPlantRandom"]}
+  "ah": {t: FloorWood, e: ["VendingMachineCola"]}
+  "ai": {t: Plating, e: ["WallSolid", "RandomPosterLegit"]}
+  "aj": {t: FloorWood, e: ["Table", "FoodBoxDonkpocket"]}
+  "ak": {t: FloorWood, e: ["ChairFolding"]}
+  "al": {t: FloorWood, e: ["Chair@180"]}
+  "am": {t: Plating}
+  "an": {t: FloorWood, e: ["DisposalUnit"]}
+  "ao": {t: PlatingDamaged, e: ["Girder"]}
+  "ap": {t: Plating, e: ["SpaceHeaterAnchored", "AlwaysPoweredSmallLight"]}
+  "aq": {t: Plating, e: ["PortableGeneratorPacman", "Wrench", "SheetPlasma"]}
+  "ar": {t: PlatingDamaged, e: ["AirCanister"]}
+  "as": {t: FloorWood, e: ["Table", "KitchenMicrowave"]}
+  "at": {t: FloorWood}
+  "au": {t: FloorWood, e: ["VendingMachineSnack"]}
+  "av": {t: PlatingDamaged}
+  "aw": {t: Plating, e: ["Bucket", "MopItem", "MopBucketFull", "BoxLightMixed"]}
+  "ax": {t: PlatingDamaged, e: ["SmartFridge"]}
+  "ay": {t: PlatingDamaged, e: ["KitchenSpike"]}
+  "az": {t: Plating, e: ["KitchenSpike"]}
+  "aA": {t: Plating, e: ["SmartFridge"]}
+  "aB": {t: FloorSteel, e: ["AirlockGlass"]}
+  "aC": {t: Plating, e: ["AirlockMaint"]}
+  "aD": {t: Plating, e: ["Girder"]}
+  "aE": {t: Plating, e: ["KitchenKnife"]}
+  "aF": {t: FloorSteel}
+  "aG": {t: FloorSteel, e: ["LightTubeBroken", "AlwaysPoweredWallLight"]}
+  "aH": {t: PlatingDamaged, e: ["CrateFreezer"]}
+  "aI": {t: PlatingDamaged, e: ["CrateGenericSteel", "AlwaysPoweredSmallLight"]}
+  "aJ": {t: Plating, e: ["CrateGenericSteel"]}
+  "aK": {t: Plating, e: ["AlwaysPoweredSmallLight@-90", "LightBulbBroken"]}
+  "aL": {t: Plating, e: ["ReinforcedWindow", "Grille", "Barricade", "AlwaysPoweredWallLight"]}
+  "aM": {t: PlatingDamaged, e: ["Chair"]}
+  "aN": {t: Plating, e: ["ReinforcedWindow", "Grille", "Barricade"]}
+  "aO": {t: FloorSteel, e: ["Table", "ToolboxMechanicalFilled", "FlashlightLantern"]}
+  "aP": {t: Plating, e: ["Railing"]}
+  "aQ": {t: Plating, e: ["RailingCorner"]}
+  "aR": {t: Plating, e: ["ReinforcedWindow", "Grille"]}
+  "aS": {t: FloorSteel, e: ["ChairFolding"]}
+  "aT": {t: Plating, e: ["ConveyorBelt"]}
+  "aU": {t: Plating, e: ["ConveyorBelt@-90", "PlasticFlapsOpaque"]}
+  "aV": {t: Plating, e: ["ConveyorBelt", "AlwaysPoweredWallLight"]}
+  "aW": {t: PlatingDamaged, e: ["Railing@-90"]}
+  "aX": {t: Plating, e: ["CrateGenericSteel", "ImperialShoeFactoryLoot"]}
+  "aY": {t: Plating, e: ["Window", "Grille"]}
+  "aZ": {t: Plating, e: ["Grille"]}
+  "a0": {t: Plating, e: ["Window", "Grille", "AlwaysPoweredWallLight"]}
+  "a1": {t: PlatingDamaged, e: ["ClosetSteelBase", "ImperialShoeFactoryLoot"]}
+  "a2": {t: Plating, e: ["WallSolid", "ExtinguisherCabinetFilled"]}
+  "a3": {t: FloorSteel, e: ["AlwaysPoweredWallLight@90"]}
+  "a4": {t: Plating, e: ["ImperialShoeFactoryLoot", "ConveyorBelt"]}
+  "a5": {t: Plating, e: ["TwoWayLever"]}
+  "a6": {t: Plating, e: ["MobMouse"]}
+  "a7": {t: PlatingDamaged, e: ["AlwaysPoweredSmallLight@-90", "MaterialCardboard10", "Rack", "ParcelWrap"]}
+  "a8": {t: PlatingDamaged, e: ["Grille"]}
+  "a9": {t: Plating, e: ["MaterialCardboard10", "Rack", "ParcelWrap"]}
+  "ba": {t: Plating, e: ["ConveyorBelt", "AlwaysPoweredWallLight@180"]}
+  "bb": {t: Plating, e: ["Railing@-90"]}
+  "bc": {t: Plating, e: ["ClosetSteelBase", "ImperialShoeFactoryLoot"]}
+  "bd": {t: Plating, e: ["WallSolidRust", "RandomPosterLegit"]}
+  "be": {t: Plating, e: ["DisposalUnit"]}
+  "bf": {t: PlatingDamaged, e: ["CrateGenericSteel", "ImperialShoeFactoryLoot"]}
+  "bg": {t: FloorSteel, e: ["AirlockExternal", "Barricade"]}
+  "bh": {t: FloorSteel, e: ["AlwaysPoweredSmallLight"]}
+  "bi": {t: FloorSteel, e: ["AirlockExternal", "Paper"]}
+  "bj": {t: FloorSteel, e: ["ShuttersNormal"]}
+  "bk": {t: Plating, e: ["Railing@180"]}
+  "bl": {t: PlatingDamaged, e: ["RailingCorner@-90"]}
+  "bm": {t: FloorSteel, e: ["MobMouse"]}
+  "bn": {t: Plating, e: ["AlwaysPoweredWallLight@180", "LightTubeBroken"]}
+  "bo": {t: PlatingDamaged, e: ["ShuttersNormal"]}
+  "bp": {t: PlatingDamaged, e: ["LightBulbBroken", "AlwaysPoweredSmallLight@180"]}
+  "bq": {t: PlatingDamaged, e: ["AlwaysPoweredSmallLight@-90"]}
+  "br": {t: FloorSteel, e: ["Rack", "ClothingShoesColorBlack"]}
+  "bs": {t: FloorFreezer, e: ["Airlock"]}
+  "bt": {t: Plating, e: ["WallSolid", "SignalButton"]}
+  "bu": {t: PlatingDamaged, e: ["HandLabeler", "HandLabeler"]}
+  "bv": {t: FloorSteel, e: ["ChairOfficeDark"]}
+  "bw": {t: FloorSteel, e: ["Table", "PaperBin10", "Pen", "Paper"]}
+  "bx": {t: Plating, e: ["WallSolid", "NoticeBoard"]}
+  "by": {t: FloorFreezer, e: ["ToiletEmpty@90"]}
+  "bz": {t: FloorFreezer, e: ["SinkWide@-90", "AlwaysPoweredSmallLight@180"]}
+  "bA": {t: FloorSteel, e: ["filingCabinetRandom"]}
+  "bB": {t: FloorSteel, e: ["Table"]}
+  "bC": {t: Plating, e: ["Table", "BoxFolderBase"]}
+rows:
+- "aaaaaaaaaaabababacacababaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaacadaeafagahabacabababaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaiajakalamanaoapaqaracaaabacabacabac"
+- "aaaaaaaaaaabasatatatauabavamawacaaabaxayazaAab"
+- "aaaaaaaaacaoacaBababacacaCacabababaDamamaEavac"
+- "aaaaaaabaiavaFaFavaGaFavaFacaHaIaJamamavamaKac"
+- "aaaaaaaLaMaFaFaFavavaFaFaFaDamamamavamavamamac"
+- "aaaaaaaNaOaFaFabacacabaDacabaDabacaiaPaQamamab"
+- "aaaaaaaRaSaFaFacaTaUaTaDaVaUaTacaTaUaTaWavaXab"
+- "aaaaaaacabaFavaYaTaYaTaZaTabaTa0aTaYaTamama1ab"
+- "aaaaaaaaa2a3amaZa4aYa4aYa4aca4aYa4aYaTa5a6a7ab"
+- "aaaaaaaaabaFaFaYaTaYaTaYaTacaTaYaTa8aTavama9ac"
+- "aaaaaaaaacavaFaDaTacbaaUaTaDaTaUaTabaTbbambcab"
+- "aaaaacabaoaFaFacamababacababacacaDbdbebbambfab"
+- "aaaabgbhbiamaFaFaFaFaFavaFbjamamamavbkblamavab"
+- "aaaabgambiaFavaFbmbnaFaFaFboambpamamamamambqac"
+- "aaaaabababacbrbrbrbdabbsbtacbtacacaba2bubvbwbx"
+- "aaaaaaaaaaabaNaNaNacbybzaiaaaaaaaaaaabbAbBbCac"
+- "aaaaaaaaaaaaaaaaaaacacacabaaaaaaaaaaacacabacab"

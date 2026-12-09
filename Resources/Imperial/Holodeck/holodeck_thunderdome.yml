@@ -1,0 +1,27 @@
+# Сконвертировано из holodeck_thunderdome.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorBasalt, e: ["Table"]}
+  "b": {t: FloorBasalt, e: ["Table", "ClothingHeadHelmetThunderdome", "ClothingOuterArmorBasic", "ClothingUniformJumpsuitColorRed", "EnergySword"]}
+  "c": {t: FloorBasalt}
+  "d": {t: FloorBasalt, e: ["#Basalt8"]}
+  "e": {t: FloorBasalt, e: ["WindowDirectional"]}
+  "f": {t: FloorBasalt, e: ["WindowDirectional@180"]}
+  "g": {t: FloorBasalt, e: ["#Basalt6"]}
+  "h": {t: FloorBasalt, e: ["#Basalt5"]}
+  "i": {t: FloorBasalt, e: ["#Basalt1"]}
+  "j": {t: FloorBasalt, e: ["#Basalt9"]}
+  "k": {t: FloorBasalt, e: ["Table", "ClothingHeadHelmetThunderdome", "ClothingOuterArmorBasic", "ClothingUniformJumpsuitColorGreen", "EnergySword"]}
+rows:
+- "abbbbbbba"
+- "ccccccccc"
+- "cccccccdc"
+- "ccccccccc"
+- "eeeeeeeee"
+- "fffffffff"
+- "gccchcccc"
+- "cccccccic"
+- "cccccccjc"
+- "akkkkkkka"

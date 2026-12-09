@@ -1,0 +1,47 @@
+# Сконвертировано из holodeck_kobayashi.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorGlass, e: ["LightPostSmall"]}
+  "b": {t: FloorGlass}
+  "c": {t: FloorGlass, e: ["WindowReinforcedDirectional"]}
+  "d": {t: FloorGlass, e: ["WindowReinforcedDirectional", "Basketball"]}
+  "e": {t: Plating, e: ["WindowReinforcedDirectional@-90", "ComputerBroken"]}
+  "f": {t: Plating, e: ["SignalButton", "SignalButton", "ComputerBroken"]}
+  "g": {t: Plating, e: ["WindowReinforcedDirectional@90", "ComputerBroken"]}
+  "h": {t: Plating, e: ["TableGlass", "WindowReinforcedDirectional@-90", "WeaponCapacitorRecharger"]}
+  "i": {t: Plating}
+  "j": {t: Plating, e: ["ChairOfficeDark@180"]}
+  "k": {t: Plating, e: ["TableGlass", "WindowReinforcedDirectional@90"]}
+  "l": {t: Plating, e: ["LightPostSmall"]}
+  "m": {t: Plating, e: ["ComputerBroken@90"]}
+  "n": {t: Plating, e: ["ChairOfficeDark@-90"]}
+  "o": {t: Plating, e: ["ChairOfficeDark@90"]}
+  "p": {t: Plating, e: ["ComputerBroken@-90", "LightPostSmall"]}
+  "q": {t: Plating, e: ["WindowReinforcedDirectional", "ComputerBroken@90"]}
+  "r": {t: Plating, e: ["ComfyChair@180"]}
+  "s": {t: Plating, e: ["Table"]}
+  "t": {t: Plating, e: ["ComputerBroken@-90", "WindowReinforcedDirectional"]}
+  "u": {t: Plating, e: ["WindowReinforcedDirectional"]}
+  "v": {t: Plating, e: ["Windoor"]}
+  "w": {t: FloorSteel, e: ["Table", "BoxFolderBlue", "Pen", "WindowReinforcedDirectional@-90"]}
+  "x": {t: FloorSteel, e: ["Table", "BoxFolderBlue", "Pen"]}
+  "y": {t: FloorSteel, e: ["Table", "WindowReinforcedDirectional@90", "BoxFolderBlue", "Pen", "LightPostSmall"]}
+  "z": {t: FloorSteel, e: ["WindowReinforcedDirectional@-90"]}
+  "A": {t: FloorSteel, e: ["Chair@180"]}
+  "B": {t: FloorSteel, e: ["WindowReinforcedDirectional@90"]}
+  "C": {t: FloorSteel, e: ["Rack", "ClothingUniformJumpsuitRecruitNT", "ClothingUniformJumpsuitRecruitNT", "ClothingUniformJumpsuitRecruitNT", "WindowReinforcedDirectional@-90"]}
+  "D": {t: FloorSteel}
+  "E": {t: FloorSteel, e: ["Rack", "ClothingUniformJumpsuitRecruitNT", "ClothingUniformJumpsuitRecruitNT", "WindowReinforcedDirectional@90"]}
+rows:
+- "abbcccabb"
+- "bbdefgdbb"
+- "cchijikcc"
+- "iiiliiiii"
+- "mniiiiiop"
+- "qniirsiot"
+- "liiuuuiii"
+- "iivwxyvii"
+- "iizAAABii"
+- "iiCDDDEii"

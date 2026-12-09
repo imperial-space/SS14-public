@@ -1,0 +1,146 @@
+# Одержимый TG: code/modules/antagonists/obsessed/obsessed.dm и code/datums/brain_damage/creepy_trauma.dm.
+
+- type: antag
+  id: ImperialObsessed
+  name: roles-antag-imperial-obsessed-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-imperial-obsessed-objective
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 1h
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleImperialObsessed
+  name: roles-antag-imperial-obsessed-name
+  components:
+  - type: MindRole
+    antagPrototype: ImperialObsessed
+    roleType: SoloAntagonist
+    sortWeight: 30
+  - type: ImperialObsessedRole
+  - type: RoleBriefing
+    briefing: imperial-obsessed-briefing
+
+# Мидраунд «Obsession»: min_pop 5, одна одержимость на правило.
+# Сам в расписание не попадает: его добавляет ImperialExtraAntagsSystem или админ (addgamerule ImperialObsessed).
+- type: entity
+  parent: BaseGameRule
+  id: ImperialObsessed
+  components:
+  - type: GameRule
+    minPlayers: 5
+    cancelPresetOnTooFewPlayers: false
+    delay:
+      min: 900
+      max: 2700
+  - type: ImperialObsessedRule
+  - type: AntagSelection
+    agentName: roles-antag-imperial-obsessed-name
+    definitions:
+    - prefRoles: [ ImperialObsessed ]
+      min: 1
+      max: 1
+      playerRatio: 1000
+      lateJoinAdditional: false
+      blacklist:
+        components:
+        - AntagImmune
+      mindRoles:
+      - MindRoleImperialObsessed
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseImperialObsessedObjective
+  components:
+  - type: Objective
+    issuer: objective-issuer-imperial-obsessed
+    difficulty: 1
+    unique: true
+  - type: RoleRequirement
+    roles:
+    - ImperialObsessedRole
+
+# objective/assassinate/obsessed: последняя цель, «убейте одержимость».
+- type: entity
+  parent: [BaseImperialObsessedObjective, BaseKillObjective]
+  id: ImperialObsessedKillObjective
+  description: Это последнее, что от вас требуют голоса.
+  components:
+  - type: Objective
+    unique: true
+  - type: TargetObjective
+    title: objective-condition-kill-person-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: ImperialObsessedObjective
+    kind: Kill
+
+# objective/spendtime: 5 или 4 минуты рядом с одержимостью, пока она жива.
+- type: entity
+  parent: BaseImperialObsessedObjective
+  id: ImperialObsessedSpendTimeObjective
+  description: Время идёт, только пока цель у вас на виду.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Devices/wristwatch.rsi
+      state: wristwatch
+  - type: ImperialObsessedObjective
+    kind: SpendTime
+
+# objective/polaroid: снимок живой одержимости при себе.
+- type: entity
+  parent: BaseImperialObsessedObjective
+  id: ImperialObsessedPolaroidObjective
+  description: Подойдёт любая фотография, где цель попала в кадр живой.
+  components:
+  - type: Objective
+    icon:
+      sprite: Imperial/Vending/Extras/camera.rsi
+      state: icon
+  - type: ImperialObsessedObjective
+    kind: Polaroid
+
+# objective/hug: 4–6 объятий.
+- type: entity
+  parent: BaseImperialObsessedObjective
+  id: ImperialObsessedHugObjective
+  description: Объятия надо дарить лично.
+  components:
+  - type: Objective
+    icon:
+      sprite: Effects/hearts.rsi
+      state: hearts
+  - type: ImperialObsessedObjective
+    kind: Hug
+
+# objective/steal/heirloom_thief: семейная реликвия одержимости.
+- type: entity
+  parent: BaseImperialObsessedObjective
+  id: ImperialObsessedHeirloomObjective
+  description: Реликвия должна быть при вас к концу смены.
+  components:
+  - type: Objective
+    icon:
+      sprite: Clothing/Neck/Medals/bronzeheart.rsi
+      state: icon
+  - type: ImperialObsessedObjective
+    kind: Heirloom
+
+# objective/assassinate/jealous: коллега одержимости из того же отдела.
+- type: entity
+  parent: [BaseImperialObsessedObjective, BaseKillObjective]
+  id: ImperialObsessedJealousObjective
+  description: Никто не должен стоять между вами.
+  components:
+  - type: Objective
+    unique: true
+  - type: TargetObjective
+    title: objective-condition-kill-person-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: ImperialObsessedObjective
+    kind: Jealous

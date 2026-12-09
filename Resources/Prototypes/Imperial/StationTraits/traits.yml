@@ -1,0 +1,957 @@
+# Особенности станции TG (code/datums/station_traits BandaStation). Каждая — игровое правило: выбирается в лобби
+# ImperialStationTraitSystem по бюджету своего вида и стартует вместе со сменой. Веса и цены — как в TG,
+# с правками BandaStation (modular_bandastation/balance: веса 0 у части особенностей).
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: ImperialStationTraitBase
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-unnamed
+
+# ═══════════════ Положительные ═══════════════
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitLuckyWinner
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-lucky-winner
+    report: imperial-trait-lucky-winner-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+  - type: ImperialTraitLuckyWinner
+    pizzas:
+    - FoodBoxPizzaFilled
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitGalacticGrant
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-galactic-grant
+    report: imperial-trait-galactic-grant-report
+    traitType: Positive
+    weight: 5
+    showInReport: true
+  - type: ImperialTraitBankGrant
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitPremiumInternals
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-premium-internals
+    report: imperial-trait-premium-internals-report
+    traitType: Positive
+    weight: 5
+    showInReport: true
+  - type: ImperialTraitPremiumBox
+    extra:
+    - Flare
+    - RadioHandheld
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitBountifulBounties
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-bountiful-bounties
+    report: imperial-trait-bountiful-bounties-report
+    traitType: Positive
+    weight: 5
+    cost: 0.5
+    showInReport: true
+  - type: ImperialTraitCargoModifier
+    bountyReward: 1.2
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitGlowsticks
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-glowsticks
+    report: imperial-trait-glowsticks-report
+    traitType: Positive
+    weight: 2
+    showInReport: true
+  - type: ImperialTraitGlowsticks
+    sticks:
+    - GlowstickBase
+    - GlowstickRed
+    - GlowstickBlue
+    - GlowstickYellow
+    - GlowstickPurple
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitStrongSupplyLines
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-strong-supply-lines
+    report: imperial-trait-strong-supply-lines-report
+    traitType: Positive
+    weight: 5
+    showInReport: true
+    blacklist:
+    - ImperialTraitDistantSupplyLines
+  - type: ImperialTraitCargoModifier
+    packPrice: 0.8
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitFilledMaint
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-filled-maint
+    report: imperial-trait-filled-maint-report
+    traitType: Positive
+    weight: 5
+    cost: 0.5
+    showInReport: true
+    canRevert: false
+    blacklist:
+    - ImperialTraitEmptyMaint
+  - type: ImperialTraitMaintLoot
+    multiplier: 1.5
+    spawners: &maintSpawners
+    - MaintenanceFluffSpawner
+    - MaintenanceToolSpawner
+    - MaintenanceWeaponSpawner
+    - MaintenancePlantSpawner
+    - MaintenanceInsulsSpawner
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitQuickShuttle
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-quick-shuttle
+    report: imperial-trait-quick-shuttle-report
+    traitType: Positive
+    weight: 5
+    showInReport: true
+    blacklist:
+    - ImperialTraitSlowShuttle
+  - type: ImperialTraitCargoModifier
+    telepadDelay: 0.5
+
+- type: entity
+  abstract: true
+  parent: ImperialStationTraitBase
+  id: ImperialTraitDeathrattleDepartmentBase
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-unnamed
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: &deathrattles
+    - ImperialTraitDeathrattleService
+    - ImperialTraitDeathrattleCargo
+    - ImperialTraitDeathrattleEngineering
+    - ImperialTraitDeathrattleCommand
+    - ImperialTraitDeathrattleScience
+    - ImperialTraitDeathrattleSecurity
+    - ImperialTraitDeathrattleMedical
+    - ImperialTraitDeathrattleAll
+
+- type: entity
+  parent: ImperialTraitDeathrattleDepartmentBase
+  id: ImperialTraitDeathrattleService
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-service
+    report: imperial-trait-deathrattle-service-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+    departments: [ Civilian ]
+
+- type: entity
+  parent: ImperialTraitDeathrattleDepartmentBase
+  id: ImperialTraitDeathrattleCargo
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-cargo
+    report: imperial-trait-deathrattle-cargo-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+    departments: [ Cargo ]
+
+- type: entity
+  parent: ImperialTraitDeathrattleDepartmentBase
+  id: ImperialTraitDeathrattleEngineering
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-engineering
+    report: imperial-trait-deathrattle-engineering-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+    departments: [ Engineering ]
+
+- type: entity
+  parent: ImperialTraitDeathrattleDepartmentBase
+  id: ImperialTraitDeathrattleCommand
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-command
+    report: imperial-trait-deathrattle-command-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+    departments: [ Command ]
+
+- type: entity
+  parent: ImperialTraitDeathrattleDepartmentBase
+  id: ImperialTraitDeathrattleScience
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-science
+    report: imperial-trait-deathrattle-science-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+    departments: [ Science ]
+
+- type: entity
+  parent: ImperialTraitDeathrattleDepartmentBase
+  id: ImperialTraitDeathrattleSecurity
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-security
+    report: imperial-trait-deathrattle-security-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+    departments: [ Security ]
+
+- type: entity
+  parent: ImperialTraitDeathrattleDepartmentBase
+  id: ImperialTraitDeathrattleMedical
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-medical
+    report: imperial-trait-deathrattle-medical-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+    departments: [ Medical ]
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitDeathrattleAll
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-deathrattle-all
+    report: imperial-trait-deathrattle-all-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+    blacklist: *deathrattles
+  - type: ImperialTraitDeathrattle
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitMedbotMania
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-medbot-mania
+    report: imperial-trait-medbot-mania-report
+    traitType: Positive
+    weight: 5
+    cost: 0.5
+    showInReport: true
+    canRevert: false
+  - type: ImperialTraitMedbotMania
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitMissingWallet
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-missing-wallet
+    report: imperial-trait-missing-wallet-report
+    traitType: Positive
+    weight: 5
+    cost: 0.5
+    showInReport: true
+  - type: ImperialTraitMissingWallet
+
+# ═══════════════ Нейтральные ═══════════════
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitBananiumShipment
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-bananium-shipment
+    report: imperial-trait-bananium-shipment-report
+    traitType: Neutral
+    weight: 5
+    cost: 0.5
+  - type: ImperialTraitSpawnGifts
+    jobs:
+      Clown:
+      - ImperialMaterialBananium5
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitSpiderInfestation
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-spider-infestation
+    report: imperial-trait-spider-infestation-report
+    traitType: Neutral
+    weight: 5
+    canRevert: false
+  - type: ImperialTraitSpiderInfestation
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitIanAdventure
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-ian-adventure
+    report: imperial-trait-ian-adventure-report
+    traitType: Neutral
+    weight: 5
+    cost: 0.5
+  - type: ImperialTraitIanAdventure
+    dogs:
+    - MobCorgiIan
+    - MobCorgiIanPup
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitBirthday
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-birthday
+    report: imperial-trait-birthday-report
+    traitType: Neutral
+    weight: 2
+    showInReport: true
+  - type: ImperialTraitBirthday
+    hats:
+      ClothingHeadHatPartyRed: 3
+      ClothingHeadHatPartyBlue: 3
+      ClothingHeadHatPartyGreen: 3
+      ClothingHeadHatPartyYellow: 3
+      ClothingHeadHatCake: 1
+    toys:
+      BalloonNT: 2
+      BalloonSyn: 2
+      CrayonBox: 2
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitWallets
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-wallets
+    report: imperial-trait-wallets-report
+    traitType: Neutral
+    weight: 5
+    cost: 0.3
+    showInReport: true
+  - type: ImperialTraitWallets
+    trinkets:
+    - Lighter
+    - Dice
+    - ImperialPlayingCardDeck
+    - FoodSnackChocolate
+    - CigPackGreen
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitLinkedClosets
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-linked-closets
+    report: imperial-trait-linked-closets-report
+    traitType: Neutral
+    weight: 1
+    showInReport: true
+  - type: ImperialTraitLinkedClosets
+
+# В BandaStation вес 0: выпадает только по команде.
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitColoredAssistants
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-colored-assistants
+    report: imperial-trait-colored-assistants-report
+    traitType: Neutral
+    weight: 0
+    cost: 0.3
+    showInReport: true
+    blacklist:
+    - ImperialTraitAssistantGimmicks
+  - type: ImperialTraitAssistants
+    solid: &allColors
+    - { suit: ClothingUniformJumpsuitColorGrey, skirt: ClothingUniformJumpskirtColorGrey }
+    - { suit: ClothingUniformJumpsuitColorBlack, skirt: ClothingUniformJumpskirtColorBlack }
+    - { suit: ClothingUniformJumpsuitColorBlue, skirt: ClothingUniformJumpskirtColorBlue }
+    - { suit: ClothingUniformJumpsuitColorGreen, skirt: ClothingUniformJumpskirtColorGreen }
+    - { suit: ClothingUniformJumpsuitColorOrange, skirt: ClothingUniformJumpskirtColorOrange }
+    - { suit: ClothingUniformJumpsuitColorPink, skirt: ClothingUniformJumpskirtColorPink }
+    - { suit: ClothingUniformJumpsuitColorRed, skirt: ClothingUniformJumpskirtColorRed }
+    - { suit: ClothingUniformJumpsuitColorWhite, skirt: ClothingUniformJumpskirtColorWhite }
+    - { suit: ClothingUniformJumpsuitColorYellow, skirt: ClothingUniformJumpskirtColorYellow }
+    - { suit: ClothingUniformJumpsuitColorDarkBlue, skirt: ClothingUniformJumpskirtColorDarkBlue }
+    - { suit: ClothingUniformJumpsuitColorTeal, skirt: ClothingUniformJumpskirtColorTeal }
+    - { suit: ClothingUniformJumpsuitColorPurple, skirt: ClothingUniformJumpskirtColorPurple }
+    - { suit: ClothingUniformJumpsuitColorDarkGreen, skirt: ClothingUniformJumpskirtColorDarkGreen }
+    - { suit: ClothingUniformJumpsuitColorLightBrown, skirt: ClothingUniformJumpskirtColorLightBrown }
+    - { suit: ClothingUniformJumpsuitColorBrown, skirt: ClothingUniformJumpskirtColorBrown }
+    schemes:
+    # random: каждому свой цвет.
+    - suits: *allColors
+    # christmas, mcdonalds, halloween, ikea, mud, warm, cold.
+    - suits:
+      - { suit: ClothingUniformJumpsuitColorGreen, skirt: ClothingUniformJumpskirtColorGreen }
+      - { suit: ClothingUniformJumpsuitColorRed, skirt: ClothingUniformJumpskirtColorRed }
+    - suits:
+      - { suit: ClothingUniformJumpsuitColorYellow, skirt: ClothingUniformJumpskirtColorYellow }
+      - { suit: ClothingUniformJumpsuitColorRed, skirt: ClothingUniformJumpskirtColorRed }
+    - suits:
+      - { suit: ClothingUniformJumpsuitColorOrange, skirt: ClothingUniformJumpskirtColorOrange }
+      - { suit: ClothingUniformJumpsuitColorBlack, skirt: ClothingUniformJumpskirtColorBlack }
+    - suits:
+      - { suit: ClothingUniformJumpsuitColorYellow, skirt: ClothingUniformJumpskirtColorYellow }
+      - { suit: ClothingUniformJumpsuitColorBlue, skirt: ClothingUniformJumpskirtColorBlue }
+    - suits:
+      - { suit: ClothingUniformJumpsuitColorBrown, skirt: ClothingUniformJumpskirtColorBrown }
+      - { suit: ClothingUniformJumpsuitColorLightBrown, skirt: ClothingUniformJumpskirtColorLightBrown }
+    - suits:
+      - { suit: ClothingUniformJumpsuitColorRed, skirt: ClothingUniformJumpskirtColorRed }
+      - { suit: ClothingUniformJumpsuitColorPink, skirt: ClothingUniformJumpskirtColorPink }
+      - { suit: ClothingUniformJumpsuitColorOrange, skirt: ClothingUniformJumpskirtColorOrange }
+      - { suit: ClothingUniformJumpsuitColorYellow, skirt: ClothingUniformJumpskirtColorYellow }
+    - suits:
+      - { suit: ClothingUniformJumpsuitColorBlue, skirt: ClothingUniformJumpskirtColorBlue }
+      - { suit: ClothingUniformJumpsuitColorDarkBlue, skirt: ClothingUniformJumpskirtColorDarkBlue }
+      - { suit: ClothingUniformJumpsuitColorDarkGreen, skirt: ClothingUniformJumpskirtColorDarkGreen }
+      - { suit: ClothingUniformJumpsuitColorGreen, skirt: ClothingUniformJumpskirtColorGreen }
+      - { suit: ClothingUniformJumpsuitColorPurple, skirt: ClothingUniformJumpskirtColorPurple }
+      - { suit: ClothingUniformJumpsuitColorTeal, skirt: ClothingUniformJumpskirtColorTeal }
+    # solid: один случайный цвет на всех.
+    - suits: []
+
+# ═══════════════ Отрицательные ═══════════════
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitDistantSupplyLines
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-distant-supply-lines
+    report: imperial-trait-distant-supply-lines-report
+    traitType: Negative
+    weight: 3
+    showInReport: true
+    blacklist:
+    - ImperialTraitStrongSupplyLines
+  - type: ImperialTraitCargoModifier
+    packPrice: 1.2
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitMailBlocked
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-mail-blocked
+    report: imperial-trait-mail-blocked-report
+    traitType: Negative
+    weight: 2
+    showInReport: true
+  - type: ImperialTraitMailStrike
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitLateArrivals
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-late-arrivals
+    report: imperial-trait-late-arrivals-report
+    traitType: Negative
+    weight: 2
+    showInReport: true
+    blacklist:
+    - ImperialTraitRandomSpawns
+    - ImperialTraitHangover
+  - type: ImperialTraitArrival
+    mode: LateArrivals
+
+# В BandaStation вес 0: выпадает только по команде.
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitRandomSpawns
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-random-spawns
+    report: imperial-trait-random-spawns-report
+    traitType: Negative
+    weight: 0
+    showInReport: true
+    blacklist:
+    - ImperialTraitLateArrivals
+    - ImperialTraitHangover
+  - type: ImperialTraitArrival
+    mode: RandomPods
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitHangover
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-hangover
+    report: imperial-trait-hangover-report
+    traitType: Negative
+    weight: 2
+    showInReport: true
+    blacklist:
+    - ImperialTraitLateArrivals
+    - ImperialTraitRandomSpawns
+  - type: ImperialTraitArrival
+    mode: Hangover
+    hats:
+    - ClothingHeadHatSombrero
+    - ClothingHeadHatFedoraBrown
+    - ClothingHeadHatUshanka
+    - ClothingHeadHatCardborg
+    - ClothingHeadHatPirate
+    - ClothingHeadHatCone
+    vomit: PuddleVomit
+    bottle: DrinkBottleBeer
+    hangoverMarkers:
+    - Bed
+    - VendingMachineBooze
+    - SpawnPointBartender
+    hangoverMood: normal_hangover
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitBlackout
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-blackout
+    report: imperial-trait-blackout-report
+    traitType: Negative
+    weight: 3
+    showInReport: true
+  - type: ImperialTraitBlackout
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitEmptyMaint
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-empty-maint
+    report: imperial-trait-empty-maint-report
+    traitType: Negative
+    weight: 5
+    cost: 0.5
+    showInReport: true
+    canRevert: false
+    blacklist:
+    - ImperialTraitFilledMaint
+  - type: ImperialTraitMaintLoot
+    multiplier: 0.5
+    spawners: *maintSpawners
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitSlowShuttle
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-slow-shuttle
+    report: imperial-trait-slow-shuttle-report
+    traitType: Negative
+    weight: 5
+    showInReport: true
+    blacklist:
+    - ImperialTraitQuickShuttle
+  - type: ImperialTraitCargoModifier
+    telepadDelay: 1.5
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitRevengeOfPunPun
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-revenge-of-pun-pun
+    traitType: Negative
+    weight: 2
+    cost: 0.5
+    canRevert: false
+  - type: ImperialTraitPunPun
+    weapons:
+      ChairFolding: 20
+      BaseBallBat: 10
+      DrinkBottleBeer: 20
+      DrinkBottleRum: 5
+      Shiv: 10
+      KitchenKnife: 10
+      WeaponPistolViper: 1
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitIonStorms
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-ion-storms
+    report: imperial-trait-ion-storms-report
+    traitType: Negative
+    weight: 3
+    showInReport: true
+  - type: ImperialTraitEventWeight
+    events:
+    - event: IonStorm
+      weight: 2
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitDustStorms
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-dust-storms
+    report: imperial-trait-dust-storms-report
+    traitType: Negative
+    weight: 2
+    cost: 0.5
+    showInReport: true
+  - type: ImperialTraitEventWeight
+    events:
+    - event: SpaceDustMinor
+      weight: 2
+      maxOccurrences: 3
+    - event: SpaceDustMajor
+      weight: 2
+      maxOccurrences: 3
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitRevolutionaryTrashing
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-revolutionary-trashing
+    report: imperial-trait-revolutionary-trashing-report
+    traitType: Negative
+    weight: 2
+    showInReport: true
+  - type: ImperialTraitRevolutionaryTrashing
+    graffiti:
+    - amyjon
+    - antilizard
+    - body
+    - cyka
+    - danger
+    - electricdanger
+    - face
+    - guy
+    - matt
+    - peace
+    - prolizard
+    - radiation
+    - revolution
+    - shotgun
+    - skull
+    - splatter
+    - star
+    - stickman
+    - toilet
+    - toolbox
+    - uboa
+
+# ═══════════════ Вторая партия ═══════════════
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitAssistantGimmicks
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-assistant-gimmicks
+    report: imperial-trait-assistant-gimmicks-report
+    traitType: Positive
+    weight: 3
+    showInReport: true
+    blacklist:
+    - ImperialTraitColoredAssistants
+  - type: ImperialTraitAssistants
+    gimmicks:
+      ImperialGimmickBee: 2
+      ImperialGimmickChicken: 2
+      ImperialGimmickCardborg: 2
+      ImperialGimmickSkater: 6
+      ImperialGimmickRollerskater: 6
+      ImperialGimmickFisher: 3
+      ImperialGimmickPatient: 3
+      ImperialGimmickMopper: 5
+      ImperialGimmickBroomer: 5
+      ImperialGimmickHallMonitor: 2
+      ImperialGimmickMonkey: 1
+      ImperialGimmickFlesh: 1
+      ImperialGimmickLightbringer: 3
+      ImperialGimmickHandyman: 6
+      ImperialGimmickMagician: 2
+      ImperialGimmickFirefighter: 3
+      ImperialGimmickGardener: 3
+      ImperialGimmickArtist: 3
+      ImperialGimmickBear: 6
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitLuxuryEscapePods
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-luxury-escape-pods
+    report: imperial-trait-luxury-escape-pods-report
+    traitType: Positive
+    weight: 5
+    showInReport: true
+    blacklist:
+    - ImperialTraitCrampedEscapePods
+  - type: ImperialTraitEscapePods
+    extras:
+    - FoodBoxDonut
+    - DrinkChampagneBottleFull
+    - MedkitFilled
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitGlitchedPdas
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-glitched-pdas
+    report: imperial-trait-glitched-pdas-report
+    traitType: Neutral
+    weight: 5
+    cost: 0.3
+    showInReport: true
+  - type: ImperialTraitGlitchedPdas
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitUniqueAi
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-unique-ai
+    report: imperial-trait-unique-ai-report
+    traitType: Neutral
+    weight: 15
+    showInReport: true
+    requiresAi: true
+  - type: ImperialTraitUniqueAi
+    lawsets:
+    - Crewsimov
+    - Corporate
+    - NTDefault
+    - CommandmentsLawset
+    - PaladinLawset
+    - LiveLetLiveLaws
+    - EfficiencyLawset
+    - RobocopLawset
+    - PainterLawset
+    - ImperialTgLawsetAsimovPP
+    - ImperialTgLawsetHippocratic
+    - ImperialTgLawsetHulkamania
+    - ImperialTgLawsetPeacekeeper
+    - ImperialTgLawsetReporter
+    - ImperialTgLawsetThinkermov
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitBackgroundChecks
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-background-checks
+    report: imperial-trait-background-checks-report
+    traitType: Neutral
+    weight: 1
+    showInReport: true
+    canRevert: false
+  - type: ImperialTraitBackgroundChecks
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitCarpInfestation
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-carp-infestation
+    report: imperial-trait-carp-infestation-report
+    traitType: Negative
+    weight: 5
+    showInReport: true
+  - type: ImperialTraitScheduledEvent
+    event: ImperialCarpMigration
+    firstMin: 300
+    firstMax: 900
+    intervalMin: 600
+    intervalMax: 1500
+    max: 12
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitRadStorms
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-rad-storms
+    report: imperial-trait-rad-storms-report
+    traitType: Negative
+    weight: 2
+    showInReport: true
+  - type: ImperialTraitScheduledEvent
+    event: ImperialRadiationStorm
+    firstMin: 1200
+    firstMax: 2400
+    intervalMin: 1200
+    intervalMax: 2400
+    max: 3
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitBotLanguages
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-bot-languages
+    report: imperial-trait-bot-languages-report-generic
+    traitType: Negative
+    weight: 4
+    cost: 0.5
+    showInReport: true
+  - type: ImperialTraitLanguageGlitch
+    bots: true
+    languages: &uncommonLanguages [ Uncommon, Draconic, Moffic, Calcic, Sylvan, Slime, Canilunzt ]
+    sources: [ imperial-trait-glitch-source-ion, imperial-trait-glitch-source-syndicate, imperial-trait-glitch-source-malfunction, imperial-trait-glitch-source-ai, imperial-trait-glitch-source-intern, imperial-trait-glitch-source-budget ]
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitMachineLanguages
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-machine-languages
+    report: imperial-trait-machine-languages-report-generic
+    traitType: Negative
+    weight: 2
+    showInReport: true
+  - type: ImperialTraitLanguageGlitch
+    bots: false
+    languages: *uncommonLanguages
+    sources: [ imperial-trait-glitch-source-ion, imperial-trait-glitch-source-malfunction, imperial-trait-glitch-source-update, imperial-trait-glitch-source-surge, imperial-trait-glitch-source-virus, imperial-trait-glitch-source-uprising, imperial-trait-glitch-source-clown ]
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitCrampedEscapePods
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-cramped-escape-pods
+    report: imperial-trait-cramped-escape-pods-report
+    traitType: Negative
+    weight: 5
+    showInReport: true
+    blacklist:
+    - ImperialTraitLuxuryEscapePods
+  - type: ImperialTraitEscapePods
+    seatShare: 0.5
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitSpikedDrinks
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-spiked-drinks
+    report: imperial-trait-spiked-drinks-report
+    traitType: Negative
+    weight: 3
+    cost: 0.5
+    showInReport: true
+  - type: ImperialTraitSpikedDrinks
+    machines:
+    - VendingMachineCola
+    - VendingMachineColaBlack
+    - VendingMachineColaRed
+    - VendingMachineSpaceUp
+    - VendingMachineSoda
+    - VendingMachineStarkist
+    - VendingMachineShamblersJuice
+    - VendingMachinePwrGame
+    - VendingMachineDrGibb
+    - VendingMachineSovietSoda
+    booze:
+      Vodka: 5
+      Beer: 5
+      Whiskey: 5
+      Gin: 5
+      Rum: 5
+      Absinthe: 3
+      Hooch: 3
+      Moonshine: 3
+      BeepskySmash: 1
+      GargleBlaster: 1
+      Neurotoxin: 1
+
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitStructuralWeakness
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-structural-weakness
+    report: imperial-trait-structural-weakness-report
+    traitType: Negative
+    weight: 5
+    showInReport: true
+  - type: ImperialTraitWeakpoints
+
+# В BandaStation вес 0: выпадает только по команде.
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitGmmSpotlight
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-gmm-spotlight
+    report: imperial-trait-gmm-spotlight-report
+    traitType: Neutral
+    weight: 0
+    cost: 0.5
+    showInReport: true
+  - type: ImperialTraitGmmSpotlight
+
+# random_event_weight_modifier/wise_cows: событие мудрой коровы ×3 по весу, +10 к пределу.
+- type: entity
+  parent: ImperialStationTraitBase
+  id: ImperialTraitWiseCows
+  components:
+  - type: ImperialStationTrait
+    name: imperial-trait-wise-cows
+    report: imperial-trait-wise-cows-report
+    traitType: Positive
+    weight: 1
+    showInReport: true
+  - type: ImperialTraitScheduledEvent
+    event: ImperialWisdomCowEvent
+    firstMin: 300
+    firstMax: 1200
+    intervalMin: 300
+    intervalMax: 900
+    max: 11

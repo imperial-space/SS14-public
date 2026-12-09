@@ -1,0 +1,4 @@
+- files: ["aurora_haze.png", "aurora_far.png", "aurora_near.png", "aurora_haze_25.png", "aurora_far_25.png", "aurora_near_25.png", "aurora_haze_50.png", "aurora_far_50.png", "aurora_near_50.png", "aurora_haze_75.png", "aurora_far_75.png", "aurora_near_75.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Procedurally generated for Imperial Space (aurora_caelus event)"
+  source: "https://github.com/imperial-space/SS14-public"

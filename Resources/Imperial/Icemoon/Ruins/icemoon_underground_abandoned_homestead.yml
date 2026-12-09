@@ -1,0 +1,67 @@
+# Сконвертировано из icemoon_underground_abandoned_homestead.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 13
+height: 21
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["LightPostSmall"]}
+  "b": {t: FloorSteel}
+  "c": {t: FloorSnow, e: ["ImperialIcemoonLiquidPlasma"]}
+  "d": {t: FloorIce}
+  "e": {t: FloorIce, e: ["Bonfire"]}
+  "f": {t: Plating, e: ["WallWood"]}
+  "g": {t: FloorWood, e: ["Barricade"]}
+  "h": {t: FloorWoodLarge, e: ["Table", "Lantern"]}
+  "i": {t: FloorWoodLarge, e: ["Bed", "BedsheetSpawner"]}
+  "j": {t: FloorWoodLarge, e: ["ClosetSteelBase", "ImperialBearTrap", "ImperialBearTrap"]}
+  "k": {t: FloorIce, e: ["Railing"]}
+  "l": {t: FloorWoodLarge, e: ["Bed"]}
+  "m": {t: FloorWoodLarge}
+  "n": {t: FloorCave, e: ["ToiletEmpty@-90"]}
+  "o": {t: FloorIce, e: ["MaterialWoodPlank", "MaterialWoodPlank", "MaterialWoodPlank", "HydroponicsToolHatchet"]}
+  "p": {t: FloorSteel, e: ["AlwaysPoweredWallLight@-90"]}
+  "q": {t: FloorWoodLarge, e: ["WoodDoor", "MousetrapArmed"]}
+  "r": {t: FloorWoodLarge, e: ["WoodDoor"]}
+  "s": {t: FloorIce, e: ["MaterialWoodPlank", "MaterialWoodPlank"]}
+  "t": {t: FloorCave, e: ["TableWood", "Bible", "Flare"]}
+  "u": {t: FloorCave, e: ["Fireplace"]}
+  "v": {t: FloorCave}
+  "w": {t: FloorWoodLarge, e: ["MobImperialIcemoonPolarBear"]}
+  "x": {t: FloorWoodLarge, e: ["TableBrass", "SinkWide", "FoodPlate"]}
+  "y": {t: FloorCave, e: ["BookshelfFilled"]}
+  "z": {t: FloorCave, e: ["ChairWood@90"]}
+  "A": {t: FloorWoodLarge, e: ["TableWood", "Flare", "FoodSoupStew"]}
+  "B": {t: FloorWoodLarge, e: ["ChairWood@-90"]}
+  "C": {t: FloorWoodLarge, e: ["TableBrass", "SurvivalKnife", "DrinkMug"]}
+  "D": {t: FloorIce, e: ["Railing@180", "Bucket"]}
+  "E": {t: FloorWoodLarge, e: ["ClosetSteelBase", "FoodPotato", "FoodPotato", "FoodPotato", "FoodPotato"]}
+  "F": {t: FloorIce, e: ["Railing@90"]}
+  "G": {t: FloorCave, e: ["WoodDoor"]}
+  "H": {t: PlatingSnow, e: ["Railing@-90", "HydroponicsTrayEmpty"]}
+  "I": {t: PlatingSnow}
+  "J": {t: FloorIce, e: ["HydroponicsTrayEmpty"]}
+  "K": {t: PlatingSnow, e: ["HydroponicsTrayEmpty"]}
+  "L": {t: FloorIce, e: ["Railing@-90", "HydroponicsTrayEmpty"]}
+  "M": {t: PlatingSnow, e: ["Railing", "HydroponicsTrayEmpty"]}
+  "N": {t: FloorIce, e: ["Railing", "HydroponicsTrayEmpty"]}
+rows:
+- "abbbbbabbbbba"
+- "bbbcbbbbbbbbb"
+- "bbbbcbbbbbbbb"
+- "bbbbccbbbbbbb"
+- "bbbdccccdbbbb"
+- "bbbddcccdedbb"
+- "bbfgfffcddddb"
+- "bbfhijfgffkdb"
+- "bbflmmfcnfoda"
+- "pfffqffrffsdb"
+- "bftuvmwmxgsdb"
+- "bfyvzABmCfDdb"
+- "bgyvvmmmEfdFb"
+- "pffGGfgfffdFb"
+- "bHIdddIddddFa"
+- "bHdIdJJIJKddb"
+- "bLIddJJdJJdbb"
+- "bMddkMNdJNdbb"
+- "bddddddddabbb"
+- "abddddddbbbbb"
+- "bbbbbabbbbbbb"

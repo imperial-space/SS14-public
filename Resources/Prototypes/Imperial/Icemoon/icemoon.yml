@@ -1,0 +1,691 @@
+# Ледяная луна TG: datums/mapgen/Cavegens/IcemoonCaves.dm.
+# Слои проверяются с конца: тайлы — последний подходящий, сущности — последний подходящий.
+
+# Поверхность (icemoon/surface): снег с проплешинами льда, ели, снежные скалы, реки жидкой плазмы.
+- type: biomeTemplate
+  id: ImperialIcemoonSurface
+  layers:
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorSnow
+    divisions: 2
+    threshold: -0.50
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 1
+    decals:
+    - grasssnowa1
+    - grasssnowa2
+    - grasssnowa3
+    - grasssnowb1
+    - grasssnowb2
+    - grasssnowb3
+    - grasssnowc1
+    - grasssnowc2
+    - grasssnowc3
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorSnow
+    divisions: 1
+    threshold: 0.2
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 1
+      fractalType: None
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+    decals:
+    - bushsnowa1
+    - bushsnowa2
+    - bushsnowa3
+    - bushsnowb3
+    - bushsnowb2
+  # weighted_flora_spawn_list поверхности: ели и ледяной перец.
+  - !type:BiomeEntityLayer
+    threshold: 0.55
+    noise:
+      seed: 4
+      noiseType: OpenSimplex2
+      fractalType: FBm
+      frequency: 2
+    allowedTiles:
+    - FloorSnow
+    entities:
+    - FloraTreeSnow
+    - ImperialIcemoonChillyFlora
+  # weighted_closed_turf_types: снежные скалы с рудой.
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorSnow
+    - FloorIce
+    threshold: -0.30
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.05
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 5
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+    entities:
+    - WallRockSnow
+  # /turf/open/misc/ice/icemoon: 1 к 19 снегу.
+  - !type:BiomeTileLayer
+    tile: FloorIce
+    threshold: -0.9
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.03
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 5
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+  # Реки жидкой плазмы (/turf/open/lava/plasma/ice_moon).
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorSnow
+    - FloorIce
+    threshold: 0.95
+    noise:
+      seed: 3
+      noiseType: OpenSimplex2
+      frequency: 0.003
+      lacunarity: 1.50
+      fractalType: Ridged
+      octaves: 1
+    entities:
+    - ImperialIcemoonLiquidPlasma
+  - !type:BiomeDummyLayer
+    id: Loot
+  - !type:BiomeTileLayer
+    threshold: -1.0
+    tile: FloorSnow
+    noise:
+      seed: 0
+      frequency: 0.02
+      fractalType: None
+
+# Подземелье (icemoon/underground): снежные пещеры в скале, мало света.
+- type: biomeTemplate
+  id: ImperialIcemoonUnderground
+  layers:
+  # weighted_flora_spawn_list подземелья: перец, ледяные камни, ели.
+  - !type:BiomeEntityLayer
+    threshold: 0.85
+    noise:
+      seed: 1
+      noiseType: OpenSimplex2
+      frequency: 1
+    allowedTiles:
+    - FloorSnow
+    entities:
+    - ImperialIcemoonChillyFlora
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRockPile
+    - FloraTreeSnow
+  # Пещеры: всё, кроме извилистых ходов, — скала.
+  - !type:BiomeEntityLayer
+    threshold: -0.45
+    invert: true
+    noise:
+      seed: 0
+      noiseType: Perlin
+      fractalType: Ridged
+      octaves: 1
+      frequency: 0.08
+      gain: 0.5
+    allowedTiles:
+    - FloorSnow
+    - FloorIce
+    entities:
+    - WallRockSnow
+  - !type:BiomeTileLayer
+    tile: FloorIce
+    threshold: 0.6
+    noise:
+      seed: 5
+      noiseType: OpenSimplex2
+      frequency: 0.05
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorSnow
+    threshold: 0.97
+    noise:
+      seed: 6
+      noiseType: OpenSimplex2
+      frequency: 0.004
+      fractalType: Ridged
+      octaves: 1
+    entities:
+    - ImperialIcemoonLiquidPlasma
+  - !type:BiomeDummyLayer
+    id: Loot
+  - !type:BiomeTileLayer
+    threshold: -1.0
+    tile: FloorSnow
+
+# surface/forested — черта станции «лес».
+- type: biomeTemplate
+  id: ImperialIcemoonSurfaceForested
+  layers:
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorSnow
+    divisions: 2
+    threshold: -0.50
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 1
+    decals:
+    - grasssnowa1
+    - grasssnowa2
+    - grasssnowa3
+    - grasssnowb1
+    - grasssnowb2
+    - grasssnowb3
+    - grasssnowc1
+    - grasssnowc2
+    - grasssnowc3
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorSnow
+    divisions: 1
+    threshold: 0.2
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 1
+      fractalType: None
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+    decals:
+    - bushsnowa1
+    - bushsnowa2
+    - bushsnowa3
+    - bushsnowb3
+    - bushsnowb2
+  # surface/forested: flora_spawn_chance 80, ели, сухие деревья, пни, цветы.
+  - !type:BiomeEntityLayer
+    threshold: 0.2
+    noise:
+      seed: 4
+      noiseType: OpenSimplex2
+      fractalType: FBm
+      frequency: 2
+    allowedTiles:
+    - FloorSnow
+    entities:
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - FloraTreeSnow
+    - ImperialIcemoonDeadTree
+    - FloraTreeStumpConifer
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonFlowerBush
+    - ImperialIcemoonChillyFlora
+  # weighted_closed_turf_types: снежные скалы с рудой.
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorSnow
+    - FloorIce
+    threshold: 0.10
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.05
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 5
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+    entities:
+    - WallRockSnow
+  # /turf/open/misc/ice/icemoon: 1 к 19 снегу.
+  - !type:BiomeTileLayer
+    tile: FloorIce
+    threshold: -0.9
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.03
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 5
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+  # Реки жидкой плазмы (/turf/open/lava/plasma/ice_moon).
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorSnow
+    - FloorIce
+    threshold: 0.95
+    noise:
+      seed: 3
+      noiseType: OpenSimplex2
+      frequency: 0.003
+      lacunarity: 1.50
+      fractalType: Ridged
+      octaves: 1
+    entities:
+    - ImperialIcemoonLiquidPlasma
+  - !type:BiomeDummyLayer
+    id: Loot
+  - !type:BiomeTileLayer
+    threshold: -1.0
+    tile: FloorSnow
+    noise:
+      seed: 0
+      frequency: 0.02
+      fractalType: None
+
+
+# icemoon/deep — нижние пещеры.
+- type: biomeTemplate
+  id: ImperialIcemoonDeep
+  layers:
+  # icemoon/deep: ледяные глыбы и груды, изредка перец.
+  - !type:BiomeEntityLayer
+    threshold: 0.85
+    noise:
+      seed: 1
+      noiseType: OpenSimplex2
+      frequency: 1
+    allowedTiles:
+    - FloorSnow
+    entities:
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRock
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonIcyRockPile
+    - ImperialIcemoonChillyFlora
+  # Пещеры: всё, кроме извилистых ходов, — скала.
+  - !type:BiomeEntityLayer
+    threshold: -0.45
+    invert: true
+    noise:
+      seed: 0
+      noiseType: Perlin
+      fractalType: Ridged
+      octaves: 1
+      frequency: 0.08
+      gain: 0.5
+    allowedTiles:
+    - FloorSnow
+    - FloorIce
+    entities:
+    - WallRockSnow
+  - !type:BiomeTileLayer
+    tile: FloorIce
+    threshold: 0.6
+    noise:
+      seed: 5
+      noiseType: OpenSimplex2
+      frequency: 0.05
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorSnow
+    threshold: 0.97
+    noise:
+      seed: 6
+      noiseType: OpenSimplex2
+      frequency: 0.004
+      fractalType: Ridged
+      octaves: 1
+    entities:
+    - ImperialIcemoonLiquidPlasma
+  - !type:BiomeDummyLayer
+    id: Loot
+  - !type:BiomeTileLayer
+    threshold: -1.0
+    tile: FloorSnow
+
+
+- type: entity
+  id: ImperialIcemoonPlanetRule
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: IcemoonPlanetRule
+    shuttleMap: /Imperial/Lavaland/shutte.yml
+    outpostMap: /Imperial/Lavaland/recycling-outpost.yml
+    ladders: 10
+    landingRadius: 30
+    borderRadius: 200
+    minStructureDistance: 30
+    maxStructureDistance: 180
+    surfaceOreLayers:
+    - OreIron
+    - OreQuartz
+    - OreCoal
+    - OreSalt
+    - OreGold
+    - OreSilver
+    - OrePlasma
+    - OreUranium
+    - ImperialIcemoonGibtonite
+    - OreArtifactFragment
+    undergroundOreLayers:
+    - OreIron
+    - OreQuartz
+    - OreCoal
+    - OreGold
+    - OreSilver
+    - OrePlasma
+    - OreUranium
+    - OreDiamond
+    - OreArtifactFragment
+    - ImperialIcemoonGibtonite
+    deepOreLayers:
+    - OreIron
+    - OreQuartz
+    - OreCoal
+    - OreGold
+    - OreSilver
+    - OrePlasma
+    - OreUranium
+    - OreDiamond
+    - OreArtifactFragment
+    - ImperialIcemoonGibtonite
+    # surface: в TG без зверей (только у лесного пресета), рудные жилы малые.
+    surfaceMobLayers:
+    - ImperialIcemoonDeer
+    - ImperialIcemoonRaptors
+    - ImperialGeysersLavaland
+    - ImperialIcemoonOreVents
+    forestedMobLayers:
+    - ImperialIcemoonDeerForest
+    - ImperialIcemoonTrees
+    - ImperialIcemoonRaptors
+    - ImperialGeysersLavaland
+    - ImperialIcemoonOreVents
+    # icemoon: верхние пещеры.
+    undergroundMobLayers:
+    - ImperialIcemoonWolves
+    - ImperialIcemoonPolarBears
+    - ImperialIcemoonLobstrosities
+    - ImperialIcemoonGoldgrubs
+    - ImperialIcemoonSnowLegions
+    - ImperialIcemoonCaves
+    - ImperialIcemoonBearCaves
+    - ImperialIcemoonRaptors
+    - ImperialGeysersLavaland
+    - ImperialIcemoonOreVentsLower
+    # icemoon/deep: нижние пещеры.
+    deepMobLayers:
+    - ImperialIcemoonIceDemons
+    - ImperialIcemoonIceWhelps
+    - ImperialIcemoonSnowLegions
+    - ImperialIcemoonPortals
+    - ImperialIcemoonWhelpPortals
+    - ImperialIcemoonLegionPortals
+    - ImperialIcemoonRaptorsDeep
+    - ImperialGeysersLavaland
+    - ImperialIcemoonOreVentsLower
+    - ImperialIcemoonBossVents
+    surfaceRuins: []
+    undergroundRuins: []
+    surfaceMegafauna: []
+    # Морозный шахтёр живёт в руине mining_site, вендиго — в своей пещере; случайная мегафауна глубин — колосс.
+    undergroundMegafauna: []
+    deepMegafauna:
+    - MobColossus
+    - MobImperialClockworkDefender
+    surfaceLayoutCount: 6
+    undergroundLayoutCount: 6
+    deepLayoutCount: 6
+    requiredDeepLayouts:
+    - /Imperial/Icemoon/Ruins/icemoon_underground_wendigo_cave.yml
+    # always_place + always_spawn_with PLACE_BELOW.
+    pairedSurfaceLayouts:
+    - /Imperial/Icemoon/Ruins/icemoon_surface_mining_site.yml
+    pairedUndergroundLayouts:
+    - /Imperial/Icemoon/Ruins/icemoon_underground_mining_site.yml
+    surfaceLayouts:
+    - /Imperial/Icemoon/Ruins/icemoon_surface_asteroid.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_bughabitat.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_engioutpost.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_gas.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_gloves.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_lodge.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_lust.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_phonebooth.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_pizza.yml
+    - /Imperial/Icemoon/Ruins/icemoon_surface_smoking_room.yml
+    - /Imperial/Icemoon/Ruins/icemoon_any_fountain_hall.yml
+    - /Imperial/Icemoon/Ruins/icemoon_any_shoe_factory.yml
+    undergroundLayouts:
+    - /Imperial/Icemoon/Ruins/icemoon_underground_abandoned_homestead.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_abandoned_plasma_facility.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_abandoned_village.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_bathhouse.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_comms_agent.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_frozen_comms.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_hermit.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_hotsprings.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_lavaland.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_library.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_mailroom.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_outpost31.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_puzzle.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_syndidome.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_syndielab.yml
+    - /Imperial/Icemoon/Ruins/icemoon_underground_wrath.yml
+    - /Imperial/Icemoon/Ruins/icemoon_any_golem_ship.yml
+
+
+# --- Рудные жилы Icebox (ore_vent/random/icebox, /lower, ore_vent/boss/icebox) ---
+
+- type: entity
+  id: ImperialIcemoonOreVent
+  parent: ImperialOreVent
+  suffix: Icemoon
+  components:
+  - type: Sprite
+    color: "#C8E8FF"
+  - type: LavalandOreVent
+    fixedSize: Small
+    defendingMobs:
+    - MobImperialIcemoonLobstrosity
+    - MobImperialIcemoonSnowLegion
+    - MobImperialIcemoonWolf
+    - MobImperialIcemoonPolarBear
+
+- type: entity
+  id: ImperialIcemoonOreVentLower
+  parent: ImperialOreVent
+  suffix: Icemoon, Lower
+  components:
+  - type: Sprite
+    color: "#C8E8FF"
+  - type: LavalandOreVent
+    sizeWeights:
+      Small: 3
+      Medium: 5
+      Large: 7
+    defendingMobs:
+    - MobImperialIcemoonIceWhelp
+    - MobImperialIcemoonLobstrosity
+    - MobImperialIcemoonSnowLegion
+    - MobImperialIcemoonIceDemon
+    - MobImperialIcemoonWolf
+    - MobImperialIcemoonPolarBear
+
+- type: entity
+  id: ImperialIcemoonOreVentBoss
+  parent: ImperialOreVentBoss
+  suffix: Boss, Icemoon
+  components:
+  - type: Sprite
+    color: "#C8E8FF"
+  - type: LavalandOreVent
+    fixedSize: Large
+    minerals:
+      SteelOre1: 1
+      SpaceQuartz1: 1
+      PlasmaOre1: 1
+      SilverOre1: 1
+      GoldOre1: 1
+      DiamondOre1: 0.1
+      UraniumOre1: 1
+      Coal1: 1
+    bosses:
+    - MobImperialFrostMiner
+    - MobImperialWendigo
+    - MobColossus
+
+- type: entity
+  id: ImperialIcemoonOreVentBossSpawner
+  parent: ImperialOreVentBossSpawner
+  suffix: Icemoon
+  components:
+  - type: RandomSpawner
+    chance: 0.5
+    prototypes:
+    - ImperialIcemoonOreVentBoss
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonOreVents
+  prototype: ImperialIcemoonOreVent
+  maxCount: 4
+  minGroupSize: 1
+  maxGroupSize: 1
+  radius: 24
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonOreVentsLower
+  prototype: ImperialIcemoonOreVentLower
+  maxCount: 4
+  minGroupSize: 1
+  maxGroupSize: 1
+  radius: 24
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonBossVents
+  prototype: ImperialIcemoonOreVentBossSpawner
+  maxCount: 1
+  minGroupSize: 1
+  maxGroupSize: 1
+  radius: 32
+
+# mineral/gibtonite/ice/icemoon: гибтонит в снежной скале.
+- type: entity
+  id: ImperialIcemoonRockGibtonite
+  parent: RockGibtonite
+  suffix: Icemoon
+  name: снежная скала с гибтонитом
+  description: Обледеневшая скала с прожилками нестабильного гибтонита. Осторожно при добыче!
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: Imperial/lava/mining/magma/smoothrocks.rsi
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_snow
+      map: ["base"]
+    - state: rock_Gibtonite_inactive
+      visible: true
+      map: ["gib"]
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_snow
+
+- type: biomeMarkerLayer
+  id: ImperialIcemoonGibtonite
+  entityMask:
+    WallRockSnow: ImperialIcemoonRockGibtonite
+  maxCount: 15
+  minGroupSize: 1
+  maxGroupSize: 1
+  radius: 8
+
+# AMBIENCE_ICEMOON: мелодии и звуки Ледяной луны рядом со снегом и льдом.
+- type: soundCollection
+  id: ImperialIcemoonAmbience
+  files:
+  - /Audio/Imperial/Icemoon/Ambience/ambiicetheme.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicemelody1.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicemelody2.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicemelody3.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicemelody4.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicesting1.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicesting2.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicesting3.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicesting4.ogg
+  - /Audio/Imperial/Icemoon/Ambience/ambiicesting5.ogg
+
+- type: rules
+  id: ImperialNearIcemoonSurface
+  rules:
+    - !type:NearbyTilesPercentRule
+      ignoreAnchored: true
+      percent: 0.3
+      tiles:
+        - FloorSnow
+        - FloorIce
+      range: 3
+
+- type: ambientMusic
+  id: ImperialIcemoon
+  sound:
+    params:
+      volume: -12
+    collection: ImperialIcemoonAmbience
+  rules: ImperialNearIcemoonSurface
+  priority: 3

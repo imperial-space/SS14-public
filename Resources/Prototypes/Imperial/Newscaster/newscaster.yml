@@ -1,0 +1,207 @@
+# Газета TG: настенный терминал новостей (/obj/machinery/newscaster), газета (/obj/item/newspaper) и стройка.
+
+- type: entity
+  parent: BaseWallmountMachine
+  id: ImperialNewscaster
+  name: newscaster
+  description: A standard Nanotrasen-licensed newsfeed handler for use in commercial space stations. All the news you absolutely have no use for, in one place!
+  components:
+  - type: Sprite
+    sprite: Imperial/Newscaster/newscaster.rsi
+    noRot: true
+    layers:
+    - state: off
+    - state: normal
+      map: [ "screen" ]
+      shader: unshaded
+    - state: alert
+      map: [ "alert" ]
+      shader: unshaded
+      visible: false
+    - state: crack1
+      map: [ "cracks" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ImperialNewscasterVisuals.Screen:
+        screen:
+          Off: { visible: false }
+          Normal: { visible: true, state: normal }
+          Wanted: { visible: true, state: wanted }
+      enum.ImperialNewscasterVisuals.Alert:
+        alert:
+          True: { visible: true }
+          False: { visible: false }
+      enum.ImperialNewscasterVisuals.Cracks:
+        cracks:
+          0: { visible: false }
+          1: { visible: true, state: crack1 }
+          2: { visible: true, state: crack2 }
+          3: { visible: true, state: crack3 }
+  - type: PointLight
+    radius: 1.5
+    energy: 0.7
+    color: "#34D352"
+  - type: ImperialNewscaster
+  - type: Speech
+    speechVerb: Robotic
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUI
+    key: enum.ImperialNewscasterUiKey.Key
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.ImperialNewscasterUiKey.Key:
+        type: ImperialNewscasterBoundUserInterface
+  - type: Construction
+    graph: ImperialNewscaster
+    node: newscaster
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+          ShardGlass:
+            min: 2
+            max: 2
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseWallmount
+  id: ImperialNewscasterFrame
+  name: newscaster frame
+  description: Used to build newscasters, just secure to the wall.
+  components:
+  - type: Sprite
+    sprite: Imperial/Newscaster/newscaster.rsi
+    state: frame
+    noRot: true
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Construction
+    graph: ImperialNewscaster
+    node: frame
+
+- type: constructionGraph
+  id: ImperialNewscaster
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: frame
+      steps:
+      - material: Steel
+        amount: 5
+        doAfter: 2
+  - node: frame
+    entity: ImperialNewscasterFrame
+    edges:
+    - to: newscaster
+      steps:
+      - material: Cable
+        amount: 2
+        doAfter: 1
+      - material: Glass
+        amount: 2
+        doAfter: 1
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: SheetSteel1
+        amount: 5
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 2
+  - node: newscaster
+    entity: ImperialNewscaster
+    edges:
+    - to: frame
+      completed:
+      - !type:GivePrototype
+        prototype: CableApcStack1
+        amount: 2
+      - !type:GivePrototype
+        prototype: SheetGlass1
+        amount: 2
+      steps:
+      - tool: Anchoring
+        doAfter: 6
+
+- type: construction
+  id: ImperialNewscaster
+  graph: ImperialNewscaster
+  startNode: start
+  targetNode: newscaster
+  category: construction-category-structures
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+# /obj/item/newspaper «Грифон».
+- type: entity
+  parent: BaseItem
+  id: ImperialNewspaper
+  name: newspaper
+  description: An issue of The Griffon, the newspaper circulating aboard Nanotrasen Space Stations.
+  components:
+  - type: Sprite
+    sprite: Imperial/Newscaster/newspaper.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: Imperial/Newscaster/newspaper.rsi
+  - type: ImperialNewspaper
+  - type: ActivatableUI
+    key: enum.ImperialNewscasterUiKey.Newspaper
+    inHandsOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.ImperialNewscasterUiKey.Newspaper:
+        type: ImperialNewspaperBoundUserInterface
+  - type: Flammable
+    fireSpread: true
+    canResistFire: false
+    damage:
+      types:
+        Heat: 1
+  - type: FireVisuals
+    sprite: Effects/fire.rsi
+    normalState: fire
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ash:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: soundCollection
+  id: ImperialPageTurn
+  files:
+  - /Audio/Imperial/Newscaster/pageturn1.ogg
+  - /Audio/Imperial/Newscaster/pageturn2.ogg
+  - /Audio/Imperial/Newscaster/pageturn3.ogg

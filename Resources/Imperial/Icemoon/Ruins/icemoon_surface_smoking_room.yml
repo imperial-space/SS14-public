@@ -1,0 +1,50 @@
+# Сконвертировано из icemoon_surface_smoking_room.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 17
+height: 15
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["WallRock"]}
+  "b": {t: FloorIce}
+  "c": {t: Plating, e: ["WallWood"]}
+  "d": {t: FloorWood, e: ["ChairWood", "MaterialWoodPlank1"]}
+  "e": {t: FloorWood, e: ["Bonfire"]}
+  "f": {t: FloorCave}
+  "g": {t: FloorCave, e: ["Fireplace"]}
+  "h": {t: FloorWood, e: ["Rack", "Candle", "Bucket"]}
+  "i": {t: FloorWood, e: ["FoodPacketChipsTrash", "Lighter"]}
+  "j": {t: FloorWood, e: ["CarpetBlack"]}
+  "k": {t: FloorWood, e: ["MaterialWoodPlank1"]}
+  "l": {t: FloorWood}
+  "m": {t: FloorWood, e: ["CarpetBlue", "AlwaysPoweredWallLight"]}
+  "n": {t: FloorWood, e: ["CarpetBlue"]}
+  "o": {t: FloorWood, e: ["Bucket", "CarpetBlue"]}
+  "p": {t: FloorWood, e: ["WoodDoor", "Barricade"]}
+  "q": {t: FloorWood, e: ["Barricade", "WoodDoor", "HospitalCurtainsOpen", "CarpetBlue"]}
+  "r": {t: FloorWood, e: ["MaterialWoodPlank1", "MaterialWoodPlank1"]}
+  "s": {t: FloorWood, e: ["TableWood", "Flare"]}
+  "t": {t: FloorWood, e: ["ChairWood"]}
+  "u": {t: FloorWood, e: ["ComfyChair@180", "CarpetBlue"]}
+  "v": {t: FloorWood, e: ["TableFancyBlack", "CigarCase", "Lighter", "CarpetBlue"]}
+  "w": {t: FloorWood, e: ["ChairFolding@-90", "CarpetBlue"]}
+  "x": {t: FloorWood, e: ["CableApcStack1", "MachineFrame", "PowerCellSmall"]}
+  "y": {t: FloorWood, e: ["Bed"]}
+  "z": {t: FloorWood, e: ["BeachBall"]}
+  "A": {t: FloorWood, e: ["ShardGlass"]}
+  "B": {t: FloorWood, e: ["ReinforcedWindow", "Grille"]}
+  "C": {t: FloorIce, e: ["HydroponicsTrayEmpty"]}
+rows:
+- "aaabaaabbaaabaabb"
+- "aabaaaaaaaaaaaaab"
+- "abbabbbbaaaaaaaaa"
+- "bbbcccccccccaaaaa"
+- "bbbcdefgfhiccccca"
+- "bbbcjklllllcmnoca"
+- "bbbpjjjjjjjqnnnca"
+- "bbbcjlrstllcuvwca"
+- "bbbcxyllzAcccccca"
+- "aabccBcccBcbbbaaa"
+- "aabbbCCCbbbbbbbaa"
+- "aaabbbbbbbbbbbbbb"
+- "aaaaabbbbbbbaabba"
+- "aaaaaaaaaaaaaabbb"
+- "aaaaaaaaabbbbbbbb"

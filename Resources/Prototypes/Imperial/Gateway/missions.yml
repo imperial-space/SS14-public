@@ -1,0 +1,54 @@
+# Гейтвей-миссии TG (_maps/RandomZLevels). Раскладки сконвертированы из .dmm (Resources/Imperial/Gateway/Missions).
+
+# Врата на стороне миссии: ванильные врата + задержка открытия (gateway_delay).
+- type: entity
+  parent: Gateway
+  id: ImperialGatewayMissionGate
+  name: врата
+  suffix: гейтвей-миссия
+  components:
+  - type: ImperialGatewayMissionGate
+
+- type: imperialGatewayMission
+  id: Academy
+  name: Академия магов
+  layout: /Imperial/Gateway/Missions/Academy.yml
+
+- type: imperialGatewayMission
+  id: SnowCabin
+  name: Снежная хижина
+  layout: /Imperial/Gateway/Missions/SnowCabin.yml
+  temperature: 250
+  ambientLight: "#3a4a60"
+
+- type: imperialGatewayMission
+  id: TheBeach
+  name: Пляж
+  layout: /Imperial/Gateway/Missions/TheBeach.yml
+  temperature: 303
+  ambientLight: "#8a8070"
+
+- type: imperialGatewayMission
+  id: Heretic
+  name: Лаборатория ереси
+  layout: /Imperial/Gateway/Missions/heretic.yml
+
+- type: imperialGatewayMission
+  id: MoonOutpost19
+  name: Лунный аванпост 19
+  layout: /Imperial/Gateway/Missions/moonoutpost19.yml
+
+- type: imperialGatewayMission
+  id: Museum
+  name: Музей
+  layout: /Imperial/Gateway/Missions/museum.yml
+
+- type: imperialGatewayMission
+  id: Research
+  name: Исследовательский комплекс
+  layout: /Imperial/Gateway/Missions/research.yml
+
+- type: imperialGatewayMission
+  id: UndergroundOutpost45
+  name: Подземный аванпост 45
+  layout: /Imperial/Gateway/Missions/undergroundoutpost45.yml

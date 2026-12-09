@@ -4,6 +4,7 @@ using Content.Shared.CombatMode;
 using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
+using Content.Shared.Imperial.Blob.Components;
 using Content.Shared.Imperial.XxRaay.Components;
 using Content.Shared.Imperial.XxRaay.Events;
 using Content.Shared.Imperial.XxRaay.Types;
@@ -11,6 +12,9 @@ using Content.Shared.Maps;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
+using Content.Shared.NPC.Prototypes;
+using Content.Shared.NPC.Systems;
+using Robust.Shared.Prototypes;
 using Content.Shared.Physics;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
@@ -35,6 +39,9 @@ public sealed class SharedEntityTileMovementSystem : VirtualController
     [Dependency] private readonly SharedDoorSystem _doorSystem = default!;
     [Dependency] private readonly SharedCombatModeSystem _combatModeSystem = default!;
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
+
+    private static readonly ProtoId<NpcFactionPrototype> BlobFaction = "Blob";
 
     private EntityQuery<ActiveVentCrawlingComponent> _ventCrawlingQuery;
 
@@ -378,6 +385,9 @@ public sealed class SharedEntityTileMovementSystem : VirtualController
         if (!TryComp<PhysicsComponent>(otherEntity, out var otherPhysics) || !otherPhysics.CanCollide)
             return null;
 
+        if (ShouldIgnoreBlobStructureCollision(uid, otherEntity))
+            return null;
+
         var hasCollision = (physics.CollisionMask & otherPhysics.CollisionLayer) != 0 ||
                           (otherPhysics.CollisionMask & physics.CollisionLayer) != 0;
         if (!hasCollision)
@@ -398,6 +408,18 @@ public sealed class SharedEntityTileMovementSystem : VirtualController
             return new CanMoveResult(false, true);
 
         return new CanMoveResult(false, false, false);
+    }
+
+    private bool ShouldIgnoreBlobStructureCollision(EntityUid mover, EntityUid otherEntity)
+    {
+        if (!HasComp<BlobStructureComponent>(otherEntity))
+            return false;
+
+        // PASSBLOB: миньоны и оверманд проходят сквозь любые структуры блоба.
+        if (HasComp<BlobMobComponent>(mover) || HasComp<BlobOvermindComponent>(mover))
+            return true;
+
+        return _npcFaction.IsMember(mover, BlobFaction);
     }
 
     private Vector2 GetDirectionFromButtons(MoveButtons buttons)
@@ -431,8 +453,8 @@ public sealed class SharedEntityTileMovementSystem : VirtualController
     private Vector2i GetTileDirection(Vector2 wishDir)
     {
         return new Vector2i(
-            (int) MathF.Sign(wishDir.X),
-            (int) MathF.Sign(wishDir.Y));
+            (int)MathF.Sign(wishDir.X),
+            (int)MathF.Sign(wishDir.Y));
     }
 
     private void StopMovement(EntityUid uid, InputMoverComponent mover)

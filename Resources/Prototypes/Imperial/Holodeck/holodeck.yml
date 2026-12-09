@@ -1,0 +1,243 @@
+# Голодек TG: консоль, угол комнаты 9×10, эффекты программ и сами программы (шаблоны _maps/templates/holodeck_*.dmm).
+
+- type: entity
+  parent: BaseComputer
+  id: ImperialHolodeckConsole
+  name: holodeck control console
+  description: A computer used to control a nearby holodeck.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: holocontrol
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ImperialHolodeckConsole
+  - type: Speech
+    speechVerb: Robotic
+  - type: ActivatableUI
+    key: enum.ImperialHolodeckUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ImperialHolodeckUiKey.Key:
+        type: ImperialHolodeckBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 3000
+
+# Левый нижний угол комнаты голодека (area/station/holodeck/rec_center): консоль находит ближайший в 25 клетках.
+- type: entity
+  parent: MarkerBase
+  id: ImperialHolodeckOrigin
+  name: holodeck origin
+  suffix: bottom-left, 9x10
+  components:
+  - type: ImperialHolodeckOrigin
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Structures/Machines/computers.rsi
+      state: holocontrol
+      scale: 0.6, 0.6
+
+- type: entity
+  id: ImperialHoloBurnmix
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ImperialHoloGas
+
+- type: entity
+  id: ImperialHoloSparks
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ImperialHoloSparks
+
+- type: imperialHolodeckProgram
+  id: holodeck_offline
+  name: imperial-holodeck-program-offline
+  layout: /Imperial/Holodeck/holodeck_offline.yml
+  order: 1
+
+- type: imperialHolodeckProgram
+  id: holodeck_emptycourt
+  name: imperial-holodeck-program-emptycourt
+  layout: /Imperial/Holodeck/holodeck_emptycourt.yml
+  order: 2
+
+- type: imperialHolodeckProgram
+  id: holodeck_dodgeball
+  name: imperial-holodeck-program-dodgeball
+  layout: /Imperial/Holodeck/holodeck_dodgeball.yml
+  order: 3
+
+- type: imperialHolodeckProgram
+  id: holodeck_basketball
+  name: imperial-holodeck-program-basketball
+  layout: /Imperial/Holodeck/holodeck_basketball.yml
+  order: 4
+
+- type: imperialHolodeckProgram
+  id: holodeck_thunderdome
+  name: imperial-holodeck-program-thunderdome
+  layout: /Imperial/Holodeck/holodeck_thunderdome.yml
+  order: 5
+
+- type: imperialHolodeckProgram
+  id: holodeck_beach
+  name: imperial-holodeck-program-beach
+  layout: /Imperial/Holodeck/holodeck_beach.yml
+  order: 6
+
+- type: imperialHolodeckProgram
+  id: holodeck_lounge
+  name: imperial-holodeck-program-lounge
+  layout: /Imperial/Holodeck/holodeck_lounge.yml
+  order: 7
+
+- type: imperialHolodeckProgram
+  id: holodeck_petpark
+  name: imperial-holodeck-program-petpark
+  layout: /Imperial/Holodeck/holodeck_petpark.yml
+  order: 8
+
+- type: imperialHolodeckProgram
+  id: holodeck_firingrange
+  name: imperial-holodeck-program-firingrange
+  layout: /Imperial/Holodeck/holodeck_firingrange.yml
+  order: 9
+
+- type: imperialHolodeckProgram
+  id: holodeck_animeschool
+  name: imperial-holodeck-program-animeschool
+  layout: /Imperial/Holodeck/holodeck_animeschool.yml
+  order: 10
+
+- type: imperialHolodeckProgram
+  id: holodeck_chapelcourt
+  name: imperial-holodeck-program-chapelcourt
+  layout: /Imperial/Holodeck/holodeck_chapelcourt.yml
+  order: 11
+
+- type: imperialHolodeckProgram
+  id: holodeck_spacechess
+  name: imperial-holodeck-program-spacechess
+  layout: /Imperial/Holodeck/holodeck_spacechess.yml
+  order: 12
+
+- type: imperialHolodeckProgram
+  id: holodeck_spacecheckers
+  name: imperial-holodeck-program-spacecheckers
+  layout: /Imperial/Holodeck/holodeck_spacecheckers.yml
+  order: 13
+
+- type: imperialHolodeckProgram
+  id: holodeck_kobayashi
+  name: imperial-holodeck-program-kobayashi
+  layout: /Imperial/Holodeck/holodeck_kobayashi.yml
+  order: 14
+
+- type: imperialHolodeckProgram
+  id: holodeck_winterwonderland
+  name: imperial-holodeck-program-winterwonderland
+  layout: /Imperial/Holodeck/holodeck_winterwonderland.yml
+  order: 15
+
+- type: imperialHolodeckProgram
+  id: holodeck_photobooth
+  name: imperial-holodeck-program-photobooth
+  layout: /Imperial/Holodeck/holodeck_photobooth.yml
+  order: 16
+
+- type: imperialHolodeckProgram
+  id: holodeck_skatepark
+  name: imperial-holodeck-program-skatepark
+  layout: /Imperial/Holodeck/holodeck_skatepark.yml
+  order: 17
+
+- type: imperialHolodeckProgram
+  id: holodeck_microwave
+  name: imperial-holodeck-program-microwave
+  layout: /Imperial/Holodeck/holodeck_microwave.yml
+  order: 18
+
+- type: imperialHolodeckProgram
+  id: holodeck_baseball
+  name: imperial-holodeck-program-baseball
+  layout: /Imperial/Holodeck/holodeck_baseball.yml
+  order: 19
+
+- type: imperialHolodeckProgram
+  id: holodeck_card_battle
+  name: imperial-holodeck-program-card_battle
+  layout: /Imperial/Holodeck/holodeck_card_battle.yml
+  order: 20
+
+- type: imperialHolodeckProgram
+  id: holodeck_fitness
+  name: imperial-holodeck-program-fitness
+  layout: /Imperial/Holodeck/holodeck_fitness.yml
+  order: 21
+
+- type: imperialHolodeckProgram
+  id: holodeck_medicalsim
+  name: imperial-holodeck-program-medicalsim
+  layout: /Imperial/Holodeck/holodeck_medicalsim.yml
+  order: 22
+  restricted: true
+
+- type: imperialHolodeckProgram
+  id: holodeck_thunderdome1218
+  name: imperial-holodeck-program-thunderdome1218
+  layout: /Imperial/Holodeck/holodeck_thunderdome1218.yml
+  order: 23
+  restricted: true
+
+- type: imperialHolodeckProgram
+  id: holodeck_burntest
+  name: imperial-holodeck-program-burntest
+  layout: /Imperial/Holodeck/holodeck_burntest.yml
+  order: 24
+  restricted: true
+
+- type: imperialHolodeckProgram
+  id: holodeck_wildlifesim
+  name: imperial-holodeck-program-wildlifesim
+  layout: /Imperial/Holodeck/holodeck_wildlifesim.yml
+  order: 25
+  restricted: true
+
+- type: imperialHolodeckProgram
+  id: holodeck_holdoutbunker
+  name: imperial-holodeck-program-holdoutbunker
+  layout: /Imperial/Holodeck/holodeck_holdoutbunker.yml
+  order: 26
+  restricted: true
+
+- type: imperialHolodeckProgram
+  id: holodeck_anthophillia
+  name: imperial-holodeck-program-anthophillia
+  layout: /Imperial/Holodeck/holodeck_anthophillia.yml
+  order: 27
+  restricted: true
+
+- type: imperialHolodeckProgram
+  id: holodeck_refuelingstation
+  name: imperial-holodeck-program-refuelingstation
+  layout: /Imperial/Holodeck/holodeck_refuelingstation.yml
+  order: 28
+  restricted: true
+
+- type: imperialHolodeckProgram
+  id: holodeck_prison
+  name: imperial-holodeck-program-prison
+  layout: /Imperial/Holodeck/holodeck_prison.yml
+  order: 29
+  restricted: true
+

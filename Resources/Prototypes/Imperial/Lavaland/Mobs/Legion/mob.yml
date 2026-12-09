@@ -1,0 +1,337 @@
+# ── Легион (SS13 megafauna/legion) ──────────────────────────────────────────
+
+- type: entity
+  abstract: true
+  id: ImperialMegaLegionBase
+  parent: ImperialMegafaunaBase
+  description: One of many.
+  components:
+  - type: ImperialGps
+    tagLoc: imperial-gps-signal-echoing
+  # retreat_distance = 5, minimum_distance = 5.
+  - type: HTN
+    rootTask:
+      task: ImperialMegafaunaKeepDistanceCompound
+    blackboard:
+      KeepDistanceRange: !type:Single
+        5
+      VisionRadius: !type:Single
+        13
+      AggroVisionRadius: !type:Single
+        18
+      NavSmash: !type:Bool
+        true
+  # move_to_delay = 3.
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.33
+    baseSprintSpeed: 3.33
+  - type: NoRotateOnMove
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    attackRate: 0.5
+    range: 1.5
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Imperial/boss/sound_misc_demon_attack1.ogg
+    damage:
+      types:
+        Piercing: 25
+  # del_on_death
+  - type: MegafaunaVanishOnDeath
+
+- type: entity
+  id: MobMegaLegionLavaland
+  suffix: Lavaland
+  name: Legion
+  parent: ImperialMegaLegionBase
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/lava/boss/megafauna/megafauna96.rsi
+    offset: 0,0.5
+    noRot: false
+    layers:
+    - state: mega_legion
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      700: Dead
+  - type: LavalandMegafaunaSleep
+  - type: MegaLegion
+    size: 3
+    splitInto:
+    - MobLegionMediumLeftLavaland
+    - MobLegionMediumRightLavaland
+    - MobLegionMediumEyeLavaland
+  - type: MegafaunaBossMusic
+    music:
+      path: /Audio/Imperial/boss/sound_misc_e1m1.ogg
+
+- type: entity
+  abstract: true
+  id: ImperialMegaLegionMediumBase
+  parent: ImperialMegaLegionBase
+  name: Legion
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 500
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      350: Dead
+  - type: MegaLegion
+    size: 2
+    splitInto:
+    - MobLegionSmallLavaland
+    - MobLegionSmallLavaland
+    - MobLegionSmallLavaland
+
+- type: entity
+  id: MobLegionMediumLeftLavaland
+  suffix: Lavaland
+  parent: ImperialMegaLegionMediumBase
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/lava/boss/megafauna/legion64.rsi
+    offset: 0,0.25
+    noRot: false
+    layers:
+    - state: mega_legion_left
+
+- type: entity
+  id: MobLegionMediumRightLavaland
+  suffix: Lavaland
+  parent: ImperialMegaLegionMediumBase
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/lava/boss/megafauna/legion64.rsi
+    offset: 0,0.25
+    noRot: false
+    layers:
+    - state: mega_legion_right
+
+- type: entity
+  id: MobLegionMediumEyeLavaland
+  suffix: Lavaland
+  parent: ImperialMegaLegionMediumBase
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/lava/boss/megafauna/legion64.rsi
+    offset: 0,0.25
+    noRot: false
+    layers:
+    - state: mega_legion_eye
+
+- type: entity
+  id: MobLegionSmallLavaland
+  suffix: Lavaland
+  parent: ImperialMegaLegionBase
+  name: Legion
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/lava/boss/megafauna/legion32.rsi
+    noRot: false
+    layers:
+    - state: mega_legion
+    - state: mega_legion_e
+      shader: unshaded
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 300
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: MegaLegion
+    size: 1
+
+# mining/legion_brood: череп легиона, живёт 10 секунд.
+- type: entity
+  id: ImperialMegaLegionBrood
+  suffix: Lavaland
+  name: legion
+  description: One of many.
+  parent: [ SimpleSpaceMobBase, MobCombat ]
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+    blackboard:
+      VisionRadius: !type:Single
+        12
+      AggroVisionRadius: !type:Single
+        12
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/lava/boss/megafauna/legion32.rsi
+    layers:
+    - state: legion_head_1
+      map: [ "random" ]
+  - type: RandomSprite
+    available:
+    - random:
+        legion_head_1: ""
+        legion_head_2: ""
+        legion_head_3: ""
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 20
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 4
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    attackRate: 1
+    range: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    damage:
+      types:
+        Piercing: 12
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1: Dead
+  - type: MegafaunaVanishOnDeath
+  - type: TimedDespawn
+    lifetime: 10
+  - type: LavalandStormImmune
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - LavalandMob
+
+# structure/legionturret: Legion sentinel.
+- type: entity
+  id: ImperialLegionTurret
+  suffix: Lavaland
+  name: Legion sentinel
+  description: The eye pierces your soul.
+  parent: BaseStructure
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/lava/boss/megafauna/legion32.rsi
+    state: legion_turret
+  - type: PointLight
+    radius: 2
+    energy: 0.5
+    color: "#FF6666"
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# Трассер стража (beam blood_light).
+- type: entity
+  id: ImperialLegionTracer
+  suffix: Lavaland
+  name: blood tracer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    sprite: Imperial/lava/boss/megafauna/effects.rsi
+    state: blood_light
+    shader: unshaded
+    color: "#FFFFFF88"
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: Transform
+    anchored: true
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+# projectile/beam/legion: blood pulse.
+- type: entity
+  id: ImperialLegionBeam
+  suffix: Lavaland
+  name: blood pulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    sprite: Imperial/lava/boss/megafauna/effects.rsi
+    state: blood_beam
+    shader: unshaded
+  - type: PointLight
+    radius: 1.5
+    energy: 1
+    color: "#FF6666"
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Transform
+    anchored: true
+  - type: Tag
+    tags:
+    - HideContextMenu

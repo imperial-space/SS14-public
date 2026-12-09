@@ -1,0 +1,477 @@
+# Головоломки руин Ледяной луны TG: game/objects/items/puzzle_pieces.dm и mapfluff/ruins/icemoonruin_code.
+
+# --- Ключ-карты (/obj/item/keycard) ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialKeycardBase
+  abstract: true
+  name: ключ-карта
+  description: Похоже, она подходит к какой-то двери.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/keycard.rsi
+    state: keycard
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: ImperialKeycardBase
+  id: ImperialKeycardThingEntry
+  name: ключ-карта лаборатории
+  components:
+  - type: Sprite
+    color: "#0000FF"
+  - type: IcemoonKeycard
+    id: thingbossentry
+
+- type: entity
+  parent: ImperialKeycardBase
+  id: ImperialThingLootKeycard
+  name: ключ-карта склада №2
+  description: Изящная ключ-карта от второй кладовой.
+  components:
+  - type: Sprite
+    color: "#AAFFAA"
+  - type: IcemoonKeycard
+    id: thingbosslootroom
+
+- type: entity
+  parent: ImperialKeycardBase
+  id: ImperialKeycardLibrary
+  name: золотой ключ
+  description: Тусклый золотой ключ.
+  components:
+  - type: Sprite
+    color: "#FFD700"
+  - type: IcemoonKeycard
+    id: library
+
+- type: entity
+  parent: ImperialKeycardBase
+  id: ImperialKeycardMailOffice
+  name: защищённая ключ-карта (1)
+  description: Почта НТ, первоклассная доставка и упаковка. На этой подписано «входная дверь».
+  components:
+  - type: Sprite
+    color: "#F0E112"
+  - type: IcemoonKeycard
+    id: Puzzle1
+
+- type: entity
+  parent: ImperialKeycardBase
+  id: ImperialKeycardMailProcessing
+  name: защищённая ключ-карта (2)
+  description: Почта НТ, первоклассная доставка и упаковка. На этой подписано «кабинет начальника».
+  components:
+  - type: Sprite
+    color: "#F0E112"
+  - type: IcemoonKeycard
+    id: Puzzle2
+
+- type: entity
+  parent: ImperialKeycardBase
+  id: ImperialKeycardRoroco
+  name: ключ-карта цеха обработки тканей
+  components:
+  - type: Sprite
+    color: "#B1634C"
+  - type: IcemoonKeycard
+    id: roroco
+
+- type: entity
+  parent: ImperialKeycardBase
+  id: ImperialKeycardBlue
+  name: ключ от кабинета научного руководителя Синдиката
+  description: Синяя ключ-карта. Как замечательно. Похоже, от двери повышенной защиты.
+  components:
+  - type: Sprite
+    color: "#3BBBDB"
+  - type: IcemoonKeycard
+    id: blue
+
+# --- Двери под ключ-карту (/obj/machinery/door/puzzle/keycard) ---
+
+- type: entity
+  parent: BlastDoor
+  id: ImperialPuzzleDoorBase
+  abstract: true
+  name: запертая дверь
+  description: Эта дверь открывается только при определённых условиях. Выглядит практически неразрушимой.
+  components:
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds: []
+
+- type: entity
+  parent: ImperialPuzzleDoorBase
+  id: ImperialPuzzleDoorLibrary
+  name: деревянная дверь
+  description: Пыльная исцарапанная дверь с толстым замком.
+  components:
+  - type: IcemoonPuzzleDoor
+    id: library
+
+- type: entity
+  parent: ImperialPuzzleDoorBase
+  id: ImperialPuzzleDoorMailOffice
+  name: защищённый шлюз
+  description: Будьте внимательны, дорогой экипаж, найдите мой потерянный ключ.
+  components:
+  - type: IcemoonPuzzleDoor
+    id: Puzzle1
+
+- type: entity
+  parent: ImperialPuzzleDoorBase
+  id: ImperialPuzzleDoorMailProcessing
+  name: защищённый шлюз
+  description: "К двери прикреплена записка: «Кто из вас, идиотов, отправил посылкой ключ от моего кабинета?»"
+  components:
+  - type: IcemoonPuzzleDoor
+    id: Puzzle2
+
+- type: entity
+  parent: ImperialPuzzleDoorBase
+  id: ImperialPuzzleDoorRoroco
+  name: обработка тканей
+  description: Пыльная исцарапанная дверь с толстым замком.
+  components:
+  - type: IcemoonPuzzleDoor
+    id: roroco
+
+- type: entity
+  parent: ImperialPuzzleDoorBase
+  id: ImperialPuzzleDoorBlue
+  name: кабинет научного руководителя Синдиката
+  description: Похоже, требуется синяя ключ-карта.
+  components:
+  - type: IcemoonPuzzleDoor
+    id: blue
+
+# --- Панели (/obj/machinery/puzzle) ---
+
+- type: entity
+  parent: BaseWallmount
+  id: ImperialPuzzleKeycardPadBase
+  abstract: true
+  name: панель ключ-карт
+  description: Панель, управляющая чем-то поблизости. Принимает ключ-карты.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/keycard.rsi
+    layers:
+    - state: keycardpad0
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: keycardpad0
+
+- type: entity
+  parent: ImperialPuzzleKeycardPadBase
+  id: ImperialPuzzlePadThingEntry
+  components:
+  - type: IcemoonPuzzlePad
+    id: thingbossentry
+
+- type: entity
+  parent: ImperialPuzzleKeycardPadBase
+  id: ImperialPuzzlePadThingLoot
+  components:
+  - type: IcemoonPuzzlePad
+    id: thingbosslootroom
+
+# password/pin: PIN из 6 цифр, подсказки — цветные цифры по руине и доска с точками.
+- type: entity
+  parent: ImperialPuzzleKeycardPadBase
+  id: ImperialPuzzlePinPadRoroco
+  name: панель пароля
+  description: Панель, управляющая чем-то поблизости. Требует PIN-код — для начала попробуем 1234...
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/keycard.rsi
+    layers:
+    - state: passpad0
+  - type: MegafaunaAppearance
+    baseState: passpad0
+  - type: IcemoonPuzzlePad
+    id: roro_factory
+    pinLength: 6
+
+- type: entity
+  id: ImperialPuzzleDotsRoroco
+  name: доска с точками
+  description: Доска, усеянная цветными точками. Что бы это значило?
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/puzzle_effects.rsi
+    state: puzzle_dots
+    drawdepth: WallMountedItems
+  - type: Clickable
+  - type: IcemoonPuzzleDots
+    id: roro_factory
+
+- type: entity
+  id: ImperialPuzzleDigitRoroco
+  name: цифра PIN-кода
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Effects/crayondecals.rsi
+    layers:
+    - state: "0"
+    drawdepth: FloorObjects
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: "0"
+  - type: Clickable
+  - type: IcemoonPuzzleDigit
+    id: roro_factory
+
+# --- Цели панелей ---
+
+# puzzle_blockade: стена света исчезает, когда панель приняла ключ.
+- type: entity
+  id: ImperialPuzzleBlockadeThingEntry
+  name: щитовые ворота
+  description: Стена из твёрдого света, наверняка охраняющая что-то важное. Практически неразрушима — должен быть обход или способ её отключить.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/puzzle_effects.rsi
+    state: wave2
+    drawdepth: Objects
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: IcemoonPuzzleTarget
+    id: thingbossentry
+    mode: Delete
+
+- type: entity
+  parent: BlastDoor
+  id: ImperialPuzzleBlastDoorThingLoot
+  name: склад №2
+  components:
+  - type: IcemoonPuzzleTarget
+    id: thingbosslootroom
+
+- type: entity
+  parent: ShuttersNormal
+  id: ImperialPuzzleShuttersRoroco
+  components:
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds: []
+  - type: IcemoonPuzzleTarget
+    id: roro_factory
+
+# toilet/secret: ключ спрятан в бачке.
+- type: entity
+  parent: ToiletEmpty
+  id: ImperialToiletRorocoKey
+  suffix: Ключ RoroCo
+  components:
+  - type: ContainerFill
+    containers:
+      stash:
+      - ImperialKeycardRoroco
+
+# --- Голобоксы почтового отделения (/obj/structure/holobox, pressure_plate/hologrid) ---
+
+- type: entity
+  id: ImperialHolobox
+  name: голобокс
+  description: Коробка из твёрдого света с защищённым ключом расшифровки внутри.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/puzzle_effects.rsi
+    layers:
+    - state: laserbox
+    drawdepth: Objects
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: laserbox
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Pullable
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: IcemoonHolobox
+
+- type: entity
+  id: ImperialHologridBase
+  abstract: true
+  name: голосетка
+  description: Мощный электронный порт для голобокса — открывает тайник голосетки. На неё можно спокойно наступать.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/puzzle_effects.rsi
+    layers:
+    - state: lasergrid
+    drawdepth: FloorObjects
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: lasergrid
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      grid:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineLayer
+
+- type: entity
+  parent: ImperialHologridBase
+  id: ImperialHologridMailOffice
+  components:
+  - type: IcemoonHologrid
+    reward: ImperialKeycardMailOffice
+
+- type: entity
+  parent: ImperialHologridBase
+  id: ImperialHologridMailProcessing
+  components:
+  - type: IcemoonHologrid
+    reward: ImperialKeycardMailProcessing
+
+- type: entity
+  parent: ImperialHologridBase
+  id: ImperialHologridDog
+  components:
+  - type: IcemoonHologrid
+    reward: MobCorgiPuppy
+
+- type: entity
+  parent: ImperialHologridBase
+  id: ImperialHologridMoth
+  components:
+  - type: IcemoonHologrid
+    reward: PlushieMoth
+
+# --- Скользящая головоломка (sliding_puzzle/lavaland, руина «Древняя головоломка») ---
+
+- type: entity
+  parent: MarkerBase
+  id: ImperialSlidingPuzzle
+  name: генератор пятнашек
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Imperial/Icemoon/sliding_puzzle.rsi
+      state: puzzle_pillar
+  - type: IcemoonSlidingPuzzle
+
+# puzzle_element: загадочный столб с кусочком картинки.
+- type: entity
+  id: ImperialPuzzlePillar
+  name: загадочный столб
+  description: Озадачивает...
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    sprite: Imperial/Icemoon/sliding_puzzle.rsi
+    drawdepth: Objects
+    layers:
+    - state: puzzle_pillar
+    - state: piece1
+      scale: 0.6,0.6
+      offset: 0.05,0.15
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: puzzle_pillar
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: IcemoonPuzzlePillar
+
+# Кусочек картинки на полу (пустая клетка и собранная картинка).
+- type: entity
+  id: ImperialPuzzlePiece
+  name: фрагмент картинки
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/sliding_puzzle.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: piece1
+  - type: Appearance
+  - type: MegafaunaAppearance
+    baseState: piece1
+
+# crate/necropolis/puzzle: камень душ, фонарь с огоньком или куб-тюрьма.
+- type: entity
+  parent: NecropolisCrate
+  id: ImperialPuzzleRewardCrate
+  suffix: Головоломка
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:GroupSelector
+        children:
+        - id: ImperialSoulstoneMystic
+        - id: ImperialWispLantern
+        - id: PrisonCubeTeleportPair

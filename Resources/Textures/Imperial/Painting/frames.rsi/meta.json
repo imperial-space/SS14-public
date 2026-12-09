@@ -1,0 +1,17 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/obj/signs.dmi)",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "frame-empty"
+                   },
+                   {
+                       "name":  "frame-large-empty"
+                   }
+               ]
+}

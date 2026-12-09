@@ -1,0 +1,30 @@
+# Сконвертировано из holodeck_firingrange.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["LightPostSmall"]}
+  "b": {t: FloorSteel}
+  "c": {t: FloorSteel, e: ["WindowReinforcedDirectional@180", "WindowReinforcedDirectional@-90"]}
+  "d": {t: FloorSteel, e: ["WindowReinforcedDirectional@180"]}
+  "e": {t: FloorSteel, e: ["WindowReinforcedDirectional@180", "WindowReinforcedDirectional@90"]}
+  "f": {t: FloorSteel, e: ["WindowReinforcedDirectional@-90"]}
+  "g": {t: FloorSteel, e: ["TargetHuman"]}
+  "h": {t: FloorSteel, e: ["WindowReinforcedDirectional@90"]}
+  "i": {t: FloorSteel, e: ["WindowReinforcedDirectional@-90", "LightPostSmall"]}
+  "j": {t: FloorSteel, e: ["TableReinforced", "WeaponCapacitorRecharger", "WindowReinforcedDirectional@-90", "WindowReinforcedDirectional@180"]}
+  "k": {t: FloorSteel, e: ["TableReinforced", "WindowReinforcedDirectional@90", "WindowReinforcedDirectional@180", "ToolboxMechanical", "ToolboxMechanical", "LightPostSmall"]}
+  "l": {t: FloorSteel, e: ["TargetHuman", "TargetClown"]}
+  "m": {t: FloorSteel, e: ["Rack", "WeaponLaserGun", "WeaponLaserGun", "ClothingHeadsetGrey"]}
+  "n": {t: FloorSteel, e: ["TargetHuman", "TargetSyndicate"]}
+rows:
+- "abbcdeabb"
+- "bbbfghbbb"
+- "bbbfbhbbb"
+- "bbbibhbbb"
+- "bbbfbhbba"
+- "bbbfbhbbb"
+- "abbfbhbbb"
+- "bbbjbkbbb"
+- "bbbbbbbbb"
+- "bblmmmnbb"

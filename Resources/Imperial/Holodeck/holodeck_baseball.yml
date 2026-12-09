@@ -1,0 +1,30 @@
+# Сконвертировано из holodeck_baseball.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorGrass, e: ["LightPostSmall"]}
+  "b": {t: FloorAsteroidSand}
+  "c": {t: FloorGrass}
+  "d": {t: FloorGrass, e: ["#Grassa1"]}
+  "e": {t: FloorAsteroidSand, e: ["BeachBall"]}
+  "f": {t: FloorGrass, e: ["#Grassc3"]}
+  "g": {t: FloorGrass, e: ["#Grassd2"]}
+  "h": {t: FloorGrass, e: ["#Grassc4"]}
+  "i": {t: FloorGrass, e: ["#Grassc1"]}
+  "j": {t: FloorGrass, e: ["#Bushc1"]}
+  "k": {t: FloorGrass, e: ["#Flowerspv3"]}
+  "l": {t: FloorGrass, e: ["#Flowersbr2"]}
+  "m": {t: FloorAsteroidSand, e: ["BaseBallBat"]}
+  "n": {t: FloorAsteroidSand, e: ["ClothingHandsGlovesBoxingRed"]}
+rows:
+- "abbbbbbbb"
+- "bbcccacbb"
+- "bccbdcccb"
+- "bcbebfccb"
+- "bcabccccb"
+- "bccccccab"
+- "bghiccjkb"
+- "bcccclccb"
+- "bbccaccmb"
+- "bbbbbbbbn"

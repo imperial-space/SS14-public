@@ -1,0 +1,35 @@
+# Сконвертировано из holodeck_fitness.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorWhite, e: ["LightPostSmall"]}
+  "b": {t: FloorWhite}
+  "c": {t: FloorWhite, e: ["HospitalCurtainsOpen"]}
+  "d": {t: FloorWhite, e: ["HospitalCurtainsOpen", "LightPostSmall"]}
+  "e": {t: FloorDark}
+  "f": {t: FloorDark, e: ["WindowReinforcedDirectional@180"]}
+  "g": {t: FloorDark, e: ["LightPostSmall"]}
+  "h": {t: FloorDark, e: ["PottedPlantRandom"]}
+  "i": {t: FloorDark, e: ["PottedPlantRandom", "LightPostSmall"]}
+  "j": {t: FloorSteel}
+  "k": {t: FloorSteel, e: ["Chair@-90"]}
+  "l": {t: FloorSteel, e: ["ToolboxMechanical", "Table", "ToolboxMechanical"]}
+  "m": {t: FloorSteel, e: ["ClothingUniformJumpsuitColorRed", "Rack", "ClothingUniformJumpsuitColorRed"]}
+  "n": {t: FloorSteel, e: ["ClothingUniformJumpsuitColorYellow", "Rack", "ClothingUniformJumpsuitColorYellow"]}
+  "o": {t: FloorSteel, e: ["ClothingUniformJumpsuitColorDarkGreen", "Rack", "ClothingUniformJumpsuitColorDarkGreen"]}
+  "p": {t: FloorSteel, e: ["ClothingUniformJumpsuitColorBlue", "Rack", "ClothingUniformJumpsuitColorBlue"]}
+  "q": {t: FloorSteel, e: ["ClothingHeadsetGrey", "Table", "ClothingHeadsetGrey"]}
+  "r": {t: FloorSteel, e: ["Chair@180"]}
+  "s": {t: FloorSteel, e: ["Table", "RadioHandheld"]}
+rows:
+- "abcbcbdbb"
+- "bbbbbbbbb"
+- "eefffffee"
+- "eeegeeeee"
+- "heeeeeeei"
+- "heeeeeeeh"
+- "geeeeeeee"
+- "eeeeegeee"
+- "jjjjjjjjk"
+- "lmnopqrrs"

@@ -1,0 +1,19 @@
+# Сконвертировано из holodeck_burntest.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: Plating, e: ["ImperialHoloBurnmix", "LightPostSmall"]}
+  "b": {t: Plating, e: ["ImperialHoloBurnmix"]}
+  "c": {t: Plating, e: ["ImperialHoloSparks", "ImperialHoloBurnmix"]}
+rows:
+- "abbbbbabb"
+- "bbbcbcbbb"
+- "bbbbbbbbb"
+- "bbbacbbbb"
+- "bcbbbbbca"
+- "bcbbbbbcb"
+- "abbbcbbbb"
+- "bbbbbabbb"
+- "bbbcbcbbb"
+- "bbbbbbbbb"

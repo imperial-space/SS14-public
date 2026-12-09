@@ -1,0 +1,151 @@
+# Предметы и существа особенностей станции.
+
+# /obj/item/storage/wallet: карта, деньги и мелочь.
+- type: entity
+  parent: BaseStorageItem
+  id: ImperialWallet
+  name: wallet
+  description: It can hold a few small and personal things.
+  components:
+  - type: Sprite
+    sprite: Imperial/StationTraits/wallet.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,2,1
+  - type: Clothing
+    slots:
+    - idcard
+    - pocket
+    sprite: Imperial/StationTraits/wallet.rsi
+
+# /obj/item/card/id/advanced/technician_id: потерянная карта ремонтного техника.
+- type: entity
+  parent: IDCardStandard
+  id: ImperialTechnicianIDCard
+  name: repair technician ID card
+  description: A repair technician? We don't have those here, only lazy engineers! Must have been left over from a different shift...
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: StationEngineer
+  - type: IdCard
+    fullName: Pluoxium LXVII
+    jobTitle: Repair Technician
+  - type: Access
+    tags:
+    - Maintenance
+    - External
+
+# /obj/item/birthday_invite.
+- type: entity
+  parent: BaseItem
+  id: ImperialBirthdayInvitation
+  name: birthday invitation
+  description: A card stating that it's someone's birthday today.
+  components:
+  - type: Sprite
+    sprite: Imperial/StationTraits/invitation.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Flammable
+    fireSpread: false
+    damage:
+      types: {}
+
+# /obj/item/stack/sheet/mineral/bananium/five.
+- type: entity
+  parent: MaterialBananium
+  id: ImperialMaterialBananium5
+  suffix: 5
+  components:
+  - type: Stack
+    count: 5
+
+# /mob/living/basic/spider/maintenance: «вентиляционный паук» — решение NT против мышей со своими проблемами.
+- type: entity
+  parent: MobSpiderBase
+  id: ImperialMobDuctSpider
+  name: duct spider
+  description: Nanotrasen's imported solution to mice, comes with its own problems.
+  components:
+  - type: Sprite
+    drawdepth: SmallMobs
+    sprite: Imperial/StationTraits/duct_spider.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 1
+  - type: NpcFactionMember
+    factions:
+    - PetsNT
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 30
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+
+# do_smoke: клуб дыма, в котором Иан исчезает и появляется.
+- type: entity
+  id: ImperialTraitPoofSmoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+    drawdepth: Effects
+    scale: 0.5, 0.5
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Effects/smoke.ogg
+
+- type: soundCollection
+  id: ImperialDeathrattleKnell
+  files:
+  - /Audio/Imperial/StationTraits/knell1.ogg
+  - /Audio/Imperial/StationTraits/knell2.ogg
+  - /Audio/Imperial/StationTraits/knell3.ogg
+  - /Audio/Imperial/StationTraits/knell4.ogg
+
+- type: localizedDataset
+  id: ImperialWisdoms
+  values:
+    prefix: imperial-wisdom-dataset-
+    count: 440

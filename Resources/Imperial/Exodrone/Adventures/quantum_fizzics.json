@@ -1,0 +1,195 @@
+{
+   "adventure_name" : "Квантовая газ-зика",
+   "author" : "EOBGames",
+   "deep_scan_description" : "",
+   "loot_categories" : [
+      "unique"
+   ],
+   "nodes" : [
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Есть способы умереть и получше, чем выпить инопланетную газировку.",
+               "exit_node" : "FAIL",
+               "key" : "choice 0",
+               "name" : "Улететь."
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "Будем надеяться, создатель этого автомата состоит в Галактическом валютном союзе...",
+               "exit_node" : "it's_stuck",
+               "key" : "choice 1",
+               "name" : "Попробовать голокредитный чип.",
+               "requirements" : [
+                  {
+                     "operator" : "!=",
+                     "quality" : "jammed",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Полный вперёд, на таран!",
+               "exit_node" : "smashing",
+               "key" : "choice 4",
+               "name" : "Протаранить автомат."
+            },
+            {
+               "delay" : 100,
+               "delay_message" : "На этом астероиде на удивление много всего, что можно обыскать...",
+               "exit_node" : "lost_wallet",
+               "key" : "choice 5",
+               "name" : "Поискать вокруг мелочь.",
+               "requirements" : [
+                  {
+                     "operator" : "!=",
+                     "quality" : "have_coin",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "Слава богу за неуклюжих пришельцев!",
+               "exit_node" : "choices_choices",
+               "key" : "choice 6",
+               "name" : "Использовать найденную монету.",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "jammed",
+                     "value" : 0
+                  },
+                  {
+                     "operator" : "==",
+                     "quality" : "have_coin",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Пока вы скользите сквозь чернильную пустоту и место приближается, вы озадаченно рассматриваете увиденное. На маленьком астероиде стоит торговый автомат. Несмотря на странные руны на корпусе, вы почти уверены, что на передней панели нарисована банка газировки. Здравый смысл подсказывает, что пить странную инопланетную газировку — плохая идея, но вам ужасно интересно, что же этот автомат продаёт. Есть одна проблема: какую валюту он принимает?",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/quantum_fizzics/0.png",
+         "name" : "start"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Если подумать, с чего бы ему вообще принимать человеческие деньги?",
+               "exit_node" : "start",
+               "key" : "choice 2",
+               "name" : "Пора попробовать что-нибудь посмелее?",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Set",
+                     "quality" : "jammed",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Что ж, узнать можно только одним способом, верно? Вы достаёте голокредитный чип (любезно позаимствованный из бюджета науки, вряд ли там заметят) и запихиваете его в щель. И тут вы понимаете свою ошибку: чип застревает в щели. Упс. Видимо, придётся по старинке.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/quantum_fizzics/1.png",
+         "name" : "it's_stuck"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Если нашёл — это ведь не кража, правда?",
+               "exit_node" : "start",
+               "key" : "choice 3",
+               "name" : "Вернуться к автомату с монетой.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Add",
+                     "quality" : "have_coin",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Обыскивая всё вокруг, вы находите потерянный кошелёк в маленьком кратере. Внутри семейное фото трёх одинаковых серых пришельцев в комично разных нарядах, (просроченная) кредитка неизвестного вам банка, карта лояльности «МакДонкалдс» и, в отделении для мелочи, одна чёрная монета со светящимися фиолетовыми линиями. Это, (видимо), то, что нужно.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/quantum_fizzics/2.png",
+         "name" : "lost_wallet"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Как волнительно...",
+               "exit_node" : "cha_clunk",
+               "key" : "choice 7",
+               "name" : "Красная газировка."
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "Как волнительно...",
+               "exit_node" : "cha_clunk",
+               "key" : "choice 9",
+               "name" : "Жёлтая газировка."
+            },
+            {
+               "delay" : 10,
+               "delay_message" : "Как волнительно...",
+               "exit_node" : "cha_clunk",
+               "key" : "choice 10",
+               "name" : "Зелёная газировка."
+            }
+         ],
+         "description" : "Вы опускаете монету в щель — подходит идеально. Теперь самое сложное: выбрать, какую кнопку нажать.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/quantum_fizzics/3.png",
+         "name" : "choices_choices"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Надеюсь, она не замёрзнет в космосе намертво. Это было бы плохо, да?",
+               "exit_node" : "WIN",
+               "key" : "choice 11",
+               "name" : "Сладкая, сахарная победа."
+            }
+         ],
+         "description" : "С приятным «дзынь-бумс» ваш шипучий приз падает в лоток. Вы забираете его и улетаете.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/quantum_fizzics/4.png",
+         "name" : "cha_clunk"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Не расстраивайтесь, иногда такое случается с лучшими из нас.",
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 8",
+               "name" : "Отключиться."
+            }
+         ],
+         "description" : "Вы подводите дрон и начинаете таранить автомат. Тот качается и трясётся, и как раз когда кажется, что дело идёт, падает прямо на ваш дрон. Теперь у вас нет ни газировки, ни дрона. Балбес.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/quantum_fizzics/5.png",
+         "name" : "smashing"
+      }
+   ],
+   "required_site_traits" : [
+      "technology present",
+      "in space"
+   ],
+   "scan_band_mods" : {
+      "Narrow-band radio waves" : 10
+   },
+   "starting_node" : "start",
+   "starting_qualities" : {
+      "jammed" : 0
+   },
+   "triggers" : [],
+   "version" : 1
+}

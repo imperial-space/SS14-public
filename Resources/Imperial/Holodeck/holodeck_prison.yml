@@ -1,0 +1,39 @@
+# Сконвертировано из holodeck_prison.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorWhite, e: ["Bed", "BedsheetSpawner", "LightPostSmall"]}
+  "b": {t: FloorWhite, e: ["LockerSteel"]}
+  "c": {t: FloorDark, e: ["ReinforcedWindow"]}
+  "d": {t: FloorDark, e: ["ClosetSteelBase"]}
+  "e": {t: FloorDark, e: ["ReinforcedWindow", "LightPostSmall"]}
+  "f": {t: FloorWhite, e: ["Bed", "BedsheetSpawner"]}
+  "g": {t: FloorWhite, e: ["WindowReinforcedDirectional"]}
+  "h": {t: FloorWhite, e: ["d6Dice", "Windoor"]}
+  "i": {t: FloorDark}
+  "j": {t: FloorWhite, e: ["Windoor"]}
+  "k": {t: FloorSteel}
+  "l": {t: FloorSteel, e: ["LightPostSmall"]}
+  "m": {t: FloorDark, e: ["Table"]}
+  "n": {t: FloorDark, e: ["ComputerBroken@90"]}
+  "o": {t: FloorDark, e: ["ComfyChair"]}
+  "p": {t: FloorDark, e: ["ComputerBroken@-90"]}
+  "q": {t: FloorDark, e: ["Table", "SignalButton", "SignalButton"]}
+  "r": {t: FloorDark, e: ["BookRandom", "Table", "WeaponCapacitorRecharger", "Handcuffs", "Handcuffs"]}
+  "s": {t: FloorDark, e: ["Table", "SignalButton", "SignalButton", "Handcuffs", "Handcuffs"]}
+  "t": {t: FloorWhite, e: ["WindowReinforcedDirectional@180"]}
+  "u": {t: FloorWhite, e: ["Harmonica", "Windoor@180"]}
+  "v": {t: FloorWhite, e: ["d6Dice", "Windoor@180"]}
+  "w": {t: FloorDark, e: ["Chair@180"]}
+rows:
+- "abcdddebf"
+- "ghciiicjg"
+- "kkkkkkkkk"
+- "kkklkkkkk"
+- "kkmnopmkl"
+- "kkmqrsmkk"
+- "lkkkkkkkk"
+- "kkkkklkkk"
+- "tuciiicvt"
+- "fbciwicbf"

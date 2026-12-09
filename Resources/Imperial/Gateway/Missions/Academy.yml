@@ -1,0 +1,479 @@
+# Сконвертировано из Academy.dmm (tgstation/BandaStation, _maps/RandomZLevels) утилитой dmm2domain.
+width: 128
+height: 128
+keyLength: 2
+legend:
+  "aa": {t: Plating, e: ["WallRock"]}
+  "ab": {t: FloorGrass}
+  "ac": {t: FloorGrass, e: ["#Grassd3"]}
+  "ad": {t: FloorGrass, e: ["#Grassa4"]}
+  "ae": {t: FloorGrass, e: ["AlwaysPoweredWallLight"]}
+  "af": {t: FloorGrass, e: ["#Flowerspv2"]}
+  "ag": {t: FloorGrass, e: ["#Grassb4"]}
+  "ah": {t: FloorGrass, e: ["#Grassb3"]}
+  "ai": {t: Plating, e: ["ClosetSteelBase", "WallRock"]}
+  "aj": {t: FloorGrass, e: ["#Grassd2"]}
+  "ak": {t: FloorGrass, e: ["#Grassc3"]}
+  "al": {t: Plating, e: ["WallReinforced"]}
+  "am": {t: FloorGrass, e: ["#Grassa5"]}
+  "an": {t: FloorGrass, e: ["#Grassb2"]}
+  "ao": {t: FloorGrass, e: ["#Flowersy2"]}
+  "ap": {t: FloorGrass, e: ["#Grassa3"]}
+  "aq": {t: FloorWood, e: ["Carpet"]}
+  "ar": {t: FloorWood, e: ["ComputerFrame", "Carpet"]}
+  "as": {t: FloorWood, e: ["TableReinforced", "Pen", "Carpet"]}
+  "at": {t: FloorWood, e: ["TableReinforced", "BoxFolderBlue", "Carpet"]}
+  "au": {t: FloorGrass, e: ["#Grassb1"]}
+  "av": {t: FloorGrass, e: ["#Grassc2"]}
+  "aw": {t: FloorGrass, e: ["AlwaysPoweredWallLight@-90"]}
+  "ax": {t: FloorGrass, e: ["#Grassb5"]}
+  "ay": {t: FloorWood, e: ["ChairOfficeLight@180", "Carpet"]}
+  "az": {t: FloorGrass, e: ["AlwaysPoweredWallLight@90"]}
+  "aA": {t: FloorGrass, e: ["#Busha2"]}
+  "aB": {t: FloorGrass, e: ["#Grassd1"]}
+  "aC": {t: FloorGrass, e: ["#Bushc3"]}
+  "aD": {t: FloorGrass, e: ["#Flowersbr1"]}
+  "aE": {t: Plating, e: ["WallPlastitaniumIndestructible"]}
+  "aF": {t: FloorWood, e: ["TableReinforced", "Carpet"]}
+  "aG": {t: FloorWood, e: ["AlwaysPoweredSmallLight@180", "Carpet"]}
+  "aH": {t: FloorGrass, e: ["#Flowerspv3"]}
+  "aI": {t: FloorGrass, e: ["LightPostSmall"]}
+  "aJ": {t: FloorGrass, e: ["#Flowersy3"]}
+  "aK": {t: FloorGrass, e: ["#Grasse1"]}
+  "aL": {t: FloorGrass, e: ["#Grasse3"]}
+  "aM": {t: FloorGrass, e: ["#Bushb3"]}
+  "aN": {t: Plating, e: ["WallSolid"]}
+  "aO": {t: FloorWood, e: ["WoodDoor", "Carpet"]}
+  "aP": {t: FloorWood, e: ["TableReinforced", "PaperBin10", "Carpet"]}
+  "aQ": {t: FloorGrass, e: ["#Flowersy4"]}
+  "aR": {t: FloorWood, e: ["Stool", "Carpet"]}
+  "aS": {t: FloorWood, e: ["Mirror"]}
+  "aT": {t: FloorWood}
+  "aU": {t: FloorWood, e: ["AlwaysPoweredSmallLight"]}
+  "aV": {t: FloorWood, e: ["Bed", "BedsheetSpawner"]}
+  "aW": {t: Plating, e: ["WallWood"]}
+  "aX": {t: FloorGrass, e: ["#Grassa2"]}
+  "aY": {t: FloorGrass, e: ["#Grassa1"]}
+  "aZ": {t: FloorGrass, e: ["#Grasse2"]}
+  "a0": {t: FloorWood, e: ["AlwaysPoweredWallLight@-90", "Carpet"]}
+  "a1": {t: FloorWood, e: ["filingCabinetRandom"]}
+  "a2": {t: FloorWood, e: ["d20Dice"]}
+  "a3": {t: FloorWood, e: ["AlwaysPoweredWallLight@90", "Carpet"]}
+  "a4": {t: FloorReinforced}
+  "a5": {t: FloorReinforced, e: ["AlwaysPoweredWallLight"]}
+  "a6": {t: FloorReinforced, e: ["MobCultWraithHostile", "AlwaysPoweredWallLight"]}
+  "a7": {t: FloorReinforced, e: ["MobCultJuggernautHostile", "AlwaysPoweredWallLight"]}
+  "a8": {t: FloorGrass, e: ["#Grassc4"]}
+  "a9": {t: FloorGrass, e: ["#Busha3"]}
+  "ba": {t: FloorGrass, e: ["#Flowerspv1"]}
+  "bb": {t: FloorWood, e: ["ChairWood@-90", "SignalButton", "MobHumanWizard"]}
+  "bc": {t: FloorWood, e: ["TableWood"]}
+  "bd": {t: FloorReinforced, e: ["TableWood"]}
+  "be": {t: FloorReinforced, e: ["TableWood", "KitchenKnife"]}
+  "bf": {t: FloorGrass, e: ["#Grassc1"]}
+  "bg": {t: FloorGrass, e: ["#Flowersy1"]}
+  "bh": {t: FloorWood, e: ["TableReinforced", "BriefcaseBrown", "Carpet"]}
+  "bi": {t: FloorReinforced, e: ["WoodDoor"]}
+  "bj": {t: FloorGrass, e: ["AlwaysPoweredWallLight@180"]}
+  "bk": {t: FloorGrass, e: ["#Flowersbr3"]}
+  "bl": {t: FloorGrass, e: ["#Bushb1"]}
+  "bm": {t: FloorWood, e: ["AlwaysPoweredSmallLight", "Carpet"]}
+  "bn": {t: FloorReinforced, e: ["AlwaysPoweredWallLight@180"]}
+  "bo": {t: FloorGrass, e: ["#Flowersbr2"]}
+  "bp": {t: FloorGrass, e: ["#Bushb2"]}
+  "bq": {t: FloorReinforced, e: ["BookshelfFilled"]}
+  "br": {t: FloorReinforced, e: ["MobCultArtificerHostile", "AlwaysPoweredWallLight"]}
+  "bs": {t: FloorGrass, e: ["#Bushc1"]}
+  "bt": {t: FloorGrass, e: ["#Busha1"]}
+  "bu": {t: FloorWood, e: ["Airlock", "Carpet"]}
+  "bv": {t: Plating, e: ["WallSolid", "NoticeBoard"]}
+  "bw": {t: FloorWood, e: ["AlwaysPoweredWallLight"]}
+  "bx": {t: FloorUraniumMarble}
+  "by": {t: FloorReinforced, e: ["SpiderWeb"]}
+  "bz": {t: FloorWood, e: ["ChairOfficeDark", "MobHumanWizard", "Carpet"]}
+  "bA": {t: FloorWood, e: ["WaterCooler"]}
+  "bB": {t: FloorReinforced, e: ["MobGiantSpiderAngry"]}
+  "bC": {t: FloorWood, e: ["TableWood", "PaperBin10", "Carpet"]}
+  "bD": {t: FloorWood, e: ["TableWood", "BoxFolderBlue", "Carpet"]}
+  "bE": {t: FloorWood, e: ["TableWood", "Pen", "Carpet"]}
+  "bF": {t: FloorWood, e: ["TableWood", "Carpet"]}
+  "bG": {t: FloorWood, e: ["TableWood", "HandLabeler"]}
+  "bH": {t: FloorWood, e: ["TableWood", "Pen"]}
+  "bI": {t: FloorWood, e: ["ChairOfficeDark@90", "Carpet"]}
+  "bJ": {t: FloorWood, e: ["TableWood", "d20Dice", "Carpet"]}
+  "bK": {t: FloorWood, e: ["TableWood", "PaperBin10"]}
+  "bL": {t: FloorWood, e: ["ChairOfficeDark@180", "Carpet"]}
+  "bM": {t: FloorWood, e: ["ChairOfficeDark@180", "MobHumanWizard", "Carpet"]}
+  "bN": {t: FloorWood, e: ["TableWood", "BoxFolderBlue"]}
+  "bO": {t: FloorWood, e: ["AlwaysPoweredWallLight@180"]}
+  "bP": {t: FloorSteel, e: ["MobSkeletonPirate"]}
+  "bQ": {t: FloorSteel, e: ["WindowDirectional@-90"]}
+  "bR": {t: FloorSteel}
+  "bS": {t: FloorSteel, e: ["WindowDirectional@90"]}
+  "bT": {t: FloorRockVault, e: ["SMESBasic"]}
+  "bU": {t: FloorRockVault}
+  "bV": {t: FloorSteel, e: ["ShuttersNormal"]}
+  "bW": {t: Plating, e: ["ShuttersNormal"]}
+  "bX": {t: FloorSteel, e: ["WindowDirectional@180"]}
+  "bY": {t: Plating, e: ["WallSolidRust"]}
+  "bZ": {t: Plating}
+  "b0": {t: FloorSteel, e: ["SignalButton"]}
+  "b1": {t: Plating, e: ["WallShuttle"]}
+  "b2": {t: FloorSteel, e: ["AlwaysPoweredWallLight@90"]}
+  "b3": {t: FloorSteel, e: ["AlwaysPoweredWallLight@-90"]}
+  "b4": {t: FloorDark, e: ["AlwaysPoweredWallLight@90"]}
+  "b5": {t: FloorDark}
+  "b6": {t: FloorDark, e: ["WindowDirectional@90"]}
+  "b7": {t: FloorDark, e: ["MobSkeletonPirate"]}
+  "b8": {t: Plating, e: ["ReinforcedWindow", "Grille"]}
+  "b9": {t: FloorShowroom}
+  "ca": {t: Plating, e: ["AlwaysPoweredWallLight"]}
+  "cb": {t: Plating, e: ["Table", "ToolboxElectricalFilled"]}
+  "cc": {t: Plating, e: ["Table"]}
+  "cd": {t: Plating, e: ["Table", "PartRodMetal1"]}
+  "ce": {t: FloorSteel, e: ["Autolathe", "AlwaysPoweredWallLight"]}
+  "cf": {t: FloorReinforced, e: ["TargetHuman", "AlwaysPoweredWallLight"]}
+  "cg": {t: FloorReinforced, e: ["TargetHuman", "TargetHuman"]}
+  "ch": {t: FloorSteel, e: ["VendingMachineCigs"]}
+  "ci": {t: FloorSteel, e: ["Table", "Lighter"]}
+  "cj": {t: FloorShowroom, e: ["AirCanister"]}
+  "ck": {t: FloorShowroom, e: ["Stool", "AlwaysPoweredSmallLight@-90"]}
+  "cl": {t: Plating, e: ["Table", "Welder"]}
+  "cm": {t: Plating, e: ["Rack", "CableApcStack1"]}
+  "cn": {t: FloorSteel, e: ["Table"]}
+  "co": {t: FloorWood, e: ["Carpet", "LightPostSmall"]}
+  "cp": {t: Plating, e: ["PortableScrubber"]}
+  "cq": {t: FloorShowroom, e: ["Stool"]}
+  "cr": {t: Plating, e: ["WoodDoor"]}
+  "cs": {t: FloorSteel, e: ["Table", "Pen"]}
+  "ct": {t: FloorSteel, e: ["Chair"]}
+  "cu": {t: FloorSteel, e: ["Chair", "MobHumanWizard"]}
+  "cv": {t: Plating, e: ["Windoor@-90", "AlwaysPoweredWallLight"]}
+  "cw": {t: Plating, e: ["Windoor@90"]}
+  "cx": {t: FloorShowroom, e: ["Table"]}
+  "cy": {t: Plating, e: ["Wrench"]}
+  "cz": {t: Plating, e: ["AlwaysPoweredWallLight@-90"]}
+  "cA": {t: Plating, e: ["Rack", "ToolboxMechanicalFilled"]}
+  "cB": {t: Plating, e: ["AlwaysPoweredWallLight@180"]}
+  "cC": {t: FloorSteel, e: ["Table", "CableApcStack1"]}
+  "cD": {t: FloorReinforced, e: ["TargetHuman"]}
+  "cE": {t: Plating, e: ["Table", "CableApcStack1"]}
+  "cF": {t: Plating, e: ["Table", "MaterialWoodPlank1"]}
+  "cG": {t: Plating, e: ["PowerCellHigh"]}
+  "cH": {t: Plating, e: ["ChairWood@-90", "MobHumanWizard"]}
+  "cI": {t: Plating, e: ["WeldingFuelTankFull"]}
+  "cJ": {t: FloorGrass, e: ["MobSyndicateFootsoldier"]}
+  "cK": {t: FloorSteel, e: ["Table", "BookRandom"]}
+  "cL": {t: Plating, e: ["BikeHorn"]}
+  "cM": {t: Plating, e: ["SheetSteel1"]}
+  "cN": {t: FloorSteel, e: ["Chair@180"]}
+  "cO": {t: FloorDark, e: ["CrateInternals", "OxygenTankFilled", "OxygenTankFilled"]}
+  "cP": {t: FloorDark, e: ["CrateGenericSteel", "Crowbar"]}
+  "cQ": {t: FloorWood, e: ["AlwaysPoweredWallLight@90"]}
+  "cR": {t: FloorWood, e: ["AlwaysPoweredWallLight@-90"]}
+  "cS": {t: FloorGrass, e: ["#Bushc2"]}
+  "cT": {t: FloorGrass, e: ["Bonfire"]}
+  "cU": {t: FloorGreenCircuit}
+  "cV": {t: FloorSteel, e: ["AlwaysPoweredWallLight"]}
+  "cW": {t: FloorSteel, e: ["SinkWide"]}
+  "cX": {t: FloorWhite}
+  "cY": {t: FloorBlueCircuit}
+  "cZ": {t: FloorGreenCircuit, e: ["ComputerBroken@180"]}
+  "c0": {t: FloorWood, e: ["ChairWood@180"]}
+  "c1": {t: FloorWood, e: ["ChairWood@180", "MobHumanWizard"]}
+  "c2": {t: FloorWood, e: ["WindowReinforcedDirectional"]}
+  "c3": {t: FloorSteel, e: ["Stool"]}
+  "c4": {t: FloorSteel, e: ["HydroponicsTrayEmpty"]}
+  "c5": {t: FloorGreenCircuit, e: ["Welder"]}
+  "c6": {t: FloorGreenCircuit, e: ["WeldingFuelTankFull"]}
+  "c7": {t: FloorWood, e: ["WindowReinforcedDirectional@90"]}
+  "c8": {t: FloorWood, e: ["WindowReinforcedDirectional@-90"]}
+  "c9": {t: FloorSteel, e: ["TableWood"]}
+  "da": {t: FloorSteel, e: ["CrateHydroponics"]}
+  "db": {t: FloorWhite, e: ["AirlockFreezer"]}
+  "dc": {t: FloorWhite, e: ["ChemMaster", "AlwaysPoweredSmallLight@-90"]}
+  "dd": {t: FloorGreenCircuit, e: ["ComputerBroken"]}
+  "de": {t: FloorWood, e: ["WindowReinforcedDirectional@-90", "AlwaysPoweredWallLight@-90"]}
+  "df": {t: FloorSteel, e: ["Chair@-90", "MobHumanWizard"]}
+  "dg": {t: FloorGreenCircuit, e: ["AlwaysPoweredWallLight@180"]}
+  "dh": {t: FloorWood, e: ["WindowReinforcedDirectional@-90", "AlwaysPoweredWallLight@180"]}
+  "di": {t: FloorWhite, e: ["KitchenSpike"]}
+  "dj": {t: FloorSteel, e: ["WoodDoor"]}
+  "dk": {t: FloorSteel, e: ["SeedExtractor"]}
+  "dl": {t: FloorWhite, e: ["CrateFreezer"]}
+  "dm": {t: FloorSteel, e: ["WindowReinforcedDirectional"]}
+  "dn": {t: FloorSteelDirty}
+  "do": {t: FloorSteelDirty, e: ["AlwaysPoweredWallLight"]}
+  "dp": {t: FloorSteelDirty, e: ["MobHumanWizard", "AlwaysPoweredWallLight"]}
+  "dq": {t: FloorSteel, e: ["AlwaysPoweredWallLight@180"]}
+  "dr": {t: FloorSteel, e: ["VendingMachineSeeds"]}
+  "ds": {t: FloorSteel, e: ["VendingMachineCola"]}
+  "dt": {t: FloorWhite, e: ["LockerFreezer"]}
+  "du": {t: FloorSteel, e: ["WindowReinforcedDirectional@90", "AlwaysPoweredWallLight@90"]}
+  "dv": {t: FloorSteel, e: ["WindowReinforcedDirectional@-90"]}
+  "dw": {t: Plating, e: ["AirlockExternal"]}
+  "dx": {t: Plating, e: ["AirlockGlass"]}
+  "dy": {t: FloorSteel, e: ["WindowReinforcedDirectional@180"]}
+  "dz": {t: FloorWhite, e: ["Chair", "MobHumanWizard"]}
+  "dA": {t: FloorWhite, e: ["AlwaysPoweredWallLight"]}
+  "dB": {t: FloorSteelCheckerLight, e: ["TableReinforced"]}
+  "dC": {t: FloorSteelCheckerLight}
+  "dD": {t: Plating, e: ["AlwaysPoweredWallLight@90"]}
+  "dE": {t: FloorSteelDirty, e: ["AlwaysPoweredWallLight@-90"]}
+  "dF": {t: FloorWhite, e: ["Table"]}
+  "dG": {t: FloorSteelCheckerLight, e: ["TableReinforced", "ImperialServingTray"]}
+  "dH": {t: FloorSteelCheckerLight, e: ["KitchenReagentGrinder"]}
+  "dI": {t: FloorSteel, e: ["LightPostSmall"]}
+  "dJ": {t: FloorWhite, e: ["Chair@180"]}
+  "dK": {t: FloorWhite, e: ["Chair"]}
+  "dL": {t: FloorSteelCheckerLight, e: ["Table", "AlwaysPoweredWallLight@-90"]}
+  "dM": {t: FloorSteel, e: ["MobHumanWizard"]}
+  "dN": {t: FloorSteelCheckerLight, e: ["Table", "KitchenMicrowave"]}
+  "dO": {t: FloorSteel, e: ["WindowReinforcedDirectional@90"]}
+  "dP": {t: FloorWhite, e: ["Chair@90"]}
+  "dQ": {t: FloorWhite, e: ["Table", "FoodPacketChipsTrash"]}
+  "dR": {t: FloorWhite, e: ["Chair@-90"]}
+  "dS": {t: FloorSteelCheckerLight, e: ["Table", "KitchenReagentGrinder"]}
+  "dT": {t: FloorSteelDirty, e: ["AlwaysPoweredWallLight@180"]}
+  "dU": {t: FloorSteelDirty, e: ["MobHumanWizard"]}
+  "dV": {t: FloorWhite, e: ["AlwaysPoweredWallLight@180"]}
+  "dW": {t: FloorWood, e: ["Carpet", "AlwaysPoweredWallLight@90"]}
+  "dX": {t: FloorSteelDirty, e: ["CrateGenericSteel"]}
+  "dY": {t: FloorDark, e: ["Chair", "MobSyndicateFootsoldier"]}
+  "dZ": {t: FloorDark, e: ["AlwaysPoweredWallLight"]}
+  "d0": {t: FloorSteel, e: ["TableReinforced"]}
+  "d1": {t: FloorSteel, e: ["TargetHuman"]}
+  "d2": {t: FloorSteel, e: ["AlwaysPoweredSmallLight"]}
+  "d3": {t: Plating, e: ["AlwaysPoweredSmallLight@90"]}
+  "d4": {t: FloorWood, e: ["ChairWood"]}
+  "d5": {t: FloorWood, e: ["BookshelfFilled"]}
+  "d6": {t: Plating, e: ["ReinforcedWindow", "Grille", "AlwaysPoweredWallLight"]}
+  "d7": {t: FloorDark, e: ["WeaponCapacitorRecharger", "TableReinforced"]}
+  "d8": {t: FloorDark, e: ["TableReinforced", "Pen"]}
+  "d9": {t: FloorSteel, e: ["Windoor@90"]}
+  "ea": {t: Plating, e: ["MonkeyCubeBox"]}
+  "eb": {t: Plating, e: ["Windoor@90", "Windoor@-90"]}
+  "ec": {t: Plating, e: ["WindowReinforcedDirectional"]}
+  "ed": {t: FloorWhite, e: ["AlwaysPoweredWallLight@-90"]}
+  "ee": {t: FloorSteel, e: ["AlwaysPoweredSmallLight@180"]}
+  "ef": {t: FloorSteel, e: ["Table", "Scalpel"]}
+  "eg": {t: FloorWood, e: ["ChairWood", "MobHumanWizard"]}
+  "eh": {t: FloorDark, e: ["Table"]}
+  "ei": {t: FloorDark, e: ["Table", "WeaponRevolverPython"]}
+  "ej": {t: FloorSteelDirty, e: ["AlwaysPoweredWallLight@90"]}
+  "ek": {t: FloorDark, e: ["Stool"]}
+  "el": {t: FloorDark, e: ["Stool", "MobHumanWizard"]}
+  "em": {t: FloorSteel, e: ["CrateGenericSteel", "SheetGlass1", "TargetHuman", "TargetHuman", "AlwaysPoweredWallLight@-90"]}
+  "en": {t: FloorWhite, e: ["Stool"]}
+  "eo": {t: FloorWood, e: ["WoodDoor", "Carpet", "AlwaysPoweredWallLight@-90"]}
+  "ep": {t: FloorWood, e: ["Carpet", "AlwaysPoweredWallLight"]}
+  "eq": {t: FloorSteel, e: ["Crowbar"]}
+  "er": {t: Plating, e: ["SMESBasic"]}
+  "es": {t: Plating, e: ["AirlockMaint"]}
+  "et": {t: FloorSteel, e: ["WetFloorSign"]}
+  "eu": {t: Plating, e: ["MachineFrame"]}
+  "ev": {t: FloorSteel, e: ["ClosetSteelBase"]}
+  "ew": {t: FloorSteel, e: ["ClosetSteelBase", "ClothingEyesGlasses"]}
+  "ex": {t: FloorSteel, e: ["ClosetSteelBase", "ClothingShoesMartialSandals"]}
+  "ey": {t: FloorSteel, e: ["ClosetSteelBase", "RandomPosterContraband"]}
+  "ez": {t: FloorSteel, e: ["CableApcStack1"]}
+  "eA": {t: FloorSteel, e: ["Rack", "SheetPlasma"]}
+  "eB": {t: Plating, e: ["WallSolid", "Mirror"]}
+  "eC": {t: FloorSteel, e: ["Rack"]}
+  "eD": {t: FloorWood, e: ["MobHumanWizard"]}
+  "eE": {t: FloorSteelCheckerLight, e: ["WoodDoor"]}
+  "eF": {t: FloorSteel, e: ["Rack", "ToolboxMechanicalFilled"]}
+  "eG": {t: FloorSteelCheckerLight, e: ["SinkWide@90"]}
+  "eH": {t: FloorSteelCheckerLight, e: ["AlwaysPoweredWallLight@-90"]}
+  "eI": {t: FloorSteelCheckerLight, e: ["AlwaysPoweredWallLight@90"]}
+  "eJ": {t: FloorSteelCheckerLight, e: ["SinkWide@-90"]}
+  "eK": {t: FloorSteelCheckerLight, e: ["ToiletEmpty@-90", "AlwaysPoweredSmallLight"]}
+  "eL": {t: FloorSteelCheckerLight, e: ["ToiletEmpty@90", "AlwaysPoweredSmallLight"]}
+  "eM": {t: FloorSteel, e: ["AlwaysPoweredWallLight@90", "Rack", "SheetSteel1"]}
+  "eN": {t: FloorSteel, e: ["PortableGeneratorPacman"]}
+  "eO": {t: FloorWood, e: ["Paper"]}
+  "eP": {t: FloorSteel, e: ["CableApcStack1", "AlwaysPoweredWallLight@-90"]}
+  "eQ": {t: FloorWood, e: ["WindowDirectional"]}
+  "eR": {t: FloorReinforced, e: ["Multitool"]}
+  "eS": {t: FloorReinforced, e: ["AlwaysPoweredSmallLight"]}
+  "eT": {t: FloorWood, e: ["MobSkeletonPirate"]}
+  "eU": {t: FloorWood, e: ["WindowDirectional@-90"]}
+  "eV": {t: FloorWood, e: ["Carpet", "AlwaysPoweredWallLight@180"]}
+  "eW": {t: FloorWood, e: ["WindowDirectional@90"]}
+  "eX": {t: FloorSteel, e: ["Table", "AlwaysPoweredWallLight@90"]}
+  "eY": {t: Plating, e: ["ShardGlass", "Grille"]}
+  "eZ": {t: FloorSteel, e: ["WindowReinforcedDirectional", "Table"]}
+  "e0": {t: FloorWhite, e: ["WindowReinforcedDirectional"]}
+  "e1": {t: FloorWhite, e: ["Table", "WindowReinforcedDirectional"]}
+  "e2": {t: FloorGrass, e: ["ShardGlass"]}
+  "e3": {t: FloorWood, e: ["WindowDirectional", "Carpet"]}
+  "e4": {t: FloorWood, e: ["WindowDirectional@90", "Carpet"]}
+  "e5": {t: FloorGrass, e: ["MobSkeletonPirate"]}
+  "e6": {t: FloorWood, e: ["WindowDirectional@-90", "Carpet"]}
+  "e7": {t: FloorWood, e: ["WindowDirectional@180", "Carpet"]}
+  "e8": {t: FloorWood, e: ["AirlockHatch", "Carpet"]}
+  "e9": {t: FloorGrass, e: ["AlwaysPoweredSmallLight"]}
+  "fa": {t: FloorGrass, e: ["WindowReinforcedDirectional"]}
+  "fb": {t: FloorWood, e: ["Windoor", "Carpet"]}
+  "fc": {t: FloorWood, e: ["Flare", "Carpet"]}
+  "fd": {t: Plating, e: ["MobCultWraithHostile"]}
+  "fe": {t: FloorWood, e: ["MobCultWraithHostile", "Carpet"]}
+  "ff": {t: Plating, e: ["ShuttersNormalOpen"]}
+  "fg": {t: Plating, e: ["MobSkeletonPirate"]}
+  "fh": {t: Plating, e: ["AlwaysPoweredWallLight", "MobCultWraithHostile"]}
+  "fi": {t: FloorRockVault, e: ["AlwaysPoweredWallLight"]}
+  "fj": {t: Plating, e: ["Girder"]}
+  "fk": {t: FloorRockVault, e: ["AirlockShuttle"]}
+  "fl": {t: FloorRockVault, e: ["Rack", "Pen"]}
+  "fm": {t: Plating, e: ["CrateGenericSteel"]}
+  "fn": {t: Plating, e: ["Rack"]}
+  "fo": {t: FloorWood, e: ["ChairWood", "MobSkeletonPerson"]}
+  "fp": {t: FloorWood, e: ["ChairWood@90"]}
+  "fq": {t: FloorWood, e: ["TableCarpet", "ImperialPlayingCardDeck"]}
+  "fr": {t: FloorWood, e: ["ChairWood@-90"]}
+  "fs": {t: FloorWood, e: ["VendingMachineCola"]}
+  "ft": {t: FloorSnow}
+  "fu": {t: FloorSnow, e: ["FoodMeat"]}
+  "fv": {t: FloorSnow, e: ["ClothingHandsGlovesCombat"]}
+  "fw": {t: FloorSnow, e: ["ClothingUniformJumpsuitOperative"]}
+  "fx": {t: FloorSnow, e: ["Rack"]}
+  "fy": {t: FloorSnow, e: ["#Rock06"]}
+  "fz": {t: FloorSnow, e: ["#Rock03"]}
+  "fA": {t: FloorShuttleWhite, e: ["WindowReinforcedDirectional@-90"]}
+  "fB": {t: FloorShuttleWhite}
+  "fC": {t: FloorShuttleWhite, e: ["AlwaysPoweredLightLED"]}
+  "fD": {t: FloorShuttleWhite, e: ["Table"]}
+  "fE": {t: FloorShuttleWhite, e: ["ComputerBroken@-90"]}
+  "fF": {t: Plating, e: ["ReinforcedWindow"]}
+  "fG": {t: FloorShuttleWhite, e: ["ImperialGatewayMissionGate"]}
+  "fH": {t: FloorShuttleWhite, e: ["Railing@-90"]}
+  "fI": {t: FloorShuttleWhite, e: ["AlwaysPoweredLightLED@180"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadabaeabafababagaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaeabababababababahabababababababaeababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaabajababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababacababakalalalalalalalalalalababamabababanababakabaoabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaababacabababapababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababaeahababacabahabalalaqarasararataraqalaladababababababababababababaeabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaeauabavanababababawaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababaxababababawalalaqaqayaqaqaqayaqaqaqalalazababahaxaAababababababamababaBabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababaeabaCabaeabababaCaeauabababababababaDakabaEaFaqaqaqaqaqaGaqaqaqaqaFaEababaHababaIaJaKabababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababababaIabababababaaaaaaaaaaaaaaaaaaaaababaxaeabababababababababaLababababamababaMabababaCabaBaEaFaqaqaNaNaOaNaNaNaqaqaPaEababababakababajabababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaababababababanababababagabaaaaaaaaaaaaaaaaababaKababababababababababacabababadababaQababababaIababababaEaraRaqaNaSaTaUaVaNaqaRaraEababaoababababababaIabababababababaaaaaaaaaaaaaWaWaWaWaWaWaWaWaaaaaaaaaaaaaaaWaWaWaWaWaWaWaWaWaWaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaababaXababababaDababababaaaaaaaaaaaaaaaeaYabababababaZahababababababababababababababababababaBabababaEaFaqa0aNa1aTaTa2aNa3aqaFaEaLaJaBaYababababababababababababawaaaaaaaaaaaaaWa4a4a4a5a4a4aWaaaWaWaWaWaWaaaWa6aWaWa6aWaWa7aWaWaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaabababababababakababawaaaaaaaaaaaaafababaZabapabababapabaoabaIaxa8aba9ababbaabaIabaBabababaobaa8akaEaraRaqaNaTbbaTbcaNaqaRaraEazababababababababababababababababaaaaaaaaaaaaaWa4a4bda4a4beaWaWaWa4a4a4aWaWaWaEaWaWaEaWaWaEaWaWaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaabababababababababababaaaaaaaaaaabababababaIabahababababaLababababababbfakabajabababbgabababababaEbhaqaqaNaNaNaNaNaNaqaqaFaEababababababaIabababababaIababababaaaaaaaaaaaaaWa4a4a4a4a4a4bia4a4a4a4a4a4a4bia4a4a5a4a4a4a4a4aWaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaabjababababababababauaaaaaaaaabababababauabbkababababaZabababababaIababababadahababababababblapaEaFaqaqaqaqbmaqaqaqaqaqasaEabababaKabababababababbgabababababaaaaaaaaaaaaaWa4a4a4a4a4a4aWaWaWbna4a4aWaWaWaEaWaWaEaWaWaEaWaWaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaZaXababababababaaaaaaaaabababaoabagabababababaIbaababboababbpaZababababauababaIabaXaBababawalalaqaqaqaqaqaqaqaqaqaqalalabababababababababababababa8ababboaaaaaaaaaaaaaWbnbqbqbqbqbqaWaaaWaWa4aWaWaaaWa6aWaWa6aWaWbraWaWaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababaaaaaaaaaeababababbsbtbkababababababaxbfababababababababaXanaZabababababababababalalalalbualalbualalalalaeabababababababababaIababababababauaaaaaaaaaWaWaWaWaWaWaWaWaWaWaWaWaWbiaWaWaWaWaWaWaWaWaWaWaWaWaWaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababaaaaabaKababaXababaIababbfababababababababaIababanababaIabababapabblababababababalbvaTaTaqbwaTaqaTaTaNalabababababaIababababababababababababaeaaaaaaaWa4a4a5aWbxa4bxa4bxa5aWbya4a4a5aWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaazabababaeabbaababababafaJapababababababababababababababababababajabababababaIabababaXalaTaTaTaqaTaTaqaTaTbwalabababababababababbaabababababababababaaaaaaaWbda4a4a4a4bxa4bxa4bxaWbya4a4a4aWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababababababababababbgabauaIababababababaLabababababababababababababababahblabbgaEaTaqaqaqbzaqaqaqaqbAaEaLababbfabababababababababaIababajabbgaaaaaaaWa4a4a4aWbxa4bxa4bxa4a4bybya4bBaWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaBamababababaCabababaIaBabababababaMaLabababaIabababababaIabababababaIauaDabababababababalaTaqaqbCbDbEbFaqaqbGalabbaabababababauaIababaMabbsabababauababaaaaaWaWaWaWaWaWaWaWaWaWaWaWaWaWaWaWaWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababapahababababababaxababbfabababaXabababababagababaCabababacababababababababauabalbHaqbIbEbFbJbFaqaqbKalababababababababababadabababababakababaBaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababaIababababababababababaIababababajabahabababababababababababaBabagblababababaoababaEaTaqaqaqaqbLbMaqaqbNaEabanbjapabababababaJakababaLabavabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababbkababaKabababababababakababajabaZaZaIababababaxaIagabaMababaIabababababaDabababalabawalaTbOaTaTaqaqaTaTbOa1albpabalaMabababababababaIbtabababababawaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaazabajabababababbfaIabababababboababababababababaXababboababababahabababblababbladabababababalaNaNaNaNbubuaNaNaNaNalababababanababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaEaEaEaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababaJababababababababadabababamabababababababadababababababababbfababbjacabababababalbPbQbRbRaqaqbRbRbSbPalabboabboababababbjaJababababababababaQaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEbTbUbUaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaBapababboabababavabbgabababaoapababaIabbfbfababaIababababalbVbWbWbWbWbValalalalalalalalalalalbXbRbRbRaqaqbRbRbRbXalalalalalalalalalalabagabababaIabababababaaaaaaaaaaaaaaaabYbYbYbYbYbYbYbYbYbYbYbYbYbYbYaaaaaaaEbUbUbUaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababaIaxabababababababaKabababaQabababababababababababalalbRbZbZbZbZbRb0aNb1b1b1b1b1b1b1b1aNb2bRbRbRaqaqbRbRbRb3aNb4b5b5b6b7b8b9b9alalababababaBabanababababaaaaaaaaaaaaaabYbZcabZbZbZbZbZbZcabZcbcccdbYbYbYbYaEaEaEaEaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababababadabababababababababababbfa8abababababacababalcebRbZbZbZbZbRbRaNb1a4cfa4a4cga4b1aNbRchcibRaqaqbRbRbRbRalb5b5b5aNaNb8b9cjckalabbfababababaHaYabaJababaaaaaaaaaaaabYbZbZbZbZbZbZbZbZbZbZbZbZclbYcmcabZaEcabZbZaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaababbgababa9abacabaIabaZajababbjabababababboabaIaQabababaHabalcnbRbZbZbZbZbRbRaNb1a4a4a4a4a4a4b1aNbRbRbRbRcoaqaqaqaqaqbub5b5b5aNcpb8b9b9cqalababababanabavababababawaaaaaaaaaaaabYbZbZbZbZbZbZbZbZbZbZbZbZbZcrbZbZbZaEbZbZbZaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababababamabababababababaaaaaaabababbkababababababababalcsbRbZbZbZbZbRb3aNb1a4a4a4a4a4a4b1aNbRctcubRaqaqaqaqaqaqalb5b5b5cvbZcwb9b9cxalababauaJababaIababababababaaaaaaaaaabYbZbZbZbZbZbZbZbZbZbZbZcyczbYcAcBbZaEbZbZbZaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaazabababababaCabababababakababaaaaaaaZabababbtabababababababalcCbRbZbZbZbZbRbRaNbRcDa4a4a4a4a4bRaNbRcncnbRaqaqaqaqaqaqbub5b5b5aNaNb8b9b9cqalabababamabababababababababaaaaaaaaaabYbZbZcBbZcccccEcFbZcGbZcHcIbYbYbYbYaEaEaEaEaEaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaabababababababaIauabavaoabababcJabaaabcJakabbaabababababababawalcKbRcLbZcMbZbRbRaNbRbRbRbRbRbRbRbRaNbRcNbRbRaqaqbRbRbRbRalb5b5b5b5b5b8cjb9ckalazabababababababaZabafabbaaaaaaaaaaabYbYbYbYbYbYbYbYbYbYbYbYbYbYbYaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaabababababamababababababbjababaZababapababababababababajabababalb2bRbZbZbZbZbRbRaNbRbRbRbRbRbRbRbRaNb2bRbRbRaqaqbRbRbRb3aNb4b5b5cOcPb8b9b9alalababababababababakamababawaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaanababababababababababababaaaaaabgbfaYabcJbjabababababaIababababalbRbRbRbRbRbRbRbRaNcQaTaTaTaTaTaTcRaNbRbRbRbRaqaqbRbRbRbRaNaNaNaNaNaNaNaNaNalalalalalalalaYahagabababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaababaJabaIaxabcSababavabaaaaaaaacJabcTababaaaaaaababaHabababababalcUcUcUbRbRbRbRbRaNaTaTbcaTbcaTbcaTaNbRbRbRbRcoaqbRbRbRbRaNbRbRcVcWbRbRbRcVbRbRaNcXcXcXalalaYabaKabababaDabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaeababaLabababavabababababaaaaaaaaapabababaaaaaaaaaYabababababababalbZcYcZbRbRbRbRb3aNaTaTc0aTc1aTc0aTaNaTc2c2aTaqaqaTc2c2aTaNbRc3c4bRc3c4bRbRbRbRaNcXcXcXcXalababababababababahabaeabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaadababababababababababacbfawaaaaaaaaaaaxabaaaaaaaaaaakabababanababaBalc5c6c6bRbRbRbRbRaNaTaTaTaTbcaTbcaTaNc7ababc8aqaqc7ababc8aNbRbRbRbRbRbRbRc9dabRdbcXcXcXdcalazabababavabababababafababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaabababababacababababavabababababaaaaaaababcJaaaaaaaaaaabauababacababcSalbZcYddbRbRbRbRbRaNaTaTaTaTc0aTc0aTaNc7abacc8aqaqc7ababdeaNbRc3c4bRc3c4bRc9dfb3aNcXcXcXcXalabababababaIadababababbtabakabaeababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaababababababaIabababababaYaMababbpabcSababababaaaaaaaaaaazabababababababalcUcUdgbRbRbRbRbRaNaTaTaTbOaTaTaTaTaNc7aCabdhaqaqc7ababc8aNbRbRbRbRbRbRbRc4bRbRdbcXcXcXdialajabababababababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaababababababaMabaXababaIababababamaxagababababaaaaaaaaabababaQababbsawalalalalaNaNaNdjdjbvaNbvaOaOaNaNaNaNaNaNaNaNaNaNaqaqaNaNaNaNaNb2c3c4bRbRdkbRbRbRbRaNdlcXcXdialabababaYababababababababababanababababbtabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaabaKakababbpaYababababababahababababaaaaazababababaeabahabababaZabababalbZbZalbRdmbRbRbRdndodndndndodndndndndodndndndpaqaqdndndndnaNbRbRbRbRbRdqbRbRdrdsaNdlcXcXdtalababababababababaIabadabababababaMababababaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaazababanababababababaYabababababababaaaaababababababababaDaCabababababalb8b8alduabdvbRbRdndndndndndndndndndndndndndndndndndndndndnaNaNaNaNaNaNaNdjdjaNaNaNaNdbaNalalazababababababahabaxababafaIabababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaafabboababababababaIababa8ababababababaeabababababavabaxauababaIabababbZdwbZbZdxbRdybRbRbRdnaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqdnaNcXcXcXdzdAcXcXcXcXdBdCdCdCdCalalabaAabababacabababaXababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaakabababababababababagabaXabaIababababababababababababababababababababbZaldDbZb8bRbRbRbRbRdnaqbRbRaqbRbRaqbRbRaqbRbRaqbRbRaqbRbRaqdEaNcXcXcXdFcXcXcXcXcXdGdCdCdCdHalacabaKababaIabababababababababapabacaIaba8ababababamajaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaababababaIaBabababaKabababa8abababaxbkababacaZaIagababababaKabababababbZalbZbZb8bRbRbRdIbRdnaqbRbRaqbRbRcobRbRaqbRbRaqbRbRaqbRbRaqdndjcXcXcXdJcXdKcXcXcXdBdCdCdCdLalabababababababababababaIabababababababbkabacabababababaeaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaabacabamabababababakababababababababababbkabababababababaIababababababbZdwbZbZdxbRdmdMbRbRdnaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqdndjcXcXcXcXcXdFcXcXcXdBdCdCdCdNalababababaxababababababababababababababbpababababababbkblabaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaabababababblauababababaIcSabbsababaIababababababababababababa8abababababalb8b8aldOabdvbRbRdndndndndndndndndndndndndndndndndndndndndnaNcXdPdQdRcXdJcXcXcXdBdCdCdCdSalabbfabavabababababababababababaIabaLabaJabaIabababacabababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaabababababababababbpababaLaJabababababababababababababamababababababawalbZbZalbRdybRbRbRdTdndndndndndndndndndndUaqaqdndTaqaqdndndnaNcXcXcXcXdVcXcXcXdVdBdCdCdCalalaba8abababababaIabababababaDabababababababacabababanababababaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaazababababaoaIagababababajabababababababaIababanababababababababacabaYalalalalalalaNdjdjbvaNaNaNaNb8b8b8b8aNaNaNdWaqaNaNaqaqaNaNaNaNaNaNaNaNaNaNaNaNaNaNaNaNalalaebkabababababaLamagblabababababababababababababababaIababababaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaababababacababababababababaIababababaxabaLaDanababaIaXabababababababababalbZbZbZb8bRcXcXcXcXdKaNaTaTaTaTaTaTaNdnaqaqdndnaqaqdXaNb5b5dYb5dZbRdmd0d1d2bRbRd1alalabababagababavabababababababaIababababaxaIababahabacababababaJabaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaKabababaHaXababababababababavabababadafaxababajabbsabakababaIabababababald3bZbZb8bRbRbRbRcsdFaNaTd4aTd5d5aTd6dnaqaqdndnaqaqdnaNb5d7d8b5b5bRbRd9bRbRbRbRalalababababamabaIababababababaxa8abakabababababaXababababababababababaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaazababababababababaIababaLababababaIabababababaxbgamabababababababada8abaleabZbZebbRbRcnbRbRcXaNaTbcaTaTaTaTb8dnaqaqdndnaqaqdnaNb5b5b5b5b5bRdmd0bRbRd1alalabababababbpaKababaoabboababbfababababababaZababababaIabababakahaBababaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaabababababaAababaDabababanababababababababaXaIabbfababababakabababaZababalecececb8bRbRc3bRbRedaNcQc0aTd5d5aTb8dnaqaqdndnaqaqdEaNb4b5b5b5b5bRbRd9bReealalaeabaJaBababababababakababaIababababaXabaIabababadabababbgagababamaHabawaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaababababaIaLaLababaDababababababaLababaoabaKaZababababaIababababababababalbZbZbZb8bRbRefbRcncXaNaTegaTaTaTaTb8dnaqaqdndnaqaqdnaNb5b5eheiehbRdmd0d1alalaLakababakabababababababababababababababbfabababaxaKababababababababbpababaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaabbgaYapbkabafababababaXaIabababanabaCaZabajabababababafabaZababababababalbZbZbZebbRbRc3bRc3cXaNaTbcaTd5d5aTaNejaqaqdndnaqaqdnaNb5b5ekekelbRbRbRalalabababababababababababababababaYababakabababababababaIabajabauabaIaZahagababaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaababababaLabababababa8ababaYabaZaCabaIabababababababababababcSabababawald3bZbZb8bRbRcnbRcncXaNaTc0aTaTaTaTaOaqaqaqdndnaqaqaqbub5b5ehehehbRemalalaeababababababababababababaIababababadaIabababaJababaDabababaBabababababababababaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaababababababaIabababakababaZabababababababababaIabababababaIaYababauabalbZbZbZb8dqcXencXencXaNaTaTbOaTaTaTaNdnaqaqdndnaqaqdnaNb5b5ekekekbRalalabababababababababbjabaYabababababababaDababababapabababababbfababadabababababababaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaabababapaAabahabababavabababaIabababababanbtavababababababababaxabababalalalalalalalalalalalalaNaNaNaNaNaNaNaNaNaOaNaNeoaNaNaNaNaNaNaNaNaNalalalalalalalalalalalalabababababababakabababababababaIababadababaIabacababaLabadabawaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaazabbsabababababababapababababababababababababababababa8avabababababalbZbZbZcabRbRbRbRalbZalbRbRbRd2bRbRbRaqepaqaqaqaqaqaqbRbRbRd2bRbReqalbZalbRbRbRbRbZcabZbZalaHababapabababaIabababauaxababababbgabababababababaHabanadababaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaababababaBabababaIababadabababababababaIabababababaIavaYababababababalbZerbZbZbRbRbRbResbZesbRbRbRbRbRbRbRaqaqaqaqaqaqaqaqdMbRbRbRbRbRetesbZesbRbRbRbRbZbZeubZalabababababababababababahabababababababababababaAadaIabababagabaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababafbfabababbgahabcSababababababblababababababababababababawalbZbZbZbZbRbRbRb3albZalbRevevewexevaNaTaTaTaqaqaTaTaTaNeveweveyevbRalbZalb2bRbRbRbZbZbZbZalazabababababababajababaIabavababababaIabababababababababababababaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaababaDabababababababaXabababaIabababababababaQababababababababababaldDerbZbZbRezbReAalalalaNaNaNeBaNaNaNaTa8aTaqaqaTabaTaNaNaNeBaNaNaNalalaleCbRbRbRbZbZeubZalaoblabadamabababcSbfababababbpababamabababababababababblbfabababaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaababaYababababababababababababababababababababababababaIabababababalbZbZbZbZbRbRbReAalabaldCdCdCdCdCdCaNeDabaTaqaqaTabaTaNdCdCdCdCdCdCalabaleCbRbRbRbZbZbZbZalaxabababaIababababababababbkababbaabababaKabaIabababababababa8abaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaazababababababaLaIabababababababbtababababababababaLababaAabababalbZerbZbZbRbRbReCalabaldCdCdCdCdCdCeEaTabaTaqaqaTacaTeEdCdCdCdCdCdCalabaleCbRbRbRbZbZeuczalababaKabababababababababababaIamababababauagababaDboababababawaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaabababacabababababababababababaBabababaaaabjaKababaHababababababalbZbZbZbZbRbRbReFalabaleGdCdCeHaNaNaNcQabaTaqaqaTaCcRaNaNaNeIdCdCeJalabaleCbRbRbRbZbZbZbZalabababababapababaIabbgababafababababaZababababadabababababababaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaababacabaIabababababababababababababaaaaaaaaaaababababababababawalalbRbRezbRbRbRb3alawaldCdCdCdCeEeKaNaTabaTaqaqaTaLaTaNeLeEdCdCdCdCalawaleMbRbRbRbRbRbRalalakabaKabakabaZababababababaZabababagabaIabababaXabaIapaba8ababaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaDababababababababababaIabababababawaaaaaaaaaaabauabababakabaDababalaldqbRbRbRbReNalabaleGdCdCdCaNaNaNaTabaTaqaqaTabaTaNaNaNdCdCdCeJalabalbRbRbRbRbRbRalalaeabababababapaoababababbgababanaba8abamblababavababababaHababaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaababahaLabaZababababaXababababahababaaaaaaaaabacabababaIababababababalalbRbRbRbRbRalabaldCdCdCdCeEeKaNeOaBaTaqaqaTabaTaNeLeEdCdCdCdCalabalbRbRbRbRePalalabagafabafababaIababbsababaIaQababafababababababababacababaMaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaabababababababaIababababadababababababaaaaaeauabababababbfaBababababacalalalalesalalabaleGdCdCeHaNaNaNeQajaTaqaqaTabeQaNaNaNeIdCdCeJalabalalesalalalalababboababababababababababababababbfabaIabababababaIabababaHaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaazababababamababahabababababaHababababaeababababababababacababababababbtaleReSa4a4alabaldCdCdCdCeEeKaNeTeUaTeVaqaTeWeTaNeLeEdCdCdCdCalabala4a4eSa4alabababababababababababababanababavabababababababababababadababaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaabbfbsababbsabababaHbaaDabababababababaYababababababbfabababababababababawala4a4a4a4alabalalalaNaNaNaNaNaNaNaOaNaNaOaNaNaNaNaNaNaNalalalabala4a4a4a4alabababababaIababababahabaIabaYabagabaLabababababababababaZabaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaabaxabababaIaoababababababababbjababababababababaXaIabababababaIabababababalbZbZbZbZalabababalcnbRb8dnaqaqaqaqaqaqaqaqaqaqdnb8cXdFalabaYabalbZbZbZbZalababababababababanababababaBababaLaIabababababaIababababababaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaababanababaxcSabacabababababaaaaabababababababababababababababababbsanababalababavabalaQavabb8bRbRb8dnaqaqaqaqaqaqaqaqaqaqdnb8cXcXd6abajabalababababalazababapababababababababababababababababababababababaLababaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaazabababababbpabakabaDababaaaaaaaaaxabababakabababababababaYababaJababaZabababababaYaeababavaleXbRb8dna0aNaNbvaNaNbvaNaNa3dnb8cXdFalcSabahaeababababababaZababababababaIabajababababbaababababababababababababawaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababababajababababawaaaaaaaaaaabababababaIabababababaIabababababaIabababababababababababb8bRbRb8dnaqaqbRbRcVbRbRbRaqaqdnb8cXcXeYababababaKapabaZababaZababaLababababababahababaIababababadaIabababababababamaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababababababababababaaaaaaaaaaazabababababababapabaYaAaKababababababababaMababababakahabaleZdmb8dnaqaqbRbRbRbRbRbRaqaqdnb8e0e1ale2aAababababababababababaIa9aXabaKaJababacabababababaMabababababababaxababaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaababadababaIabababababamababaaaaaaababababaDabababaLababababapababababababababaIabahabababababalalbZb8dnaqe3aqaqaqaqaqaqe3aqdnb8czalalavababbkaDabaIabababababababababapapababamabaJaoababababababbkababaHabaBawaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaazabakababababamabababababbaabaaabaYa8ajababababababaIababababboaIababababaHababanababababababaealalb8dne4e5e6aqaqaqaqe4e5e6dnb8alalabaXabababababababbgababaYababagabababaMaIabababblababaIabababaXabababababaKaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaababababababakababaIabababababaeababababbgaIababababababababababadabboababbfababababababboababababalaldnaqe7aqaqaqaqaqaqe7aqdnalalaeabababababababababababababaKabbfabababababababababajababababababaIabababababaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababababababababababababababababababababababanababa8abababababababaIa9abaBababaIbfabababaXababalejdndndnaqaqaqaqdndndndnalababababaKabaIbgabababadaIabababababaIababababavababababababababababaXababaHababaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaazababababababababa9abababababababauababababababbsabbkabanaIababboababababababababaAabaxabababababaZaldnbRdqdnaqaqaqaqdndqbRdnalabababa8aXababababababababababadabababababababababaIabababababababababagababapakaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaabaLabababababaIababababaZaIahababababaIababababababababababaJababababababauabababaLababababadabaLababalb8alalale8alale8alalalb8alabaDababboababbfababababababababboabababaYababababababababababaIabaKabaZababababaeaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaabababababblauababaZababababboaZabababboabababababababbpababababababaIabababababaIababanabababababababaeabalale9aqababaqe9alalabababababaIabababababaIabaQababa8aIabacabababaIababababababajauabababababababapabababaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaabababababababababaxahababbgabababbaabababababababawaaaaabahabaYababababaYaDababababababababaIbgabagabababbsabb8abaqabaXaqabb8ababbfabababababababababababababaKababababababababababaAababababababababababaIabboabababaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaababababaIababbkabababaIabababababaIababababagababaaaaaaabanababababababababa8abababauabapababababababababababb8abaqababaqaXb8ababababababababababababababababafa9ababababababababababamabaIabababababbkababababagadabaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaeaBababakababababababababababababababababababaJababaaabababaaaaabaxabababababaIababaBababababababababauabababadb8fafbfafafbfab8amabaBabababababaJaIababababaLaIababacababaIabababagabababababababababababbfababababababaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaabababababababadababababababababadababababababaIabababababawaaaaaaabbfababababababbfagababaIabababababaIababaLaKalalaqaqaqaqaqaqalalababafabababababababababababababapabababaxababababaIababababababababababababababababawaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaababababaMabababababaIababababababaIababababababababababababaaaaaaaaazabababababajabababababababauabaJabapabababalalfcaqbZaqaqbZaqfcalalazababababauabababababababavabababababababaHabababababababaMabababababababa9abababaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaabahabababaKaIabababababababababababababababababababababababababaaaaabababababababbfababababababababababababaDagabalaqaqbZfdbZbZbZbZaqaqalababababaQaKababababaIabavabababaIaJababbsababababababababanababababababababaxabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaababababababababaYababababababababaXbfabababaIabababbkabaIaoababaeababababababaIababababababababababaIboaBababababalaqbZbZbZbZbZbZbZbZfealababababaIababababababababababababababaQabaIabababababagabababa8abbjabababafbpaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaazabababababababakabababababaIababababababababaQababababanaoabababababavababapabaZabababaIabababababababababababaJalfebZbZbZbZbZbZbZbZaqaladababababababababababababababababaDaba8abagacababafabbjajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaabaDaJababababa9abapaIabababaoabaZababababababababababababababababababbfabababababababababababababaBblababaHadapababalaqaqbZbZbZbZbZbZaqaqalababababababababababababaDaIabaBabababababbgabababacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaahababababaIabaCbgaKabakababababababaXabaIababababahaIcSabbfababbfababababaIabababababababababababababababahabababawalalfcaqbZbZbZbZaqfcalalabababababababaIaXabababaCabababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaabaLababababahabaDabaBabaQabababababaKababababababcSabababababaIahbfavabacaYabakababaIabababababaIababababababababababalalaqbZbZbZbZaqalalaeababaZabababababababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaJaZababababababadboavabcSaIaHabauababacabababababababagabababababababababababababababababababababababababaIababababababalalbWbWbWffalalababaoabaoababababababababaxaXaBababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaabbgabababababababaIblabaBabababababababbfabababaIbkaDababababababama8ababaQbfabababababababababapabaJabababababaKababababalbZbZbZbZbZbZalabababababaIababababababaIababababamababawaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaabababababababbfabababa8abababajababaIabababajababbaabblabaIababapaZabaIababababababababababaIabaLabauababagabababababababalbZbZbZbZbZbZalababababahababababababafabababababababababaaaNaNaNaNaNaNaNaNaNaNaNalalalalalaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaazabababababababavauabababababababababababapababababababagababababaoabamababagabaIababababababababababaIabababababababababalfgcBbZbZcBbZalajcSabababababaBapabaHabaZabababaIanabamabaaaNbZcabZbZbZcabZbZbZfhalbUbUfialaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaabababababaIababababababaIadababababababababababbgabababbpbgabaxabamababababababababajabababababaZabababababababababababawalalalfjfjalalaladabcSabababababaIabababajaHabababababa8aaaaaNbZbZbZbZbZbZfdbZfdbZfkbUflbUalaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaabababababababababamababababababadabaDabaIababababahabababababaIababauababadababababababaxababababaLababababaIababababababanaeabababbfaeabababababababaQaKabadadabajabapababababaaaaaNbZbZbZfdbZbZbZbZfdbZalbUbUbUalaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaHabaXababaKaxabababababbpababaIababababaXababaoabaIabababababababacababaIafagabababaIababababababaCabaYabababaHabacababadabaYababababababbgabaQaIabaLababaZaxabaYaIababababababaaaaaNbZbZbZbZbZfdbZbZbZbZalbUbUbUalaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaababakadababababababababababbfababababababbfabbkababanabababagabababababababababababa9aMabaIaHabababababababagaDabababababapabaxababababababagagabapabababaxabahabababababafaaaaaNfmfmbZfnfnaNaNaNaNcraNalalalalaNaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaababababajabababagamababbgababababbkaDabaQababakababababababababababaBahabaQabababababababababababababababacaIababababababababaLbfakabababababbtababababafaXabanabababababaaaaaNfmfmbZfnfnaNb2bRbRbRbRbRcVbRbRbRaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaakaXabavabagauababababababa8abadababaIabaLabababaIabababaQababababababaIabababajabababaBabababaIababababababababababbkabaIabacabahabaHababababaIabababababababababababawaaaaaNfmfmcBfnfnaNbRaNaNaNaNaNaNaNaNcraNaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaabbjabababababbjababababaKabababababaxabababa8ababboabaIababababahabababababaIababababababaZabbgabaHabababababababababababababaIabagabababababababadababababaLababaaaaaNaNaNaNaNaNaNaNbRaNbRcVbRaTaTaTaTaTbwaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababauababababanababababababababababaLabababababaDabababababaoababababbaabababababababaIabaoababababababababbgabababababaBabaIababaDababababaaaaaNbRcVbRd1d1d1bRbRaNbRbRbRaTaTaTaTaTaTaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbjababababababaIababababababababababababababababababaKabababaIababaAababaIababababapa9ababaQabaQabababapabaHababababaLababababababaZabababaaaaaNbRbRbRbRbRbRbRbRaNbRbRbRaTaTfoaTaTaTaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababa8ababababaIababapaMabaIababababababababababaXabaxababababahadabababbfababababaxabaIaBaLbgababaIabababababamababababboaba9awaaaaaNbRbRbRbRbRbRbRbRaNaTaTaTaTfpfqfraTaTaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababababapabaYabababababababaBabaIababadababaBabababababbaahabajababababababababababadababababababababababaBabababbtababababaaaaaNd1bRbRbRbRbRbRbRaNfsbcbcaTbOc0aTaTaTaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaftftftftaaaaaaaaaaaaaaaaababababababababababababaXabababblababababababababababaIabababababaIabaBababababababababababababababababaIaxavababaBaIababababaaaaaNd1bRbRbRbRbRbRbRaNaNaNaNaEaEaEaEaEaEaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaftftftftftftftftftaaaaaaaaaaaaaaaaaaaXabababaDakaMabaIadababajabaDabababababaIababababaBababaxababbaabababababaIabababaHaZabaIabava8abbfabaCaLababaKabakababababaaaaaNd1bRbRbRdqbRbRbRaNaaaaaaaaababbpaxababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaftftftftftftftftftftaaaaaaaaaaaaaaaaaaaaabababababababbfababababaIabababababababababababajababababababababababababblabababababababababababaQabababababababababbfabaaaaaNaNaNaNaNaNaNaNaNaNaaaaabaeababababababaeboaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaftftftftfuftftftftaaaaaaftfvfwaaaaaaaaaaaabjaXakabababababababababababababblabauababababababaQabaIabbfababababaYabababbgababavabaHabaoaIababbkababaIababababaCabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababancSababblabaAaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaafxftftfuftfufyftftaaaaftftftftftftaaaaaaaaaaaDbkabababauababaKaYababababaIababadababaIababababaHabababa8ababababbpababababababababababababbtabababababababaQababaaaaaaaaaaaaaaaaaaaaaaaaaaaaabanababababababababababaZaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaafxftftftfuftftftaaaaaaftftfzftftftaaaaaaaaaaaaababababababaIababababababababababababacababababababababababababbjababaXabababababababbfabababababababababaXabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaabadabababaIababbsabababaDabaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaafxfuftftftftftftaaaaaaftftftftftftaaaaaaaaaaaaaaabababababababababaQababaZabamabababababbkabbkabababaEaEaEaEaEaEdwaEaEaEaEazabapababababadabaIababbgabababababawaaaaaaaaaaaaaaaaaaaaaaaaaaabababababababababcSababababawaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaftftftftftfuftftftftftftfuftftftaaaaaaaaaaaaaaabababababababababaIabababababababababababababaKabbZfAfBfCfBfBfBfBfDfCfEfFabababaKabacacbtabababababababaXababaaaaaaaaaaaaaaaaaaaaaaaaaaababaBababapabbgababababamacaHababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaftftftftftftftftftftftfyftaaaaaaaaaaaaaaaaaabjababababababakababababaXabababababababababababbZfAfBfBfBfBfBfBfDfBfDfFabaga8ababakababababababaAababadabaaaaaaaaaaaaaaaaaaaaaaaaaaaaazabababababakabababaIaCaXababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaftftftftaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababahabababababababababababababababbjabababbZfAfBfGfBfBfBfBfHfBfDfFababababaAababababababa9axaJabawaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababaxababbfabababababababababadabaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaxababbtabababboabaCabbjabaaaaaaaaaacSabbobZfAfBfBfBfBfBfBfDfBfDfFajabababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababababaXababbgajabababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabjababacababaaaaaaaaaaaaaaaaaaaaaaaabkbZfAfBfIfBfBfBfBfDfIfEfFaaaaaaaabjafabauabababajabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabakaaabbjabababa8abababavabama9aaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaEaEaEaEaEdwaEaEaEaEaaaaaaaaaaaaababaAababavabajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababadbjababaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababbjabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababaXaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

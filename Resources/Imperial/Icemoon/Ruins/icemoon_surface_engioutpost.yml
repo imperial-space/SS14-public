@@ -1,0 +1,81 @@
+# Сконвертировано из icemoon_surface_engioutpost.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 20
+height: 19
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: Plating, e: ["WallCult"]}
+  "c": {t: Plating, e: ["WallSolid"]}
+  "d": {t: Plating, e: ["PortableGeneratorPacman"]}
+  "e": {t: Plating}
+  "f": {t: Plating, e: ["AlwaysPoweredWallLight"]}
+  "g": {t: Plating, e: ["SpaceHeaterAnchored"]}
+  "h": {t: FloorIce}
+  "i": {t: FloorSnow, e: ["WindowReinforcedDirectional@90", "StatueVenusRed"]}
+  "j": {t: FloorSteel, e: ["TableReinforced", "RCDAmmo", "RCDAmmo"]}
+  "k": {t: FloorSteel}
+  "l": {t: FloorSteel, e: ["Protolathe"]}
+  "m": {t: FloorReinforced}
+  "n": {t: FloorReinforced, e: ["AirCanister", "AlwaysPoweredSmallLight"]}
+  "o": {t: FloorReinforced, e: ["OxygenCanister", "AlwaysPoweredSmallLight"]}
+  "p": {t: FloorSnow, e: ["WindowReinforcedDirectional@90", "Snowball"]}
+  "q": {t: FloorSteel, e: ["TableReinforced", "ImperialTapeRecorderSnowEngie"]}
+  "r": {t: Plating, e: ["Catwalk"]}
+  "s": {t: Plating, e: ["MobRandomServiceCorpse", "RCD", "Catwalk"]}
+  "t": {t: FloorSnow, e: ["WindowReinforcedDirectional@90"]}
+  "u": {t: FloorSteel, e: ["Autolathe"]}
+  "v": {t: FloorSteel, e: ["ClothingUniformJumpsuitChiefEngineer"]}
+  "w": {t: FloorSteel, e: ["CircuitImprinter"]}
+  "x": {t: Plating, e: ["ReinforcedWindow", "Grille", "Firelock"]}
+  "y": {t: Plating, e: ["ReinforcedWindow", "Grille"]}
+  "z": {t: FloorSteel, e: ["AirlockEngineering"]}
+  "A": {t: Plating, e: ["WallSolid", "RandomPosterLegit"]}
+  "B": {t: FloorSteel, e: ["AlwaysPoweredWallLight"]}
+  "C": {t: FloorSteel, e: ["AirCanister"]}
+  "D": {t: FloorSteel, e: ["AlwaysPoweredWallLight@90"]}
+  "E": {t: Plating, e: ["ReinforcedWindow", "Grille", "Firelock", "AlwaysPoweredWallLight@180"]}
+  "F": {t: FloorSteel, e: ["MobCultWraithHostile"]}
+  "G": {t: FloorSteel, e: ["Firelock"]}
+  "H": {t: FloorSteel, e: ["TeslaCoil"]}
+  "I": {t: PlatingSnow}
+  "J": {t: FloorSteel, e: ["BookRandom", "Table"]}
+  "K": {t: FloorReinforced, e: ["PlasmaReinforcedWindowDirectional", "PlasmaReinforcedWindowDirectional@180", "PlasmaReinforcedWindowDirectional@-90"]}
+  "L": {t: FloorReinforced, e: ["PlasmaReinforcedWindowDirectional@180"]}
+  "M": {t: FloorReinforced, e: ["PlasmaReinforcedWindowDirectional", "PlasmaReinforcedWindowDirectional@90", "PlasmaReinforcedWindowDirectional@180"]}
+  "N": {t: FloorSteel, e: ["AlwaysPoweredWallLight@-90"]}
+  "O": {t: FloorSteel, e: ["Table", "FlashlightLantern"]}
+  "P": {t: FloorSteel, e: ["PDA"]}
+  "Q": {t: Plating, e: ["Emitter", "Catwalk"]}
+  "R": {t: FloorIce, e: ["MobRandomEngineerCorpse"]}
+  "S": {t: Plating, e: ["TableReinforced", "Firelock", "ShardGlass"]}
+  "T": {t: FloorSteel, e: ["ChairPilotSeat@90"]}
+  "U": {t: FloorSteel, e: ["ChairPilotSeat@-90"]}
+  "V": {t: Plating, e: ["WallSolidRust"]}
+  "W": {t: FloorReinforced, e: ["AirCanister", "AlwaysPoweredSmallLight@180"]}
+  "X": {t: FloorSteel, e: ["ChairPilotSeat@90", "AlwaysPoweredWallLight@90"]}
+  "Y": {t: Plating, e: ["WallIce"]}
+  "Z": {t: FloorSteel, e: ["WaterCooler"]}
+  "0": {t: FloorSteel, e: ["MobRandomEngineerCorpse"]}
+  "1": {t: FloorSteel, e: ["Girder"]}
+  "2": {t: Plating, e: ["WallSnowCobblebrick"]}
+  "3": {t: Plating, e: ["AlwaysPoweredWallLight@-90"]}
+rows:
+- "aaaaaaaaabbccccaaaaa"
+- "aaaaaaaaccdefgcahaaa"
+- "cccccccccijkklchhhaa"
+- "cmnmcmomcpqrskchhhaa"
+- "cmmmcmmmctuvkwchhhha"
+- "cxxxcxxxccyzyychhhha"
+- "AkkkBkCkxkkkkkchhhhh"
+- "xkkkkkkkbDkkkkyhhhhh"
+- "EkkkkkFkGkkkHkyIIIII"
+- "bkkkJkkkGkKLMNbhhhhh"
+- "xkkkOkkPGkPkkkyIIIII"
+- "xkkkkkkkckkQkkyhhhhh"
+- "ckkkkkkkxkkkkkbhhRhh"
+- "cxxxAxxxcAyzySbchhha"
+- "cmmmcmmmcTkkkkUVhhaa"
+- "cmWmcmWmcXkkFkUchaaa"
+- "ccccccccYZkk01kYhhaa"
+- "aaaaaaaacVkY2232hhaa"
+- "aaaaaaaaaIIIhhhhhaaa"

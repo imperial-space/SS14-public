@@ -1,0 +1,261 @@
+{
+   "adventure_name" : "В космосе дрейфует яхта.",
+   "author" : "Kinnebian",
+   "deep_scan_description" : "",
+   "loot_categories" : [
+      "cash",
+      "drugs"
+   ],
+   "nodes" : [
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Вы пролетаете мимо...",
+               "exit_node" : "FAIL",
+               "key" : "choice 0",
+               "name" : "Не обращать внимания, не стоит она того."
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Вы подлетаете к яхте и облетаете её...",
+               "exit_node" : "Looks like the doors are sealed shut.",
+               "key" : "choice 4",
+               "name" : "Рассмотреть поближе!"
+            }
+         ],
+         "description" : "Вы видите самую обычную на вид яхту, парящую над вами.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/space_yacht/0.png",
+         "name" : "A yacht in space?"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 10,
+               "delay_message" : "Вы пытаетесь выбить дверь...",
+               "exit_node" : "You destroyed the drone.",
+               "key" : "choice 2",
+               "name" : "Попробовать выбить дверь!"
+            },
+            {
+               "delay" : 20,
+               "delay_message" : "Вы пытаетесь выбить вентиляцию...",
+               "exit_node" : "The music grows louder..",
+               "key" : "choice 3",
+               "name" : "Попробовать выбить вентиляцию."
+            },
+            {
+               "delay" : 5,
+               "delay_message" : "Летим...",
+               "exit_node" : "FAIL",
+               "key" : "choice 5",
+               "name" : "Улететь, туда никак не пробраться..."
+            },
+            {
+               "delay" : 5,
+               "delay_message" : "Сварка...",
+               "exit_node" : "The music grows louder..",
+               "key" : "choice 14",
+               "name" : "Разварить вентиляцию.",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "welder",
+                     "value" : 1
+                  }
+               ]
+            }
+         ],
+         "description" : "Вы подлетаете к «лодке» и видите, что все двери наглухо заперты и заварены. Кажется, внутри... играет музыка? Есть и заваренная вентиляция. Можно попробовать выбить её сильным ударом, но надёжнее разварить сваркой.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/space_yacht/1.png",
+         "name" : "Looks like the doors are sealed shut."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 5,
+               "delay_message" : "Летим...",
+               "exit_node" : "You fall down!",
+               "key" : "choice 6",
+               "name" : "Вперёд!"
+            },
+            {
+               "delay" : 5,
+               "delay_message" : "Летим...",
+               "exit_node" : "Looks like the doors are sealed shut.",
+               "key" : "choice 7",
+               "name" : "Повернуть назад."
+            }
+         ],
+         "description" : "Чем глубже вы забираетесь в вентиляцию, тем громче музыка... может, стоит вернуться?",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "The music grows louder.."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "A rockin' party.",
+               "key" : "choice 8",
+               "name" : "Посмотреть в окно."
+            },
+            {
+               "delay" : 5,
+               "delay_message" : "Летим...",
+               "exit_node" : "The music grows louder..",
+               "key" : "choice 9",
+               "name" : "Убраться оттуда."
+            },
+            {
+               "delay" : 0,
+               "delay_message" : "Роемся...",
+               "exit_node" : "Drugs and cash!",
+               "key" : "choice 10",
+               "name" : "Порыться в столе, открыв его ключом.",
+               "requirements" : [
+                  {
+                     "operator" : "==",
+                     "quality" : "HASKEY",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Берём пробу...",
+               "exit_node" : "The atmospherics scan",
+               "key" : "choice 11",
+               "name" : "Взять пробу атмосферы."
+            },
+            {
+               "delay" : 30,
+               "delay_message" : "Громим всё вокруг...",
+               "exit_node" : "You wrecked yourself.",
+               "key" : "choice 13",
+               "name" : "Разнести тут всё к чертям!"
+            }
+         ],
+         "description" : "Пока вы ползёте по вентиляции космической яхты, решётка проваливается! Вы падаете в пустую комнату, доверху заполненную плазмой! Здесь стол и картотечный шкаф, а окно выходит на главный зал яхты. Музыка уже оглушает — какая-то ужасная смесь морских песен и электроники.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/space_yacht/3.png",
+         "name" : "You fall down!"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 15",
+               "name" : "Чёрт."
+            }
+         ],
+         "description" : "Пока вы громите комнату, на вас опрокидывается картотечный шкаф и раздавливает хрупкий дорогой дрон. Отлично сработано, идиот.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/space_yacht/4.png",
+         "name" : "You wrecked yourself."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 30,
+               "delay_message" : "Воруем...",
+               "exit_node" : "WIN",
+               "key" : "choice 17",
+               "name" : "Вернуться с добычей."
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "You fall down!",
+               "key" : "choice 18",
+               "name" : "Напоследок осмотреться."
+            }
+         ],
+         "description" : "Порывшись в ящике, вы обнаруживаете, что хозяин хранит здесь все свои наркотики и наличные. Вам повезло!",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/space_yacht/5.png",
+         "name" : "Drugs and cash!"
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "You fall down!",
+               "key" : "choice 16",
+               "name" : "Схватить ключ и вернуться к столу.",
+               "on_selection_effects" : [
+                  {
+                     "effect_type" : "Set",
+                     "quality" : "HASKEY",
+                     "value" : 1
+                  }
+               ]
+            },
+            {
+               "delay" : 0,
+               "exit_node" : "Weak.",
+               "key" : "choice 19",
+               "name" : "Постучать в окно!"
+            }
+         ],
+         "description" : "Глядя в окно, вы видите около двадцати плазменов, танцующих на диско-площадке. Похоже, им весело, и никто вас не заметил. О, смотрите! Прямо рядом с вами на полу лежит ключ!",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "A rockin' party."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "A rockin' party.",
+               "key" : "choice 20",
+               "name" : "Ну и ладно."
+            }
+         ],
+         "description" : "Вы слабо стучите в окно, но за грохочущей музыкой никто не слышит.",
+         "image" : "default",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/default.png",
+         "name" : "Weak."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "FAIL_DEATH",
+               "key" : "choice 21",
+               "name" : "Блин."
+            }
+         ],
+         "description" : "Вы врезаетесь в дверь, и экран краснеет. Похоже, вы умудрились уничтожить дрон, отличная работа.\n\n\nИдиот.",
+         "image" : "signal_lost",
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/signal_lost.png",
+         "name" : "You destroyed the drone."
+      },
+      {
+         "choices" : [
+            {
+               "delay" : 0,
+               "exit_node" : "You fall down!",
+               "key" : "choice 22",
+               "name" : "Хм."
+            }
+         ],
+         "description" : "100% плазма, битком. Это точно жилище каких-то любителей плазменных вечеринок.",
+         "image" : null,
+         "image_path" : "/Textures/Imperial/Exodrone/Adventures/space_yacht/9.png",
+         "name" : "The atmospherics scan"
+      }
+   ],
+   "required_site_traits" : [
+      "in space"
+   ],
+   "scan_band_mods" : {
+      "Plasma absorption band" : 5
+   },
+   "starting_node" : "A yacht in space?",
+   "starting_qualities" : {},
+   "triggers" : [],
+   "version" : 1
+}

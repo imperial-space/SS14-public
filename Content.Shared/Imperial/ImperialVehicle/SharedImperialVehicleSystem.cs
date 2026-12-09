@@ -104,7 +104,7 @@ public abstract partial class SharedImperialVehicleSystem : EntitySystem
             return;
         }
 
-        if (TryComp<InputMoverComponent>(uid, out var _))
+        if (HasComp<InputMoverComponent>(uid))
             UpdateDrawDepth(uid, GetDrawDepth(args.Component, component));
     }
 
@@ -210,7 +210,7 @@ public abstract partial class SharedImperialVehicleSystem : EntitySystem
         if (pilotComponent.Vehicle != null && args.Container.Owner != pilotComponent.Vehicle)
         {
             args.Cancel();
-            _popup.PopupEntity(Loc.GetString("imperial-vehicle-cannot-insert-pilot"), uid, uid);
+            _popup.PopupPredicted(Loc.GetString("imperial-vehicle-cannot-insert-pilot"), uid, uid);
         }
     }
 
@@ -229,6 +229,16 @@ public abstract partial class SharedImperialVehicleSystem : EntitySystem
         args.Cancelled = true;
     }
 
+
+    /// <summary>Скорость под всадником (ездовые звери берут свою).</summary>
+    public void SetSpeeds(EntityUid uid, float walk, float sprint, ImperialVehicleComponent? component = null)
+    {
+        if (!Resolve(uid, ref component))
+            return;
+        component.BaseWalkSpeed = walk;
+        component.BaseSprintSpeed = sprint;
+        Dirty(uid, component);
+    }
 
     public void SetupRider(EntityUid vehicleUid, EntityUid riderUid, ImperialVehicleComponent component)
     {
@@ -271,7 +281,7 @@ public abstract partial class SharedImperialVehicleSystem : EntitySystem
         _transform.SetLocalPosition(riderUid, Vector2.Zero);
         _transform.SetLocalRotation(riderUid, Angle.Zero);
 
-        if (TryComp<InputMoverComponent>(vehicleUid, out var mover))
+        if (HasComp<InputMoverComponent>(vehicleUid))
         {
             UpdateDrawDepth(vehicleUid, GetDrawDepth(Transform(vehicleUid), component));
         }
@@ -293,10 +303,14 @@ public abstract partial class SharedImperialVehicleSystem : EntitySystem
 
         EnsureComp<PullableComponent>(riderUid);
 
-        _transform.AttachToGridOrMap(riderUid);
+        // При удалении карты переставлять водителя уже некуда.
+        if (!TerminatingOrDeleted(Transform(vehicleUid).MapUid))
+        {
+            _transform.AttachToGridOrMap(riderUid);
 
-        _transform.SetWorldPosition(riderUid, _transform.GetWorldPosition(vehicleUid));
-        _transform.SetWorldRotation(riderUid, _transform.GetWorldRotation(vehicleUid));
+            _transform.SetWorldPosition(riderUid, _transform.GetWorldPosition(vehicleUid));
+            _transform.SetWorldRotation(riderUid, _transform.GetWorldRotation(vehicleUid));
+        }
 
         if (TryComp<InputMoverComponent>(riderUid, out var inputMover))
         {

@@ -1,0 +1,32 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "keycard"
+                   },
+                   {
+                       "name":  "keycardpad0"
+                   },
+                   {
+                       "name":  "keycardpad1"
+                   },
+                   {
+                       "name":  "passpad0",
+                       "delays":  [
+                                      [
+                                          1.5,
+                                          1.5
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "passpad1"
+                   }
+               ]
+}

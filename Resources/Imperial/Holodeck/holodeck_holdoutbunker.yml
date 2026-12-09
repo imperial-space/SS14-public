@@ -1,0 +1,24 @@
+# Сконвертировано из holodeck_holdoutbunker.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorAsteroidSand, e: ["FoamedIronMetal", "WindowDirectional@-90"]}
+  "b": {t: FloorAsteroidSand, e: ["FoamedIronMetal", "WindowDirectional@90"]}
+  "c": {t: FloorAsteroidSand, e: ["FoamedIronMetal"]}
+  "d": {t: FloorAsteroidSand}
+  "e": {t: FloorAsteroidSand, e: ["Table", "Ointment"]}
+  "f": {t: FloorAsteroidSand, e: ["Table", "WeaponCapacitorRecharger"]}
+  "g": {t: FloorAsteroidSand, e: ["Table", "WeaponLaserGun"]}
+  "h": {t: FloorAsteroidSand, e: ["Table", "Brutepack", "Soap"]}
+rows:
+- "abcddddde"
+- "abcdddddf"
+- "abcdddddg"
+- "abcdddddd"
+- "abcdddddg"
+- "abcdddddg"
+- "abcdddddd"
+- "abcdddddg"
+- "abcdddddf"
+- "abcdddddh"

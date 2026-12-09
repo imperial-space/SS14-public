@@ -1,0 +1,9 @@
+- files: ["earth_rumble.ogg", "earth_rumble_distant1.ogg", "earth_rumble_distant2.ogg", "earth_rumble_distant3.ogg", "earth_rumble_distant4.ogg", "engine_alert3.ogg", "metal_creak.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/BandaStation (sound/ambience/earth_rumble, sound/machines/engine_alert, sound/misc)"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["aurora_caelus.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Music for Manatees by Kevin MacLeod, cropped and faded for tgstation (sound/ambience/aurora_caelus)"
+  source: "https://github.com/tgstation/tgstation"

@@ -1,0 +1,240 @@
+# Шпион TG: code/modules/antagonists/spy/*.dm.
+
+- type: antag
+  id: ImperialSpy
+  name: roles-antag-imperial-spy-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-imperial-spy-objective
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3h
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleImperialSpy
+  name: roles-antag-imperial-spy-name
+  components:
+  - type: MindRole
+    antagPrototype: ImperialSpy
+    exclusiveAntag: true
+    roleType: SoloAntagonist
+    sortWeight: 50
+  - type: ImperialSpyRole
+  - type: RoleBriefing
+    briefing: imperial-spy-briefing
+
+# Динамика «Spies»: шпионы с начала смены, примерно один на 15 игроков.
+- type: entity
+  parent: BaseGameRule
+  id: ImperialSpy
+  components:
+  - type: GameRule
+    minPlayers: 10
+  - type: ImperialSpyRule
+  - type: AntagSelection
+    agentName: roles-antag-imperial-spy-name
+    definitions:
+    - prefRoles: [ ImperialSpy ]
+      min: 1
+      max: 4
+      playerRatio: 15
+      lateJoinAdditional: false
+      blacklist:
+        components:
+        - AntagImmune
+      mindRoles:
+      - MindRoleImperialSpy
+
+# Режим «Шпионы»: forcepreset spies.
+- type: gamePreset
+  id: ImperialSpies
+  alias:
+  - spies
+  - imperialspies
+  name: imperial-spies-preset-title
+  description: imperial-spies-preset-description
+  showInVote: false
+  minPlayers: 10
+  rules:
+  - ImperialSpy
+  - ImperialObsessed
+  - SubGamemodesRuleNoWizard
+  - BasicStationEventScheduler
+  - MeteorSwarmScheduler
+  - SpaceTrafficControlEventScheduler
+  - BasicRoundstartVariation
+
+# /datum/action/backup_uplink
+- type: entity
+  parent: BaseAction
+  id: ActionImperialSpyCreateUplink
+  name: Создать аплинк
+  description: Превратите КПК, ручку или наушник в руке в шикарный шпионский аплинк.
+  components:
+  - type: Action
+    icon:
+      sprite: Objects/Devices/communication.rsi
+      state: old-radio
+  - type: InstantAction
+    event: !type:ImperialSpyCreateUplinkEvent
+
+# --- Цели ---
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseImperialSpyObjective
+  components:
+  - type: Objective
+    issuer: objective-issuer-imperial-spy
+    difficulty: 1
+  - type: RoleRequirement
+    roles:
+    - ImperialSpyRole
+
+# objective/custom: текст из spy_objective.json.
+- type: entity
+  parent: BaseImperialSpyObjective
+  id: ImperialSpyCustomObjective
+  description: Задание от нанимателей. Выполнение оценивается на их усмотрение.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Misc/folders.rsi
+      state: folder-colormap
+  - type: ImperialSpyCustomObjective
+
+# objective/protect (no_failure).
+- type: entity
+  parent: [BaseImperialSpyObjective, BaseKeepAliveObjective]
+  id: ImperialSpyProtectObjective
+  description: Цель должна дожить до конца смены.
+  components:
+  - type: Objective
+    unique: true
+    icon:
+      sprite: Objects/Misc/folders.rsi
+      state: folder-white
+  - type: TargetObjective
+    title: imperial-spy-objective-protect
+  - type: PickRandomPerson
+
+# objective/martyr
+- type: entity
+  parent: BaseImperialSpyObjective
+  id: ImperialSpyMartyrObjective
+  name: Умрите славной смертью.
+  description: Не оставляйте следов.
+  components:
+  - type: Objective
+    unique: true
+    icon:
+      sprite: Mobs/Ghosts/ghost_human.rsi
+      state: icon
+  - type: DieCondition
+
+# objective/hijack
+- type: entity
+  parent: [BaseImperialSpyObjective, BaseLivingObjective]
+  id: ImperialSpyHijackObjective
+  name: Угоните эвакуационный шаттл.
+  description: На шаттле не должно остаться лояльного экипажа.
+  components:
+  - type: Objective
+    unique: true
+    icon:
+      sprite: Objects/Tools/emag.rsi
+      state: icon
+  - type: HijackShuttleCondition
+
+# objective/escape
+- type: entity
+  parent: [BaseImperialSpyObjective, BaseLivingObjective]
+  id: ImperialSpyEscapeObjective
+  name: Улетите на эвакуационном шаттле живым и свободным.
+  description: Не появляйтесь в наручниках.
+  components:
+  - type: Objective
+    unique: true
+    icon:
+      sprite: Structures/Furniture/chairs.rsi
+      state: shuttle
+  - type: EscapeShuttleCondition
+
+# --- /datum/uplink_item/spy_unique: награды только для шпионов ---
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardBowman
+  item: ClothingHeadsetAltSyndicate
+  cost: 1
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardMegaphone
+  item: Megaphone
+  cost: 1
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardCombatGloves
+  item: ClothingHandsGlovesCombat
+  cost: 1
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardKudzu
+  item: KudzuFlowerFriendly
+  cost: 5
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardCombatKnife
+  item: CombatKnife
+  cost: 5
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardMosin
+  item: WeaponSniperMosin
+  cost: 12
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardKammerer
+  item: WeaponShotgunKammerer
+  cost: 12
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardBulldog
+  item: WeaponShotgunBulldog
+  cost: 12
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardCobra
+  item: WeaponPistolCobra
+  cost: 12
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardViper
+  item: WeaponPistolViper
+  cost: 5
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardRocketLauncher
+  item: WeaponLauncherRocket
+  cost: 11
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardBuckshot
+  item: BoxLethalshot
+  cost: 1
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardKatana
+  item: Katana
+  cost: 13
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardMedkit
+  item: MedkitCombatFilled
+  cost: 5
+
+- type: imperialSpyReward
+  id: ImperialSpyRewardSleepingCarp
+  item: BoxSleepingCarpKit
+  cost: 17

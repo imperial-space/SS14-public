@@ -1,0 +1,149 @@
+# Флора Ледяной луны TG: weighted_flora_spawn_list из IcemoonCaves.dm.
+# Трава (flora/grass/both) — декали снежных кустов в биоме, ели — ванильные FloraTreeSnow / FloraTreeConifer.
+
+# flora/ash/chilly: голубые плоды, дают ледяной перец.
+- type: entity
+  id: ImperialIcemoonChillyFlora
+  parent: ImperialAshFloraBase
+  suffix: Icemoon
+  name: упругая травянистая поросль
+  description: Пучок ярких упругих голубых плодоносящих растений. Холод им, похоже, нипочём.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/flora.rsi
+    layers:
+    - state: chilly_pepper1
+  - type: MegafaunaAppearance
+    baseState: chilly_pepper1
+  - type: LavalandFlora
+    baseState: chilly_pepper
+    variants: 2
+    amountHigh: 3
+    harvestTime: 1.5
+    regrowthLow: 240
+    regrowthHigh: 550
+    products:
+      FoodChillyPepper: 1
+    harvestedName: icemoon-flora-chilly-harvested
+    harvestedDesc: icemoon-flora-chilly-harvested-desc
+
+# flora/rock/icy: базальтовая глыба, подкрашенная rgb(204,233,235).
+- type: entity
+  id: ImperialIcemoonIcyRock
+  parent: ImperialLavalandRock
+  suffix: Icemoon
+  name: ледяная глыба
+  description: Обледеневший камень.
+  components:
+  - type: IcemoonSculptable
+  - type: Sprite
+    sprite: Imperial/lava/decor/rocks.rsi
+    color: "#CCE9EB"
+    layers:
+    - state: basalt1
+
+# flora/rock/pile/icy
+- type: entity
+  id: ImperialIcemoonIcyRockPile
+  parent: ImperialLavalandRockPile
+  suffix: Icemoon
+  name: груда ледяных камней
+  description: Груда обледеневших камней.
+  components:
+  - type: Sprite
+    sprite: Imperial/lava/decor/rocks.rsi
+    color: "#CCE9EB"
+    layers:
+    - state: lavarocks1
+
+# flora/tree/dead: сухие деревья (пресет «лес»).
+- type: entity
+  parent: BaseTreeSnow
+  id: ImperialIcemoonDeadTree
+  name: сухое дерево
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/dead_trees.rsi
+    offset: 0,0.5
+    layers:
+    - state: tree_1
+      map: ["random"]
+  - type: RandomSprite
+    available:
+    - random:
+        tree_1: ""
+        tree_2: ""
+        tree_3: ""
+
+# flora/bush/flowers_pp: фиолетовые цветы.
+- type: entity
+  id: ImperialIcemoonFlowerBush
+  name: цветы
+  description: Фиолетовые цветы, чудом пробившиеся сквозь снег.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    sprite: Imperial/Icemoon/pp_flowers.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: ppflowers_1
+      map: ["random"]
+  - type: RandomSprite
+    available:
+    - random:
+        ppflowers_1: ""
+        ppflowers_2: ""
+        ppflowers_3: ""
+
+# mob/living/basic/tree: злобная ель (1% лесных спавнов).
+- type: entity
+  parent: [ BaseMobAsteroid, MobBloodstream ]
+  id: MobImperialIcemoonTree
+  name: ель
+  description: Озлобленное древоподобное существо. Кажется, оно не любит праздники...
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/tree_mob.rsi
+    offset: 0,1
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: pine_1
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: pine_1
+      Dead:
+        Base: pine_1
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      250: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Blunt: 10
+  - type: IcemoonTreeMob
+  - type: IcemoonDeathDrops
+    drops:
+    - MaterialWoodPlank
+  - type: LavalandMegafaunaSleep
+  - type: LavalandStormImmune

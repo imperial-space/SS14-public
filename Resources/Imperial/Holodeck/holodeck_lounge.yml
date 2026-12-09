@@ -1,0 +1,55 @@
+# Сконвертировано из holodeck_lounge.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorSteel, e: ["TableWood", "CigarCase", "Lighter"]}
+  "b": {t: FloorSteel, e: ["TableWood", "LampGold"]}
+  "c": {t: FloorSteel}
+  "d": {t: FloorSteel, e: ["ChairWood"]}
+  "e": {t: FloorSteel, e: ["DisposalUnit", "LightPostSmall"]}
+  "f": {t: FloorSteel, e: ["TableWood", "PaperBin10"]}
+  "g": {t: FloorSteel, e: ["ChairWood@90"]}
+  "h": {t: FloorSteel, e: ["TableCarpet"]}
+  "i": {t: FloorSteel, e: ["TableCarpet", "ImperialPlayingCardDeck"]}
+  "j": {t: FloorSteel, e: ["ChairWood@-90"]}
+  "k": {t: FloorSteel, e: ["TableCarpet", "DiceBag"]}
+  "l": {t: FloorSteel, e: ["ChairWood@180"]}
+  "m": {t: FloorSteel, e: ["ChairWood@180", "LightPostSmall"]}
+  "n": {t: FloorSteel, e: ["WindowReinforcedDirectional"]}
+  "o": {t: FloorSteel, e: ["LightPostSmall"]}
+  "p": {t: FloorSteel, e: ["WindowReinforcedDirectional@90"]}
+  "q": {t: FloorWood, e: ["TableWood", "Saxophone", "Carpet"]}
+  "r": {t: FloorWood, e: ["TableWood", "BookRandom", "Carpet"]}
+  "s": {t: FloorWood, e: ["TableWood", "PottedPlantRandom", "Carpet"]}
+  "t": {t: FloorWood, e: ["TableWood", "LampGold", "Carpet"]}
+  "u": {t: FloorSteel, e: ["StoolBar"]}
+  "v": {t: FloorSteel, e: ["StoolBar", "WindowReinforcedDirectional@90"]}
+  "w": {t: FloorWood, e: ["TableWood", "ClothingHeadsetGrey", "Carpet"]}
+  "x": {t: FloorWood, e: ["Carpet"]}
+  "y": {t: FloorSteel, e: ["TableWood", "BookRandom"]}
+  "z": {t: FloorSteel, e: ["TableWood"]}
+  "A": {t: FloorSteel, e: ["TableWood", "WindowReinforcedDirectional@90"]}
+  "B": {t: FloorWood, e: ["PianoInstrument", "Carpet"]}
+  "C": {t: FloorWood, e: ["StoolBar", "Carpet"]}
+  "D": {t: FloorWood, e: ["ComfyChair@-90", "Carpet"]}
+  "E": {t: FloorSteel, e: ["SinkWide@90"]}
+  "F": {t: FloorSteel, e: ["Windoor@90"]}
+  "G": {t: FloorWood, e: ["Carpet", "LightPostSmall"]}
+  "H": {t: FloorSteel, e: ["TableWood", "RagItem"]}
+  "I": {t: FloorSteel, e: ["TableWood", "DrinkShaker"]}
+  "J": {t: FloorSteel, e: ["WindowReinforcedDirectional@90", "TableWood"]}
+  "K": {t: FloorWood, e: ["TableWood", "Violin", "Carpet"]}
+  "L": {t: FloorWood, e: ["TableWood", "AcousticGuitarInstrument", "Carpet"]}
+  "M": {t: FloorWood, e: ["ComfyChair@180", "Carpet"]}
+rows:
+- "abcdddcef"
+- "ccghhijcc"
+- "ccgkhhjcc"
+- "ccclmlccc"
+- "cccnccnnn"
+- "ocpqccrst"
+- "uuvwxxxxx"
+- "yzABCxxxD"
+- "EcFGxxxxD"
+- "HIJKLMMMr"

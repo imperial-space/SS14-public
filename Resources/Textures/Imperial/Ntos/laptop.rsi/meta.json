@@ -1,0 +1,101 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation at https://github.com/tgstation/tgstation",
+    "size":  {
+                 "x":  32,
+                 "y":  32
+             },
+    "states":  [
+                   {
+                       "name":  "laptop"
+                   },
+                   {
+                       "name":  "laptop-closed"
+                   },
+                   {
+                       "name":  "laptop-off"
+                   },
+                   {
+                       "name":  "menu",
+                       "delays":  [
+                                      [
+                                          0.4,
+                                          0.2,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "generic",
+                       "delays":  [
+                                      [
+                                          0.2,
+                                          0.2
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "arcade",
+                       "delays":  [
+                                      [
+                                          0.2,
+                                          0.2
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "alarm_monitor",
+                       "delays":  [
+                                      [
+                                          1,
+                                          1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "smmon_1",
+                       "delays":  [
+                                      [
+                                          0.2,
+                                          0.2,
+                                          0.2,
+                                          0.2
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "robot"
+                   },
+                   {
+                       "name":  "crew",
+                       "delays":  [
+                                      [
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1,
+                                          0.1
+                                      ]
+                                  ]
+                   },
+                   {
+                       "name":  "supply"
+                   }
+               ]
+}

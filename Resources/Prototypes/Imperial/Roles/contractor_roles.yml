@@ -1,0 +1,16 @@
+- type: antag
+  id: Contractor
+  name: roles-antag-contractor-name
+  antagonist: true
+  objective: roles-antag-contractor-objective
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleContractor
+  name: Contractor Role
+  components:
+  - type: MindRole
+    antagPrototype: Contractor
+    roleType: SoloAntagonist
+    subtype: role-subtype-contractor
+  - type: ContractorRole

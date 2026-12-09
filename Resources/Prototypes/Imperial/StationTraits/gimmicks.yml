@@ -1,0 +1,146 @@
+# /datum/outfit/job/assistant/gimmick: наборы «Снаряжённых ассистентов». Вещи кладутся поверх формы ассистента,
+# занятые слоты освобождаются. Где у SS14 нет вещи TG — ближайшая замена или ничего.
+
+- type: startingGear
+  id: ImperialGimmickBee
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorYellow
+    outerClothing: ImperialClothingOuterHoodedBeeCostume
+
+- type: startingGear
+  id: ImperialGimmickChicken
+  equipment:
+    outerClothing: ClothingOuterSuitChicken
+    head: ClothingHeadHatChickenhead
+  inhand:
+  - FoodContainerEgg
+
+- type: startingGear
+  id: ImperialGimmickCardborg
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    outerClothing: ClothingOuterCardborg
+    head: ClothingHeadHatCardborg
+  inhand:
+  - WelderIndustrial
+  - CableApcStack
+
+- type: startingGear
+  id: ImperialGimmickSkater
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorOrange
+  inhand:
+  - ImperialSkateboard
+
+- type: startingGear
+  id: ImperialGimmickRollerskater
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorDarkBlue
+    shoes: ClothingShoesSkates
+
+- type: startingGear
+  id: ImperialGimmickFisher
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlue
+    outerClothing: ImperialClothingOuterJacketPuffer
+  inhand:
+  - ImperialFishingToolbox
+
+- type: startingGear
+  id: ImperialGimmickPatient
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorWhite
+    pocket1: PillCanisterDylovene
+    pocket2: PillCanisterHyronalin
+
+- type: startingGear
+  id: ImperialGimmickMopper
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorPurple
+  inhand:
+  - MopItem
+
+- type: startingGear
+  id: ImperialGimmickBroomer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorPurple
+  inhand:
+  - ImperialPushBroom
+  - TrashBag
+
+- type: startingGear
+  id: ImperialGimmickHallMonitor
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorRed
+    head: ClothingHeadHatSecsoft
+    mask: Whistle
+    neck: ImperialCamera
+
+- type: startingGear
+  id: ImperialGimmickMonkey
+  equipment:
+    outerClothing: ClothingOuterSuitMonkey
+    pocket1: MonkeyCube
+    pocket2: MonkeyCube
+
+- type: startingGear
+  id: ImperialGimmickFlesh
+  inhand:
+  - FoamBlade
+
+- type: startingGear
+  id: ImperialGimmickLightbringer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorYellow
+    head: ImperialClothingHeadCostumeCueball
+    gloves: ClothingHandsGlovesColorBlack
+    pocket1: Lantern
+    pocket2: LightReplacer
+
+- type: startingGear
+  id: ImperialGimmickHandyman
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorYellow
+    outerClothing: ClothingOuterVestHazard
+    belt: ClothingBeltUtilityFilled
+    head: ClothingHeadHatHardhatYellow
+
+- type: startingGear
+  id: ImperialGimmickMagician
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorPurple
+    head: ClothingHeadHatTophat
+  inhand:
+  - ImperialWandNothing
+
+- type: startingGear
+  id: ImperialGimmickFirefighter
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorRed
+    outerClothing: ClothingOuterVestHazard
+    head: ClothingHeadHatHardhatRed
+    pocket1: Ointment
+    pocket2: FireExtinguisherMini
+
+- type: startingGear
+  id: ImperialGimmickGardener
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGreen
+    pocket1: HydroponicsToolMiniHoe
+  inhand:
+  - PottedPlantRandom
+
+- type: startingGear
+  id: ImperialGimmickArtist
+  equipment:
+    jumpsuit: ClothingUniformColorRainbow
+  storage:
+    back:
+    - CrayonBox
+
+- type: startingGear
+  id: ImperialGimmickBear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    mask: ClothingMaskBear
+    shoes: ClothingShoesColorBlack

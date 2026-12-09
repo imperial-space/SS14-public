@@ -1,0 +1,416 @@
+# Мегафауна Ледяной луны TG: megafauna/wendigo.dm, megafauna/demonic_frost_miner.dm.
+
+# --- Снаряды ---
+
+# wendigo_shockwave: как болт колосса (25 урона, броня не спасает).
+- type: entity
+  parent: BaseBullet
+  id: ImperialWendigoShockwave
+  name: ударная волна вендиго
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: Imperial/lava/boss/megafauna/effects.rsi
+    layers:
+    - state: chronobolt
+      shader: unshaded
+      color: "#FF6A6A"
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 25
+    armorPenetration: 1.0
+  - type: TimedDespawn
+    lifetime: 6
+
+- type: entity
+  parent: ImperialWendigoShockwave
+  id: ImperialWendigoShockwaveSpiral
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 15
+    armorPenetration: 1.0
+
+# wendigo_shockwave/wave: летит по дуге.
+- type: entity
+  parent: ImperialWendigoShockwave
+  id: ImperialWendigoShockwaveWave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: IcemoonCurvingProjectile
+    turnRate: 60
+  - type: TimedDespawn
+    lifetime: 10
+
+# frost_orb: 20 ожога, наводится на цель, разрывается шрапнелью.
+- type: entity
+  parent: BaseBullet
+  id: ImperialFrostMinerOrb
+  name: морозная сфера
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/projectiles.rsi
+    layers:
+    - state: ice_1
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Cold: 20
+    armorPenetration: 1.0
+  - type: TimedDespawn
+    lifetime: 10
+
+- type: entity
+  parent: BaseBullet
+  id: ImperialFrostMinerIceBlast
+  name: ледяной заряд
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: Imperial/Icemoon/projectiles.rsi
+    layers:
+    - state: ice_2
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 15
+    armorPenetration: 1.0
+  - type: TimedDespawn
+    lifetime: 5
+
+- type: entity
+  parent: BaseBullet
+  id: ImperialFrostMinerSnowball
+  name: снежок из пулемёта
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/projectiles.rsi
+    layers:
+    - state: nuclear_particle
+      shader: unshaded
+      color: "#DFF4FF"
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 5
+    armorPenetration: 1.0
+  - type: TimedDespawn
+    lifetime: 5
+
+# --- Вендиго ---
+
+- type: entity
+  parent: ImperialMegafaunaBase
+  id: MobImperialWendigo
+  name: вендиго
+  description: Мифическое существо-людоед из легенд. Глазницы следят за вами с неутолимым голодом.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/wendigo.rsi
+    layers:
+    - state: wendigo
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: wendigo
+      Dead:
+        Base: wendigo_dead
+  - type: MegafaunaAppearance
+    baseState: wendigo
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.6
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  # speed 6 → ~1.6 клетки в секунду, в ярости ×1.5.
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.6
+    baseSprintSpeed: 1.6
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    attackRate: 0.5
+    range: 1.6
+    soundHit:
+      path: /Audio/Imperial/Icemoon/demon_attack1.ogg
+    damage:
+      types:
+        Slash: 40
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      2500: Dead
+  - type: LavalandMegafaunaSleep
+  - type: ImperialGps
+    tagLoc: imperial-gps-signal-berserk
+  - type: MegafaunaAi
+    openFireInterval: 4
+    deathSound:
+      path: /Audio/Imperial/Icemoon/gravhit.ogg
+    deathMessage: imperial-wendigo-death
+  - type: IcemoonWendigo
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyWendigoHorn
+    guaranteedDrop: 0.6
+  - type: Butcherable
+    spawned:
+    - id: ImperialWendigoBlood
+    - id: ImperialWendigoSkull
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#FF7070"
+
+- type: entity
+  parent: BaseItem
+  id: ImperialWendigoBlood
+  name: бутылка крови вендиго
+  description: Бутылка вязкой красной жидкости... Вы же не собираетесь это пить?
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/loot.rsi
+    state: vial
+  - type: Item
+    size: Small
+  - type: IcemoonWendigoBlood
+
+- type: entity
+  parent: BaseItem
+  id: ImperialWendigoSkull
+  name: череп вендиго
+  description: Окровавленный череп, вырванный у кровожадного зверя. Пустые глазницы будто следят за каждым вашим движением.
+  components:
+  - type: Tag
+    tags:
+    - ImperialWendigoSkull
+  - type: Sprite
+    sprite: Imperial/Icemoon/loot.rsi
+    state: wendigo_skull
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 5000
+
+# shapeshift/polar_bear: обратное превращение — той же способностью.
+- type: polymorph
+  id: ImperialWendigoPolarBear
+  configuration:
+    entity: MobImperialIcemoonPolarBear
+    forced: false
+    inventory: Drop
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+# --- Демонический морозный шахтёр ---
+
+- type: entity
+  parent: ImperialMegafaunaBase
+  id: MobImperialFrostMiner
+  name: демонический морозный шахтёр
+  description: Прекрасно снаряжённый шахтёр, обезумевший или одержимый демоническими силами этих мест. В любом случае — страшный враг.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/mobs.rsi
+    layers:
+    - state: demonic_miner
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: MegafaunaAppearance
+    baseState: demonic_miner
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  # speed 20 — медленно идёт, всё делает стрельбой.
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0.6
+    baseSprintSpeed: 0.6
+  # rapid_melee 4: четыре удара за ход.
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    attackRate: 2
+    range: 1.5
+    soundHit:
+      path: /Audio/Imperial/Icemoon/sonic_jackhammer.ogg
+    damage:
+      types:
+        Blunt: 10
+    armorPenetration: 1.0
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1500: Dead
+  - type: LavalandMegafaunaSleep
+  - type: ImperialGps
+    tagLoc: imperial-gps-signal-bloodchilling
+  - type: MegafaunaAi
+    openFireInterval: 3
+    deathSound:
+      collection: BodyFall
+    deathMessage: imperial-frost-miner-death
+  - type: IcemoonFrostMiner
+    loot:
+    - ImperialResurrectionCrystal
+    - ImperialCursedIceBoots
+    - ImperialDemonicJackhammer
+    guaranteedLoot:
+    - ImperialIceEnergyCrystal
+  - type: CrusherLoot
+    trophies:
+    - CrusherTrophyIceBlockTalisman
+    guaranteedDrop: 0.6
+  - type: MegafaunaVanishOnDeath
+  - type: MegafaunaBossMusic
+    music:
+      path: /Audio/Imperial/Icemoon/bdm_boss.ogg
+  - type: PointLight
+    radius: 3
+    energy: 1.5
+    color: "#C49A9A"
+
+# clothing/shoes/winterboots/ice_boots/ice_trail: не скользят и держат холод.
+- type: entity
+  parent: ClothingShoesBootsWinter
+  id: ImperialIceBoots
+  name: ледоходные ботинки
+  description: Ботинки с ледяными шипами. На льду не поскользнёшься.
+  components:
+  - type: IcemoonNoSnowprints
+  - type: Sprite
+    color: "#A9D9FF"
+  - type: Clothing
+    color: "#A9D9FF"
+  - type: NoSlip
+  - type: StaticPrice
+    price: 1500
+
+# pickaxe/drill/jackhammer/demonic: копает почти мгновенно.
+- type: entity
+  parent: MiningDrill
+  id: ImperialDemonicJackhammer
+  name: демонический отбойный молот
+  description: Отбойный молот, пропитанный демонической силой. Порода рассыпается от одного касания.
+  components:
+  - type: Sprite
+    color: "#C08080"
+  - type: MeleeWeapon
+    autoAttack: true
+    angle: 0
+    wideAnimationRotation: -90
+    soundHit:
+      path: /Audio/Imperial/Icemoon/sonic_jackhammer.ogg
+    attackRate: 5
+    damage:
+      types:
+        Piercing: 5
+        Structural: 60
+  - type: IcemoonDemonicJackhammer
+  # mineral_scan_pulse(world.view + 1).
+  - type: MiningScanner
+    range: 8
+  - type: StaticPrice
+    price: 2500
+
+# /obj/structure/frost_miner_prism: светящиеся призмы у логова морозного шахтёра.
+- type: entity
+  parent: CrystalBlue
+  id: ImperialFrostMinerPrism
+  name: морозная призма
+  description: Ледяная призма, мерцающая холодным светом. Кажется, она откликается на что-то глубоко под землёй.
+  components:
+  - type: IcemoonFrostMinerPrism
+  - type: PointLight
+    radius: 5
+    energy: 1.5
+    color: "#4F6BFF"
+
+# ice_boots/ice_trail: проклятые, сами не снимаются; по переключателю оставляют за собой лёд.
+- type: entity
+  parent: [ ImperialIceBoots, BaseToggleClothing ]
+  id: ImperialCursedIceBoots
+  name: проклятые ледоходные ботинки
+  description: Пара зимних ботинок, сделанных по контракту с дьяволом. Надев, их уже не снять.
+  components:
+  - type: Sprite
+    color: "#7FB2FF"
+  - type: Clothing
+    color: "#7FB2FF"
+  - type: ToggleClothing
+    action: ImperialActionToggleIceTrail
+    mustEquip: true
+  - type: SelfUnremovableClothing
+  - type: IcemoonIceTrail
+  - type: StaticPrice
+    price: 8000
+
+- type: entity
+  id: ImperialActionToggleIceTrail
+  name: Ледяной след
+  description: Включить или выключить ледяной след за ботинками.
+  components:
+  - type: Action
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:ToggleActionEvent
+
+# resurrection_crystal: вторая жизнь — тело уносит в техтоннели станции.
+- type: entity
+  parent: BaseItem
+  id: ImperialResurrectionCrystal
+  name: кристалл воскрешения
+  description: Если держащий его умрёт, кристалл даст ему второй шанс.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/resurrection_crystal.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: IcemoonResurrectionCrystal
+  - type: StaticPrice
+    price: 8000
+
+# ice_energy_crystal: остатки ледяной энергии шахтёра.
+- type: entity
+  parent: BaseItem
+  id: ImperialIceEnergyCrystal
+  name: кристалл ледяной энергии
+  description: Остатки ледяной энергии демонического морозного шахтёра.
+  components:
+  - type: Tag
+    tags:
+    - ImperialIceEnergyCrystal
+  - type: Sprite
+    sprite: Imperial/Icemoon/ice_crystal.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 8000

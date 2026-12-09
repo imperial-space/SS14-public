@@ -1,0 +1,437 @@
+# Поведение зверей Ледяной луны TG, часовой защитник, броня Godslayer, роли призраков и трупы руин.
+
+# --- HTN ---
+
+# ice_whelp_ai: бой, затем «поручения» IcemoonCreaturesSystem (статуя из глыбы, съесть сородича), затем бродить.
+- type: htnCompound
+  id: ImperialIcemoonWhelpCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  - preconditions:
+    - !type:KeyBoolEqualsPrecondition
+      key: ImperialWhelpErrand
+      value: true
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        shutdownState: PlanFinished
+        pathfindInPlanning: true
+        removeKeyOnFinish: false
+        targetKey: ImperialWhelpErrandCoordinates
+        pathfindKey: TargetPathfind
+        rangeKey: MeleeRange
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+# obeys_commands: команды хозяина (сидеть, за мной, гулять, фас + указать цель).
+- type: htnCompound
+  id: ImperialIcemoonTamedPetCompound
+  branches:
+  - preconditions:
+    - !type:KeyBoolEqualsPrecondition
+      key: ImperialPetAttacking
+      value: true
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        shutdownState: PlanFinished
+        pathfindInPlanning: true
+        removeKeyOnFinish: false
+        targetKey: ImperialPetTargetCoordinates
+        pathfindKey: TargetPathfind
+        rangeKey: MeleeRange
+    - !type:HTNPrimitiveTask
+      operator: !type:MeleeOperator
+        targetKey: Target
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: Target
+      - !type:TargetInRangePrecondition
+        targetKey: Target
+        rangeKey: MeleeRange
+  - preconditions:
+    - !type:KeyBoolEqualsPrecondition
+      key: ImperialPetStay
+      value: true
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:RandomOperator
+        targetKey: IdleTime
+        minKey: MinimumIdleTime
+        maxKey: MaximumIdleTime
+    - !type:HTNPrimitiveTask
+      operator: !type:WaitOperator
+        key: IdleTime
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: IdleTime
+  # protect_owner: на зверей у хозяина бросается сам.
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  - preconditions:
+    - !type:KeyBoolEqualsPrecondition
+      key: ImperialPetFollowing
+      value: true
+    tasks:
+    - !type:HTNCompoundTask
+      task: FollowCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+# --- Часовой защитник (megafauna/clockwork_defender) ---
+
+- type: entity
+  parent: ImperialMegafaunaBase
+  id: MobImperialClockworkDefender
+  name: часовой защитник
+  description: Часовой рыцарь-предатель, переживший гибель своих создателей.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Imperial/Icemoon/clockwork_defender.rsi
+    layers:
+    - state: clockwork_defender
+  - type: MegafaunaAppearance
+    baseState: clockwork_defender
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  # speed 5, rapid_melee 2 — удар каждую секунду.
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    attackRate: 1
+    range: 1.5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 20
+    armorPenetration: 0.4
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: LavalandMegafaunaSleep
+  - type: ImperialGps
+    tagLoc: imperial-gps-signal-clockwork
+  - type: MegafaunaAi
+    aggroRange: 9
+    deathSound:
+      collection: BodyFall
+    deathMessage: imperial-clockwork-defender-death
+  - type: MegafaunaVanishOnDeath
+  - type: BossLoot
+    loot:
+    - prototype: ImperialClockworkAlloy
+
+- type: entity
+  parent: BaseItem
+  id: ImperialClockworkAlloy
+  name: часовой сплав
+  description: Останки сильнейшего часового рыцаря.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/clockwork_alloy.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - ImperialClockworkAlloy
+  - type: StaticPrice
+    price: 8000
+
+# --- Броня Godslayer ---
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: ImperialClothingOuterGodslayer
+  name: броня богоубийцы
+  description: Доспех из остатков брони рыцаря и частей вендиго.
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/godslayer_armor.rsi
+  - type: Clothing
+    sprite: Imperial/Icemoon/godslayer_armor.rsi
+  # melee 70, bullet 50, laser 30, energy 40, bomb 50, fire 100, acid 100.
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.5
+        Heat: 0.7
+        Caustic: 0.0
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: TemperatureProtection
+    heatingCoefficient: 0.01
+    coolingCoefficient: 0.01
+  - type: PressureProtection
+    highPressureMultiplier: 0.5
+    lowPressureMultiplier: 1000
+  - type: ToggleableClothing
+    clothingPrototype: ImperialClothingHeadGodslayer
+    slot: head
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+  - type: IcemoonGodslayer
+  - type: StaticPrice
+    price: 15000
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ImperialClothingHeadGodslayer
+  name: шлем богоубийцы
+  description: Рога и череп вендиго, скреплённые остатками ледяной энергии демонического шахтёра.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Icemoon/godslayer_helm.rsi
+  - type: Clothing
+    sprite: Imperial/Icemoon/godslayer_helm.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.5
+        Heat: 0.7
+        Caustic: 0.0
+  - type: TemperatureProtection
+    heatingCoefficient: 0.01
+    coolingCoefficient: 0.01
+  - type: FlashImmunity
+  - type: EyeProtection
+  - type: IngestionBlocker
+
+- type: Tag
+  id: ImperialClockworkAlloy
+
+- type: Tag
+  id: ImperialWendigoSkull
+
+- type: Tag
+  id: ImperialIceEnergyCrystal
+
+# crafting_recipe/godslayer: кристалл ледяной энергии + череп вендиго + часовой сплав.
+- type: constructionGraph
+  id: ImperialGodslayer
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: armor
+      steps:
+      - tag: ImperialIceEnergyCrystal
+        name: construction-graph-tag-icemoon-ice-crystal
+        icon:
+          sprite: Imperial/Icemoon/ice_crystal.rsi
+          state: icon
+        doAfter: 2
+      - tag: ImperialWendigoSkull
+        name: construction-graph-tag-icemoon-wendigo-skull
+        icon:
+          sprite: Imperial/Icemoon/loot.rsi
+          state: wendigo_skull
+        doAfter: 2
+      - tag: ImperialClockworkAlloy
+        name: construction-graph-tag-icemoon-clockwork-alloy
+        icon:
+          sprite: Imperial/Icemoon/clockwork_alloy.rsi
+          state: icon
+        doAfter: 2
+  - node: armor
+    entity: ImperialClothingOuterGodslayer
+
+- type: construction
+  id: ImperialClothingOuterGodslayer
+  graph: ImperialGodslayer
+  startNode: start
+  targetNode: armor
+  category: construction-category-clothing
+  objectType: Item
+
+# --- Роли призраков руин ---
+
+- type: startingGear
+  id: ImperialIcemoonHermitGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitEngineering
+    outerClothing: ClothingOuterWinterCoatToggleable
+    shoes: ClothingShoesBootsWinter
+    gloves: ClothingHandsGlovesColorBlack
+
+- type: entity
+  parent: MobHuman
+  id: MobImperialIcemoonHermit
+  suffix: Icemoon
+  name: ворчливый старик
+  description: Охотится на белых медведей уже сорок лет.
+  components:
+  - type: Loadout
+    prototypes:
+    - ImperialIcemoonHermitGear
+  - type: GhostRole
+    name: ghost-role-icemoon-hermit-name
+    description: ghost-role-icemoon-hermit-desc
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+
+# ghost_role/human/hermit/icemoon: криокапсула со сломанным стазисом.
+- type: entity
+  id: ImperialIcemoonSpawnHermit
+  name: криокровать
+  description: Гудящая капсула с силуэтом внутри. Стазис сломан, и её, похоже, используют как кровать.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/cryostasis.rsi
+    state: cryostasis_sleeper
+    drawdepth: Objects
+  - type: Clickable
+  - type: GhostRole
+    name: ghost-role-icemoon-hermit-name
+    description: ghost-role-icemoon-hermit-desc
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostRoleMobSpawner
+    prototype: MobImperialIcemoonHermit
+
+- type: startingGear
+  id: ImperialIcemoonCommsAgentGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    outerClothing: ClothingOuterArmorBasic
+    shoes: ClothingShoesBootsWinter
+    gloves: ClothingHandsGlovesCombat
+    ears: ClothingHeadsetAltSyndicate
+    mask: ClothingMaskGasSyndicate
+    eyes: ClothingEyesGlassesMeson
+    belt: ClothingBeltUtilityFilled
+    back: ClothingBackpackSyndicate
+    id: AgentIDCard
+    pocket1: WeaponPistolViper
+  inhand:
+  - EnergySword
+
+- type: entity
+  parent: MobHuman
+  id: MobImperialIcemoonCommsAgent
+  suffix: Icemoon
+  name: связист Синдиката
+  components:
+  - type: Loadout
+    prototypes:
+    - ImperialIcemoonCommsAgentGear
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  - type: GhostRole
+    name: ghost-role-icemoon-comms-name
+    description: ghost-role-icemoon-comms-desc
+    rules: ghost-role-information-freeagent-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  id: ImperialIcemoonSpawnCommsAgent
+  name: связист Синдиката
+  description: Капсула агента Синдиката на подземном посту прослушки.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Imperial/Icemoon/cryostasis.rsi
+    state: cryostasis_sleeper
+    color: "#FF9090"
+    drawdepth: Objects
+  - type: Clickable
+  - type: GhostRole
+    name: ghost-role-icemoon-comms-name
+    description: ghost-role-icemoon-comms-desc
+    rules: ghost-role-information-freeagent-rules
+    raffle:
+      settings: short
+  - type: GhostRoleMobSpawner
+    prototype: MobImperialIcemoonCommsAgent
+
+# --- Трупы руин (mob_spawn/corpse) ---
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: ImperialIcemoonSkeletonCorpse
+  suffix: Dead
+  save: false
+  name: скелет
+  components:
+  - type: Damageable
+    damage:
+      types:
+        Blunt: 200
+
+- type: entity
+  parent: MobImperialIcemoonWolf
+  id: ImperialIcemoonWolfCorpse
+  suffix: Dead
+  save: false
+  components:
+  - type: Damageable
+    damage:
+      types:
+        Slash: 200
+
+- type: entity
+  parent: SalvageHumanCorpse
+  id: ImperialIcemoonSyndicateCorpse
+  suffix: Dead, Syndicate
+  save: false
+  components:
+  - type: Loadout
+    prototypes:
+    - SyndicateFootsoldierGearRuin
+
+# mob_spawn/corpse/human/skeleton/cultist: скелет в мантии культиста.
+- type: startingGear
+  id: ImperialIcemoonCultistGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChaplain
+    outerClothing: ClothingOuterRobesCult
+    shoes: ClothingShoesCult
+
+- type: entity
+  parent: ImperialIcemoonSkeletonCorpse
+  id: ImperialIcemoonCultistCorpse
+  suffix: Dead, Cult
+  save: false
+  components:
+  - type: Loadout
+    prototypes:
+    - ImperialIcemoonCultistGear

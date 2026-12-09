@@ -1,0 +1,497 @@
+# Транспорт TG: code/modules/vehicles.
+
+# --- Велосипед ---
+
+- type: entity
+  parent: BaseImperialVehicleRideable
+  id: ImperialVehicleBicycle
+  name: велосипед
+  description: Держите подальше от электричества.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/vehicles.rsi
+    noRot: true
+    layers:
+    - state: bicycle
+  - type: ImperialVehicle
+    autoAnimate: false
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 6.5
+    acceleration: 2.0
+    hornSound:
+      collection: BikeHorn
+  - type: Strap
+    buckleOffset: "0,0.12"
+    maxBuckleDistance: 1
+    position: Stand
+  - type: Repairable
+    fuelCost: 5
+    doAfterDelay: 3
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 1000
+
+# --- Спидбайк: летит и в космосе ---
+
+- type: entity
+  parent: BaseImperialVehicleRideable
+  id: ImperialVehicleSpeedbike
+  name: спидбайк
+  description: Обтекаемый антигравитационный байк. Едет и в невесомости.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/speedbike.rsi
+    noRot: true
+    layers:
+    - state: speedbike_blue
+  - type: ImperialVehicle
+    autoAnimate: false
+    baseWalkSpeed: 5
+    baseSprintSpeed: 8
+    acceleration: 2.5
+  - type: MovementSpeedModifier
+    weightlessModifier: 1
+    weightlessAcceleration: 2
+    weightlessFriction: 2
+    acceleration: 2
+    friction: 2
+    frictionNoInput: 6
+    baseWalkSpeed: 5
+    baseSprintSpeed: 8
+  - type: CanMoveInAir
+  - type: Strap
+    buckleOffset: "0,0.12"
+    maxBuckleDistance: 1
+    position: Stand
+  - type: ImperialRiderOffset
+    offsets:
+      South: 0,0.19
+      North: 0,-0.12
+      East: -0.16,-0.28
+      West: 0.16,-0.28
+  - type: StaticPrice
+    price: 2500
+
+- type: entity
+  parent: ImperialVehicleSpeedbike
+  id: ImperialVehicleSpeedbikeRed
+  suffix: Красный
+  components:
+  - type: Sprite
+    layers:
+    - state: speedbike_red
+
+# --- ATV: с ключом, дымит при поломке, взрывается ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialAtvKey
+  name: ключ от ATV
+  description: Маленький серый ключ для запуска вездеходов.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/vehicles.rsi
+    state: key
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - ImperialAtvKey
+
+- type: Tag
+  id: ImperialAtvKey
+
+- type: entity
+  parent: BaseImperialVehicleRideable
+  id: ImperialVehicleAtv
+  name: вездеход
+  description: Вездеход для бездорожья. Одна из немногих технологий старой Земли, всё ещё полезных на планетарных аванпостах. Нужен ключ.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/vehicles.rsi
+    noRot: true
+    layers:
+    - state: atv
+  - type: ImperialVehicle
+    autoAnimate: false
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5.5
+    acceleration: 2.0
+    southOver: true
+  - type: ImperialVehicleRequirements
+    keySlot: atv_key
+    smokeAtDamage: 75
+    engine: true
+  - type: AmbientSound
+    sound: /Audio/Effects/Vehicle/vehicleengineidle.ogg
+    range: 8
+    volume: -12
+    enabled: false
+  - type: Strap
+    buckleOffset: "0,0.12"
+    maxBuckleDistance: 1
+    position: Stand
+  - type: ItemSlots
+    slots:
+      atv_key:
+        name: Key
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        whitelist:
+          tags:
+          - ImperialAtvKey
+  - type: ContainerContainer
+    containers:
+      atv_key: !type:ContainerSlot
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Repairable
+    fuelCost: 5
+    doAfterDelay: 3
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 3
+    intensitySlope: 2
+    totalIntensity: 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:ExplodeBehavior
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 1500
+
+# --- Лодки: только по лаве и воде, седок не горит ---
+
+- type: entity
+  parent: BaseItem
+  id: ImperialOar
+  name: весло
+  description: Не путать с тем, о чём вас достаёт РнД. Вставьте его в лодку.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/vehicles.rsi
+    state: oar
+  - type: Item
+    size: Normal
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 12
+  - type: Tag
+    tags:
+    - ImperialOar
+  - type: Construction
+    graph: ImperialBoats
+    node: oar
+
+- type: Tag
+  id: ImperialOar
+
+- type: entity
+  parent: BaseImperialVehicleRideable
+  id: ImperialVehicleLavaBoat
+  name: лавовая лодка
+  description: Лодка для передвижения по лаве. Нужно весло.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/boats.rsi
+    noRot: true
+    drawdepth: Objects
+    layers:
+    - state: goliath_boat
+  - type: ImperialVehicle
+    autoAnimate: false
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 3.5
+    acceleration: 1.5
+  - type: ImperialVehicleRequirements
+    keySlot: oar
+    allowedTiles: [ FloorLavaEntity, FloorWaterEntity ]
+    floating: true
+  - type: Strap
+    buckleOffset: "0,0.1"
+    maxBuckleDistance: 1
+    position: Stand
+  - type: ItemSlots
+    slots:
+      oar:
+        name: Oar
+        whitelist:
+          tags:
+          - ImperialOar
+  - type: ContainerContainer
+    containers:
+      oar: !type:ContainerSlot
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: ImperialBoats
+    node: boat
+  - type: StaticPrice
+    price: 300
+
+- type: entity
+  parent: ImperialVehicleLavaBoat
+  id: ImperialVehicleDragonBoat
+  name: таинственная лодка
+  description: Эта лодка плывёт куда пожелаете, без всякого весла. Потрите нос дракона, чтобы снова закупорить её в бутылку.
+  components:
+  - type: Sprite
+    layers:
+    - state: dragon_boat
+  - type: ImperialVehicle
+    autoAnimate: false
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+    acceleration: 2.0
+  - type: ImperialVehicleRequirements
+    allowedTiles: [ FloorLavaEntity, FloorWaterEntity ]
+    floating: true
+  - type: ImperialDragonBoat
+  - type: StaticPrice
+    price: 2000
+
+- type: entity
+  parent: BaseItem
+  id: ImperialShipInABottle
+  name: корабль в бутылке
+  description: Крошечный кораблик внутри бутылки. Непонятно, как его туда засунули, но достать его вы, кажется, знаете как.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/ship_bottle.rsi
+    state: ship_bottle
+  - type: Item
+    size: Small
+  - type: ImperialShipInABottle
+  - type: StaticPrice
+    price: 2000
+
+# --- Моторизованная коляска ---
+
+- type: entity
+  parent: BaseImperialVehicleRideable
+  id: ImperialVehicleMotorizedWheelchair
+  name: моторизованная коляска
+  description: Кресло на больших колёсах с мотором. Отвёрткой открывается панель — там батарея, два сервопривода и конденсатор.
+  components:
+  - type: Sprite
+    sprite: Imperial/Vehicles/vehicles.rsi
+    noRot: true
+    layers:
+    - state: motorized_wheelchair
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ImperialMotorizedChairVisuals.Fast:
+        base:
+          True: { state: motorized_wheelchair_fast }
+          False: { state: motorized_wheelchair }
+  - type: ImperialVehicle
+    autoAnimate: false
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 3.5
+    acceleration: 1.5
+  - type: ImperialVehicleRequirements
+    cellSlot: cell_slot
+    cellDrain: 0.004
+  - type: ImperialMotorizedChair
+  - type: Strap
+    buckleOffset: "0,0"
+    maxBuckleDistance: 1
+    position: Down
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: Power cell
+        startingItem: PowerCellMedium
+        whitelist:
+          components:
+          - PowerCell
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: ImperialMotorizedWheelchair
+    node: chair
+  - type: StaticPrice
+    price: 600
+
+# --- Крафт ---
+
+- type: constructionGraph
+  id: ImperialBoats
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: oar
+      steps:
+      - material: Bones
+        amount: 2
+        doAfter: 1.5
+    - to: boat
+      steps:
+      - material: GoliathHide
+        amount: 3
+        doAfter: 5
+  - node: oar
+    entity: ImperialOar
+  - node: boat
+    entity: ImperialVehicleLavaBoat
+
+- type: construction
+  id: ImperialOar
+  graph: ImperialBoats
+  startNode: start
+  targetNode: oar
+  category: construction-category-tools
+  objectType: Item
+
+- type: construction
+  id: ImperialVehicleLavaBoat
+  graph: ImperialBoats
+  startNode: start
+  targetNode: boat
+  category: construction-category-tools
+  objectType: Item
+
+# /datum/crafting_recipe/motorized_wheelchair: 10 стали, 8 стержней, детали и батарея (детали — первого уровня).
+- type: constructionGraph
+  id: ImperialMotorizedWheelchair
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: chair
+      steps:
+      - material: Steel
+        amount: 10
+        doAfter: 2
+      - material: MetalRod
+        amount: 8
+        doAfter: 2
+      - tag: ImperialStockPartServo
+        name: сервопривод
+        icon:
+          sprite: Imperial/MachineParts/stock_parts.rsi
+          state: micro_servo
+      - tag: ImperialStockPartServo
+        name: сервопривод
+        icon:
+          sprite: Imperial/MachineParts/stock_parts.rsi
+          state: micro_servo
+      - tag: ImperialStockPartCapacitor
+        name: конденсатор
+        icon:
+          sprite: Imperial/MachineParts/stock_parts.rsi
+          state: capacitor
+        doAfter: 2
+  - node: chair
+    entity: ImperialVehicleMotorizedWheelchair
+
+- type: construction
+  id: ImperialVehicleMotorizedWheelchair
+  graph: ImperialMotorizedWheelchair
+  startNode: start
+  targetNode: chair
+  category: construction-category-furniture
+  objectType: Item
+
+# --- Карго ---
+
+# misc/bicycle: «Нанотрейзен напоминает: не играйте с силами, которые вам неподвластны».
+- type: entity
+  parent: CratePlastic
+  id: ImperialCargoBicycleCrate
+  name: ящик с велосипедом
+  suffix: TG
+  components:
+  - type: ImperialCargoPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ImperialVehicleBicycle
+
+- type: cargoProduct
+  id: ImperialCargoBicycle
+  name: imperial-cargo-ImperialCargoBicycle-name
+  description: imperial-cargo-ImperialCargoBicycle-desc
+  icon:
+    entity: ImperialVehicleBicycle
+  product: ImperialCargoBicycleCrate
+  cost: 1000000
+  category: imperial-cargo-category-misc
+  group: ImperialCargo
+
+# imports/vehicle: «Набор банды байкеров» (контрабанда).
+- type: entity
+  parent: CratePlastic
+  id: ImperialCargoBikerGangCrate
+  name: набор байкера
+  suffix: TG
+  components:
+  - type: ImperialCargoPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ImperialVehicleAtv
+        - id: ImperialAtvKey
+        - id: ClothingOuterCoatBomber
+        - id: ClothingHandsGlovesColorBlack
+        - id: ClothingHeadHatBlacksoft
+        - id: ClothingMaskBandSkull
+
+- type: cargoProduct
+  id: ImperialCargoBikerGang
+  name: imperial-cargo-ImperialCargoBikerGang-name
+  description: imperial-cargo-ImperialCargoBikerGang-desc
+  icon:
+    entity: ImperialVehicleAtv
+  product: ImperialCargoBikerGangCrate
+  cost: 800
+  category: imperial-cargo-category-imports
+  group: ImperialCargoContraband

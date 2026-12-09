@@ -35,6 +35,10 @@ public sealed partial class SupermatterGasComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public float RuntimeEventSpeedMultiplier = 1f;
 
+    /// <summary>Всплеск суперматерии (событие TG supermatter_surge): множитель излучения, молний и частоты событий.</summary>
+    [ViewVariables(VVAccess.ReadWrite)]
+    public float SurgeMultiplier = 1f;
+
     [ViewVariables(VVAccess.ReadWrite)]
     public bool RuntimeDisableTouchGib;
 

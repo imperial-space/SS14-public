@@ -1,0 +1,100 @@
+# Сконвертировано из icemoon_underground_abandoned_village.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 28
+height: 28
+keyLength: 2
+legend:
+  "aa": {t: Plating, e: ["WallRock"]}
+  "ab": {t: FloorIce}
+  "ac": {t: Plating, e: ["WallRockSnow"]}
+  "ad": {t: Plating, e: ["WallWood"]}
+  "ae": {t: FloorReinforced, e: ["MobCultJuggernautHostile", "AlwaysPoweredWallLight"]}
+  "af": {t: FloorReinforced, e: ["ImperialSacrificeAltar", "KitchenKnife"]}
+  "ag": {t: FloorReinforced, e: ["MobCultJuggernautHostile"]}
+  "ah": {t: FloorIce, e: ["MobRandomServiceCorpse", "MobSkeletonPerson"]}
+  "ai": {t: FloorReinforced}
+  "aj": {t: FloorReinforced, e: ["Pickaxe"]}
+  "ak": {t: Plating, e: ["ChairPilotSeat", "WallRockSnow"]}
+  "al": {t: Plating, e: ["WallWood", "Mirror"]}
+  "am": {t: FloorWood, e: ["WoodDoor", "Barricade"]}
+  "an": {t: FloorIce, e: ["AlwaysPoweredSmallLight@-90"]}
+  "ao": {t: Plating, e: ["RandomPosterLegit", "WallSolidRust"]}
+  "ap": {t: Plating, e: ["WallSolid"]}
+  "aq": {t: FloorSteelCheckerDark, e: ["Table"]}
+  "ar": {t: FloorSteelCheckerDark, e: ["LockerFreezer", "FoodMeatFish", "FoodMeatFish", "FoodMeatFish"]}
+  "as": {t: FloorWood, e: ["Dresser"]}
+  "at": {t: FloorWood, e: ["ClosetSteelBase", "ClothingUniformJumpsuitSalvageSpecialist", "ClothingOuterWinterCoat", "ClothingShoesBootsWinter", "SalvageIDCard"]}
+  "au": {t: FloorIce, e: ["ImperialBearTrap"]}
+  "av": {t: FloorWood}
+  "aw": {t: FloorWood, e: ["Carpet"]}
+  "ax": {t: FloorWood, e: ["Fireplace", "Carpet"]}
+  "ay": {t: FloorWood, e: ["Bed", "Carpet"]}
+  "az": {t: FloorSteelCheckerDark, e: ["SinkWide@90"]}
+  "aA": {t: FloorWood, e: ["Lantern"]}
+  "aB": {t: FloorWood, e: ["Bed"]}
+  "aC": {t: FloorIce, e: ["FenceMetalGate"]}
+  "aD": {t: FloorIce, e: ["FenceMetalStraight@90"]}
+  "aE": {t: FloorWood, e: ["Bed", "BedsheetSpawner"]}
+  "aF": {t: FloorWood, e: ["ComfyChair@90", "Carpet"]}
+  "aG": {t: FloorWood, e: ["TableWood", "DrinkMug", "DrinkMug", "Carpet"]}
+  "aH": {t: FloorWood, e: ["ComfyChair@-90", "Carpet"]}
+  "aI": {t: FloorIce, e: ["MobRandomServiceCorpse"]}
+  "aJ": {t: PlatingSnow}
+  "aK": {t: FloorWood, e: ["WoodDoor"]}
+  "aL": {t: FloorWood, e: ["ClosetSteelBase", "ClothingOuterWinterCoat", "ClothingShoesBootsWinter"]}
+  "aM": {t: FloorIce, e: ["FenceMetalStraight"]}
+  "aN": {t: Plating, e: ["RandomPosterLegit", "WallSolid"]}
+  "aO": {t: PlatingSnow, e: ["FenceMetalGate@90"]}
+  "aP": {t: PlatingSnow, e: ["#Rock06"]}
+  "aQ": {t: Plating, e: ["RandomPosterLegit", "WallWood"]}
+  "aR": {t: FloorAstroGrass, e: ["AlwaysPoweredWallLight"]}
+  "aS": {t: FloorAstroGrass, e: ["VendingMachineSnack"]}
+  "aT": {t: FloorWood, e: ["FoodMeat"]}
+  "aU": {t: FloorIce, e: ["DrinkBeerBottleFull"]}
+  "aV": {t: FloorWood, e: ["TableWood", "Bed"]}
+  "aW": {t: FloorWood, e: ["TableWood", "Bed", "ClothingShoesColorBlack"]}
+  "aX": {t: FloorWood, e: ["ChairPilotSeat@180"]}
+  "aY": {t: FloorIce, e: ["ChairWood@90"]}
+  "aZ": {t: Plating, e: ["WallSolidRust"]}
+  "a0": {t: PlatingSnow, e: ["#Rock03"]}
+  "a1": {t: FloorFreezer, e: ["ClosetEmergencyFilledRandom", "EmergencyOxygenTankFilled", "EmergencyOxygenTankFilled", "ClothingMaskBreath", "ClothingMaskBreath", "Lantern"]}
+  "a2": {t: FloorFreezer, e: ["Rack", "OreBag", "ToolboxMechanicalFilled"]}
+  "a3": {t: FloorIce, e: ["StatueVenusRed"]}
+  "a4": {t: FloorFreezer}
+  "a5": {t: Plating, e: ["AirlockMaint"]}
+  "a6": {t: FloorWood, e: ["WoodDoor", "AlwaysPoweredWallLight@-90"]}
+  "a7": {t: FloorFreezer, e: ["CrateGenericSteel", "Multitool"]}
+  "a8": {t: FloorFreezer, e: ["CrateGenericSteel", "FoodPacketChipsTrash", "FoodPacketChipsTrash"]}
+  "a9": {t: FloorIce, e: ["FenceMetalStraight@-90"]}
+  "ba": {t: Plating, e: ["WoodDoor", "AlwaysPoweredWallLight@-90"]}
+  "bb": {t: FloorWood, e: ["ClosetSteelBase", "ImperialBearTrap", "ImperialBearTrap", "ChemistryEmptyBottle01", "ChemistryEmptyBottle01", "CombatKnife", "FoodMeat", "FoodMeat", "FoodMeat"]}
+  "bc": {t: FloorWood, e: ["TableWood", "DrinkBeerBottleFull", "DrinkBeerBottleFull"]}
+  "bd": {t: Plating, e: ["ToiletEmpty@180"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaabababababababababababababababababaaaaaaaaaaaa"
+- "aaaaaaaaabababababababababacacacacacacacabababaaaaaaaaaa"
+- "aaaaababababababacacacacacacadadadadadacababababababaaaa"
+- "aaabababababacacacacacacacacadaeafagadacacacababababaaaa"
+- "aaababababacacacahababababacadaiaiajadakacacacabababaaaa"
+- "aaababacacacadadadaladadababadalamadadadadacacababababaa"
+- "aaanaoapacacadaqarasatadauabadasavawaxayadacacacacababaa"
+- "aaababacacabadazaAavaBadaCaDadaEavaFaGaHadabacacacacabaa"
+- "aaabacaIaJaJadadadaKadadababadaLavavavavadababacacacabaa"
+- "aaababacabaJababaMaJababababadadadamadadadababacacacabaa"
+- "aaanaNapacaJaJaJaOaJaJaJaPababababaJabababababacacacabaa"
+- "aaababacacacabadadadadabaJabaJaJaJaJabababababacacacabaa"
+- "aaababacadadaQadaRaSadabaJabaJabababababababababacacabaa"
+- "aaababacadaTavavavavaKaJaJaJaJababababababaUababacacabaa"
+- "aaababacadadaVaWaXaXadabababaJababababababaYababacacabaa"
+- "aaababacacadadadadadadabababaJabababababababababacacabaa"
+- "aaababacacapaZapapapabaJa0aJaJabababababababababacacabaa"
+- "aaababacacapa1a1a2aZabaJababaJabababa3ababababacacacabaa"
+- "aaababacacaZa4a4a4a5aJaJadada6adababababababacacacababaa"
+- "aaabababacaZa7a8aZapaDa9adaBavadbaadababababacacacababaa"
+- "aaabababacapapaZaZabababadbbbcadbdadabababacacacabababaa"
+- "aaabababacacacabababababadadadadadadababacacacababababaa"
+- "aaaaabababacacacacacacacacacacacacacacacacacababababaaaa"
+- "aaaaabababababacacacacacacacacacacacacacacababababaaaaaa"
+- "aaaaaaababababababababacacacabababababababababababababaa"
+- "aaaaaaaaabababababababababababababababababababababababaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

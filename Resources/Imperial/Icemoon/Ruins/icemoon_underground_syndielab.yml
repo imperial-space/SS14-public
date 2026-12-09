@@ -1,0 +1,88 @@
+# Сконвертировано из icemoon_underground_syndielab.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 19
+height: 16
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: Plating, e: ["WallRockSnow"]}
+  "ac": {t: Plating, e: ["WallReinforced"]}
+  "ad": {t: Plating, e: ["WallReinforced", "NoticeBoard"]}
+  "ae": {t: Plating, e: ["WallReinforced", "RandomPosterLegit"]}
+  "af": {t: FloorShuttleRed, e: ["TableReinforced", "BoxFolderBase", "Paper", "Paper", "SheetPlasma"]}
+  "ag": {t: FloorShuttleRed, e: ["TableReinforced"]}
+  "ah": {t: FloorShuttleRed, e: ["TableReinforced", "MortarAndPestle"]}
+  "ai": {t: FloorShuttleRed, e: ["TableReinforced", "VoiceTrigger"]}
+  "aj": {t: FloorShuttleRed, e: ["ImperialOverloaderTrap"]}
+  "ak": {t: FloorShuttleRed, e: ["TableReinforced", "Paper", "BookRandom"]}
+  "al": {t: FloorShuttleRed, e: ["TableReinforced", "Crowbar"]}
+  "am": {t: FloorShuttleBlack, e: ["ComputerBroken@90"]}
+  "an": {t: FloorDarkMono, e: ["ChairOfficeDark@-90"]}
+  "ao": {t: FloorShuttleBlack, e: ["PlasmaOre"]}
+  "ap": {t: FloorDarkMono}
+  "aq": {t: FloorDarkMono, e: ["ChairOfficeDark"]}
+  "ar": {t: FloorShuttleBlack, e: ["ComputerBroken@-90"]}
+  "as": {t: FloorShuttleRed, e: ["VendingMachineCola"]}
+  "at": {t: FloorDarkMono, e: ["AlwaysPoweredLightSodium@180"]}
+  "au": {t: FloorDarkMono, e: ["AirlockSecurity"]}
+  "av": {t: Plating, e: ["WallReinforced", "ExtinguisherCabinetFilled"]}
+  "aw": {t: FloorShuttleRed, e: ["ReinforcedPlasmaWindow", "Grille"]}
+  "ax": {t: FloorShuttleBlack, e: ["CrateSecure", "TrashBag", "TrashBag", "TrashBag"]}
+  "ay": {t: FloorShuttleBlack, e: ["ComfyChair@90"]}
+  "az": {t: FloorShuttleRed, e: ["TableReinforced", "KitchenMicrowave", "AlwaysPoweredLightSodium@-90"]}
+  "aA": {t: FloorShuttleBlack, e: ["AlwaysPoweredLightSodium"]}
+  "aB": {t: FloorShuttleBlack, e: ["ClothingOuterHardsuitSyndie", "ClothingMaskGas", "Rack", "AlwaysPoweredLightSodium"]}
+  "aC": {t: FloorShuttleBlack, e: ["ImperialPopupTurret"]}
+  "aD": {t: FloorGrass}
+  "aE": {t: FloorShuttleBlack, e: ["ComfyChair@-90"]}
+  "aF": {t: FloorShuttleBlack, e: ["TableWood"]}
+  "aG": {t: FloorShuttleRed, e: ["TableReinforced", "FoodPacketChipsTrash"]}
+  "aH": {t: FloorShuttleBlack, e: ["Airlock"]}
+  "aI": {t: FloorShuttleBlack}
+  "aJ": {t: FloorShuttleBlack, e: ["DrinkMilkCarton", "DrinkBeerCan", "DrinkBeerCan", "ClosetSteelBase"]}
+  "aK": {t: FloorShuttleRed, e: ["TableReinforced", "FoodPacketChipsTrash", "Soap", "Paper"]}
+  "aL": {t: FloorShuttleRed, e: ["Pickaxe", "HydroponicsToolHatchet", "CrateGenericSteel"]}
+  "aM": {t: FloorShuttleBlack, e: ["CrateGenericSteel", "RadioHandheld", "RadioHandheld"]}
+  "aN": {t: FloorShuttleBlack, e: ["BookshelfFilled", "BookRandom", "BookRandom", "BookRandom"]}
+  "aO": {t: FloorDarkMono, e: ["AlwaysPoweredLightSodium"]}
+  "aP": {t: FloorDarkMono, e: ["Paper"]}
+  "aQ": {t: FloorDarkMono, e: ["ChairPilotSeat", "MobSyndicateFootsoldier", "AlwaysPoweredLightSodium"]}
+  "aR": {t: FloorDarkMono, e: ["ChairPilotSeat"]}
+  "aS": {t: FloorDarkMono, e: ["FoodPacketChipsTrash"]}
+  "aT": {t: FloorShuttleRed, e: ["CrateFreezer"]}
+  "aU": {t: FloorDarkMono, e: ["Rack", "ToolboxSyndicateFilled"]}
+  "aV": {t: FloorDarkMono, e: ["Rack"]}
+  "aW": {t: FloorWood, e: ["Carpet"]}
+  "aX": {t: FloorWood, e: ["TableWood", "Carpet"]}
+  "aY": {t: FloorWood, e: ["TableWood", "WeaponShotgunKammerer", "Carpet"]}
+  "aZ": {t: FloorShuttleBlack, e: ["SheetPlasma"]}
+  "a0": {t: FloorDarkMono, e: ["MobSyndicateFootsoldier"]}
+  "a1": {t: FloorDarkMono, e: ["ComfyChair@90"]}
+  "a2": {t: FloorShuttleBlack, e: ["CrateGenericSteel"]}
+  "a3": {t: FloorShuttleBlack, e: ["JanitorialTrolley"]}
+  "a4": {t: FloorShuttleBlack, e: ["Rack", "TrashBag", "TrashBag"]}
+  "a5": {t: FloorShuttleBlack, e: ["SMESBasic"]}
+  "a6": {t: FloorShuttleBlack, e: ["filingCabinetRandom", "Paper", "Pen", "Paper", "RandomPosterContraband", "RandomPosterContraband"]}
+  "a7": {t: FloorShuttleBlack, e: ["MedkitFilled", "Rack", "Brutepack1", "ClothingNeckStethoscope", "EmergencyMedipen"]}
+  "a8": {t: FloorShuttleBlack, e: ["ImperialAquarium"]}
+  "a9": {t: FloorShuttleBlack, e: ["TrashBag", "DisposalUnit"]}
+  "ba": {t: FloorShuttleBlack, e: ["Rack", "ClothingBackpackSatchel", "ClothingMaskGas", "ClothingOuterHardsuitSyndie"]}
+  "bb": {t: FloorShuttleRed, e: ["ParcelWrap", "CrateGenericSteel"]}
+  "bc": {t: FloorShuttleRed, e: ["CrateSecure", "AlwaysPoweredWallLight@180"]}
+  "bd": {t: FloorShuttleRed, e: ["MagazineBoxPistol", "MagazinePistol", "CrateSecure"]}
+rows:
+- "aaaaaaaaabababababababababababaaaaaaaa"
+- "aaaaaaacadaeacacacaeacaeacacabababaaaa"
+- "aaaaabacafagahacagaiajakalacacacacabaa"
+- "aaaaabacamanaoacamanapaqaracasasacabab"
+- "abababacapatapauapapatapapauapapaeacab"
+- "abacacacauacavacawawacapaxawayapazacab"
+- "aaacaAacapaBaCawaDaDawapaEawaFapaGaeab"
+- "aaaHaIaHapapapawaDaDawapaJawayapaKadab"
+- "aaacacavacacauacawawacauadacavauacacab"
+- "ababaeaLaMaNapaOapapauapaPaQaRaSacabab"
+- "aaabaeaTaIapapaUaVapacapaWaXaYapaeabaa"
+- "aaabacacaZapapapa0apawa1aWaWaWapacabaa"
+- "aaababaca2aIaIa3a4a5awa6a7a8a9baacabaa"
+- "aaaaabacaebbbcbdacacacacaeacacacacabaa"
+- "aaaaababacacacacacabababababababaaabaa"
+- "aaaaaaabababababababaaaaaaaaaaaaaaaaaa"

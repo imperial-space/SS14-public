@@ -1,0 +1,216 @@
+# Мелкие события станции TG (code/modules/events). Идут своим планировщиком (ImperialTgEventsSchedulerSystem),
+# ванильная таблица событий не меняется. Отключить — CVar imperial.tg_events.
+
+- type: entity
+  id: ImperialTgEventScheduler
+  parent: BaseGameRule
+  components:
+  - type: BasicStationEventScheduler
+    minimumTimeUntilFirstEvent: 900
+    maximumSpanUntilFirstEvent: 300
+    minMaxEventTiming:
+      min: 600
+      max: 1200
+    scheduledGameRules: !type:NestedSelector
+      tableId: ImperialTgEventsTable
+
+- type: entityTable
+  id: ImperialTgEventsTable
+  table: !type:AllSelector
+    children:
+    - id: ImperialEarthquake
+    - id: ImperialFakeVirus
+    - id: ImperialMarketCrash
+    - id: ImperialNightShift
+    - id: ImperialProcessorOverload
+    - id: ImperialRadiationLeak
+    - id: ImperialCameraFailure
+    - id: ImperialBrandIntelligence
+    - id: ImperialSupermatterSurge
+    - id: ImperialGravityBlackout
+    - id: ImperialStrayCargo
+    - id: ImperialStrayCargoSyndicate
+    - id: ImperialAuroraCaelus
+
+# earthquake: только если станция стоит на планете.
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialEarthquake
+  components:
+  - type: StationEvent
+    weight: 7
+    minimumPlayers: 20
+    maxOccurrences: 3
+    earliestStart: 35
+    duration: 120
+  - type: ImperialEarthquakeRule
+
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialFakeVirus
+  components:
+  - type: StationEvent
+    weight: 20
+    duration: 1
+  - type: ImperialFakeVirusRule
+
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialMarketCrash
+  components:
+  - type: StationEvent
+    weight: 10
+    duration: 100
+    maxDuration: 200
+  - type: ImperialMarketCrashRule
+
+# nightshift: ~22 минуты.
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialNightShift
+  components:
+  - type: StationEvent
+    weight: 2
+    maxOccurrences: 1
+    earliestStart: 1
+    duration: 1400
+  - type: ImperialNightShiftRule
+
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialProcessorOverload
+  components:
+  - type: StationEvent
+    weight: 15
+    minimumPlayers: 20
+    duration: 1
+  - type: ImperialProcessorOverloadRule
+
+# radiation_leak: ~5 минут или пока не починят.
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialRadiationLeak
+  components:
+  - type: StationEvent
+    weight: 15
+    maxOccurrences: 3
+    duration: 300
+  - type: ImperialRadiationLeakRule
+
+# camera_failure: в TG вес 100, но там он делится на десятки событий; здесь таблица короткая.
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialCameraFailure
+  components:
+  - type: StationEvent
+    weight: 30
+    maxOccurrences: 20
+    duration: 1
+  - type: ImperialCameraFailureRule
+
+- type: entity
+  parent: BaseStationEvent
+  id: ImperialBrandIntelligence
+  components:
+  - type: StationEvent
+    weight: 5
+    minimumPlayers: 15
+    maxOccurrences: 1
+    duration: 2000
+  - type: ImperialBrandIntelligenceRule
+
+# supermatter_surge: 240–270 тиков события (8–9 минут).
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialSupermatterSurge
+  components:
+  - type: StationEvent
+    weight: 15
+    maxOccurrences: 1
+    earliestStart: 20
+    duration: 480
+    maxDuration: 540
+  - type: ImperialSupermatterSurgeRule
+
+- type: entity
+  parent: BaseStationEventShortDelay
+  id: ImperialGravityBlackout
+  components:
+  - type: StationEvent
+    weight: 20
+    duration: 1
+  - type: ImperialGravityBlackoutRule
+
+- type: entity
+  parent: BaseGameRule
+  id: ImperialStrayCargo
+  components:
+  - type: StationEvent
+    weight: 20
+    maxOccurrences: 4
+    earliestStart: 10
+    duration: 1
+  - type: ImperialStrayCargoRule
+
+- type: entity
+  parent: BaseGameRule
+  id: ImperialStrayCargoSyndicate
+  components:
+  - type: StationEvent
+    weight: 6
+    maxOccurrences: 1
+    earliestStart: 30
+    duration: 1
+  - type: ImperialStrayCargoRule
+    syndicate: true
+
+# aurora_caelus: начинается через ~40 секунд, длится ~2 минуты.
+- type: entity
+  parent: BaseGameRule
+  id: ImperialAuroraCaelus
+  components:
+  - type: GameRule
+    delay:
+      min: 40
+      max: 42
+  - type: StationEvent
+    weight: 1
+    maxOccurrences: 1
+    earliestStart: 5
+    duration: 120
+  - type: ImperialAuroraRule
+
+- type: soundCollection
+  id: ImperialEarthRumbleDistant
+  files:
+  - /Audio/Imperial/TgEvents/earth_rumble_distant1.ogg
+  - /Audio/Imperial/TgEvents/earth_rumble_distant2.ogg
+  - /Audio/Imperial/TgEvents/earth_rumble_distant3.ogg
+  - /Audio/Imperial/TgEvents/earth_rumble_distant4.ogg
+
+# radiation_leak/puff_some_smoke: зелёный газ из машины.
+- type: entity
+  id: ImperialRadiationLeakSmoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke
+    color: "#5BFF5B90"
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 3
+
+# aurora_caelus/set_starlight: свечение космоса за окном.
+- type: entity
+  id: ImperialAuroraLight
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: false
+  - type: PointLight
+    radius: 4
+    energy: 0
+    softness: 2
+    color: "#A2FF80"
+    castShadows: false

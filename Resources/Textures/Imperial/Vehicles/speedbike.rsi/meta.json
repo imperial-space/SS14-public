@@ -1,0 +1,27 @@
+{
+    "version":  1,
+    "license":  "CC-BY-SA-3.0",
+    "copyright":  "Taken from tgstation/BandaStation (icons/obj/toys/bike.dmi)",
+    "size":  {
+                 "x":  64,
+                 "y":  64
+             },
+    "states":  [
+                   {
+                       "name":  "speedbike_blue",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "speedbike_red",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "cover_blue",
+                       "directions":  4
+                   },
+                   {
+                       "name":  "cover_red",
+                       "directions":  4
+                   }
+               ]
+}

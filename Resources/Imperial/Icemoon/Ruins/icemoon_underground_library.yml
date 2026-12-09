@@ -1,0 +1,72 @@
+# Сконвертировано из icemoon_underground_library.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 19
+height: 23
+keyLength: 1
+legend:
+  "a": {t: Space}
+  "b": {t: Plating, e: ["WallRock"]}
+  "c": {t: Plating, e: ["WallSolid"]}
+  "d": {t: FloorFlesh, e: ["TableFancyBlack", "BoxFolderBase"]}
+  "e": {t: FloorFlesh, e: ["TableFancyBlack", "ImperialBookOfBabel"]}
+  "f": {t: FloorFlesh, e: ["TableFancyBlack", "Paper", "Lantern"]}
+  "g": {t: FloorFlesh, e: ["ImperialIcemoonSkeletonCorpse"]}
+  "h": {t: FloorFlesh}
+  "i": {t: FloorFlesh, e: ["TableFancyBlack", "Paper"]}
+  "j": {t: Plating, e: ["WallWood"]}
+  "k": {t: FloorFlesh, e: ["ImperialPuzzleDoorLibrary"]}
+  "l": {t: FloorIce}
+  "m": {t: FloorIce, e: ["Paper"]}
+  "n": {t: FloorWood, e: ["MaterialWoodPlank1"]}
+  "o": {t: FloorWood}
+  "p": {t: FloorWood, e: ["AlwaysPoweredWallLight"]}
+  "q": {t: Plating, e: ["BookshelfFilled", "WallRock"]}
+  "r": {t: FloorWood, e: ["BookshelfFilled"]}
+  "s": {t: FloorWood, e: ["MaterialWoodPlank1", "BookRandom"]}
+  "t": {t: Plating}
+  "u": {t: FloorIce, e: ["BookRandom"]}
+  "v": {t: FloorIce, e: ["MaterialWoodPlank1", "BookRandom"]}
+  "w": {t: FloorWood, e: ["CarpetBlack"]}
+  "x": {t: FloorWood, e: ["BookshelfFilled", "AlwaysPoweredWallLight@-90"]}
+  "y": {t: Plating, e: ["ImperialKeycardLibrary", "WallRock"]}
+  "z": {t: FloorWood, e: ["Paper"]}
+  "A": {t: FloorWood, e: ["MobFox"]}
+  "B": {t: FloorWood, e: ["TableBrass", "CarpetBlack"]}
+  "C": {t: FloorIce, e: ["MaterialWoodPlank1"]}
+  "D": {t: Plating, e: ["Lantern"]}
+  "E": {t: FloorWood, e: ["StatueVenusRed", "CarpetBlack"]}
+  "F": {t: FloorIce, e: ["Barricade"]}
+  "G": {t: Plating, e: ["TableBrass"]}
+  "H": {t: Plating, e: ["Table"]}
+  "I": {t: FloorIce, e: ["Girder"]}
+  "J": {t: FloorWood, e: ["BookshelfFilled", "AlwaysPoweredWallLight"]}
+  "K": {t: FloorWood, e: ["BookshelfFilled", "AlwaysPoweredWallLight@180"]}
+  "L": {t: Plating, e: ["BookRandom", "WallRock"]}
+  "M": {t: FloorIce, e: ["BookRandom", "MaterialWoodPlank1"]}
+  "N": {t: Plating, e: ["MaterialWoodPlank1", "WallRock"]}
+  "O": {t: FloorWood, e: ["AlwaysPoweredWallLight@-90"]}
+  "P": {t: FloorWood, e: ["WoodDoor", "Barricade"]}
+  "Q": {t: Plating, e: ["Girder", "WallRock"]}
+rows:
+- "aaaaaaaaaaabbbbbaaa"
+- "aaaaaaaaaacccccbbaa"
+- "aaaaaaaaaacdefccbaa"
+- "aaaaaaaaabcghhicbaa"
+- "aaaaabbbbbchhhhcbba"
+- "aaaabjjbjjcckcccjjb"
+- "aaabblbbmnopooooojb"
+- "aabblolqqlrsrrrrojb"
+- "aabpllbtubonolooojb"
+- "aablovolwwwworrxyjb"
+- "abblzAoBwwlBoAtoojb"
+- "abCorrowDEwtorrnoFa"
+- "abbubltGwlwHnzobojb"
+- "abbqqrolwtEwlrrrljb"
+- "bblbmtoobboblbblbIa"
+- "bjlJrrroootoKrbbLba"
+- "bFooooooonolbbbbbaa"
+- "bjnrrrrrooorrMbNbba"
+- "bjooboAooObolObbbaa"
+- "bjjjjjjjjPjQjjbQbaa"
+- "bbbbbbbIlozjbbbNaaa"
+- "abbabbbloClbbaaaaaa"
+- "aaaaabbblbbbbaaaaaa"

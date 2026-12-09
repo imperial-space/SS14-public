@@ -1,0 +1,143 @@
+# Сконвертировано из icemoon_underground_comms_agent.dmm (tgstation/BandaStation, _maps/virtual_domains) утилитой dmm2domain.
+width: 55
+height: 55
+keyLength: 2
+legend:
+  "aa": {t: Space}
+  "ab": {t: FloorSnow, e: ["ImperialIcemoonLiquidPlasma"]}
+  "ac": {t: Plating, e: ["WallRockSnow"]}
+  "ad": {t: FloorIce}
+  "ae": {t: Plating, e: ["WallReinforced"]}
+  "af": {t: Plating, e: ["WallReinforced", "RandomPosterLegit"]}
+  "ag": {t: FloorWoodTile, e: ["Pickaxe", "CrateGenericSteel", "FlashlightLantern", "EmergencyOxygenTankFilled", "EmergencyOxygenTankFilled", "AlwaysPoweredWallLight"]}
+  "ah": {t: FloorWoodTile}
+  "ai": {t: FloorWoodTile, e: ["OreBox"]}
+  "aj": {t: FloorWood, e: ["LightPostSmall"]}
+  "ak": {t: FloorWood}
+  "al": {t: FloorCave, e: ["MaterialWoodPlank1"]}
+  "am": {t: FloorCave, e: ["Fireplace"]}
+  "an": {t: FloorCave}
+  "ao": {t: FloorWood, e: ["FireExtinguisher"]}
+  "ap": {t: FloorWood, e: ["Carpet"]}
+  "aq": {t: FloorWood, e: ["Stool", "Carpet"]}
+  "ar": {t: FloorWoodTile, e: ["Bed", "BedsheetSpawner"]}
+  "as": {t: FloorWoodTile, e: ["Bed"]}
+  "at": {t: Plating, e: ["WallSolid"]}
+  "au": {t: FloorWood, e: ["TrashBag", "DisposalUnit"]}
+  "av": {t: FloorCave, e: ["ChairWood"]}
+  "aw": {t: FloorWoodTile, e: ["Airlock"]}
+  "ax": {t: FloorWood, e: ["Table", "DeskBell", "Carpet"]}
+  "ay": {t: FloorWood, e: ["Table", "Carpet"]}
+  "az": {t: FloorWood, e: ["Table", "ImperialCamera", "Paper", "AlwaysPoweredLightLED@-90", "Carpet"]}
+  "aA": {t: FloorWoodTile, e: ["ClosetSteelBase", "BedsheetSpawner", "ClothingOuterWinterCoat", "ImperialIceBoots", "DrinkMugOne", "PlushieNuke", "MagazinePistol", "MagazinePistol", "ClothingHeadHatUshanka"]}
+  "aB": {t: FloorWoodTile, e: ["AirlockGlass"]}
+  "aC": {t: FloorWoodTile, e: ["TableWood", "Multitool"]}
+  "aD": {t: FloorWoodTile, e: ["AlwaysPoweredSmallLight@180"]}
+  "aE": {t: FloorWoodTile, e: ["TelecomServer"]}
+  "aF": {t: Plating, e: ["WallSolid", "RandomPosterLegit"]}
+  "aG": {t: Plating, e: ["Table", "FoodPizzaMargheritaSlice", "ClosetSteelBase"]}
+  "aH": {t: FloorWood, e: ["Table", "Crowbar"]}
+  "aI": {t: FloorSteel, e: ["AirlockExternal"]}
+  "aJ": {t: FloorSteel}
+  "aK": {t: FloorWood, e: ["ComputerBroken"]}
+  "aL": {t: Plating}
+  "aM": {t: FloorWood, e: ["CrateSecure"]}
+  "aN": {t: FloorSteel, e: ["AlwaysPoweredSmallLight@90"]}
+  "aO": {t: FloorSteel, e: ["AlwaysPoweredWallLight"]}
+  "aP": {t: FloorWhiteDiagonal, e: ["HospitalCurtainsOpen", "AlwaysPoweredWallLight"]}
+  "aQ": {t: FloorWhite, e: ["KitchenElectricGrill"]}
+  "aR": {t: FloorWhite, e: ["AlwaysPoweredWallLight", "ReagentContainerRice", "DrinkMilkCarton", "ReagentContainerFlour", "LockerFreezer", "KitchenKnife", "FoodBoxDonkpocket"]}
+  "aS": {t: FloorWhite, e: ["Table", "DrinkWaterBottleFull", "FoodBowlBig", "FoodShakerSalt", "FoodShakerPepper", "KitchenReagentGrinder"]}
+  "aT": {t: FloorWhite, e: ["Table", "KitchenMicrowave"]}
+  "aU": {t: FloorWhite}
+  "aV": {t: FloorWood, e: ["Table", "Lighter", "CigPackGreen"]}
+  "aW": {t: Plating, e: ["WallReinforced", "Mirror"]}
+  "aX": {t: FloorWhiteDiagonal, e: ["SinkWide@90"]}
+  "aY": {t: FloorWhiteDiagonal, e: ["HospitalCurtainsOpen", "Soap"]}
+  "aZ": {t: FloorWood, e: ["Table"]}
+  "a0": {t: FloorWood, e: ["Table", "DrinkMugOne"]}
+  "a1": {t: FloorWood, e: ["AlwaysPoweredWallLight@180"]}
+  "a2": {t: Plating, e: ["AirlockGlass"]}
+  "a3": {t: PlatingSnow}
+  "a4": {t: FloorSnow, e: ["HydroponicsTrayEmpty"]}
+  "a5": {t: Plating, e: ["WallIce"]}
+  "a6": {t: FloorWhiteDiagonal, e: ["ToiletEmpty@90"]}
+  "a7": {t: FloorWhite, e: ["MedkitFilled", "Syringe", "LockerFreezer"]}
+  "a8": {t: FloorWhite, e: ["CrateFreezer", "FoodPotato", "FoodPotato", "FoodCarrot", "FoodOnion", "FoodGarlic"]}
+  "a9": {t: FloorWhite, e: ["ImperialIcemoonSpawnCommsAgent"]}
+  "ba": {t: FloorSnow}
+  "bb": {t: FloorSnow, e: ["ImperialFishingLineReinforced"]}
+  "bc": {t: Plating, e: ["AirlockMaint"]}
+  "bd": {t: PlatingSnow, e: ["AlwaysPoweredSmallLight@90"]}
+  "be": {t: FloorSnow, e: ["FloorWaterEntity", "DrinkWaterBottleFull"]}
+  "bf": {t: FloorSnow, e: ["ImperialFishingToolboxSmall"]}
+  "bg": {t: Plating, e: ["PortableGeneratorPacman"]}
+  "bh": {t: Plating, e: ["AlwaysPoweredWallLight"]}
+  "bi": {t: Plating, e: ["WeldingFuelTankFull"]}
+  "bj": {t: Plating, e: ["Rack", "ClothingHeadHatWelding", "FlashlightLantern", "Welder"]}
+  "bk": {t: FloorSnow, e: ["CrateHydroponics", "WheatSeeds"]}
+  "bl": {t: FloorSnow, e: ["Biogenerator"]}
+  "bm": {t: FloorSnow, e: ["SeedExtractor"]}
+  "bn": {t: Plating, e: ["Rack", "BoxLightMixed", "ToolboxElectricalFilled", "ToolboxMechanicalFilled"]}
+  "bo": {t: Plating, e: ["AlwaysPoweredSmallLight@-90"]}
+  "bp": {t: Plating, e: ["CrateGenericSteel", "SheetGlass1", "SheetSteel1", "FoodCondimentBottleEnzyme", "SheetPlasma", "SheetPlasma"]}
+  "bq": {t: Plating, e: ["OxygenCanister"]}
+  "br": {t: Plating, e: ["SMESBasic"]}
+  "bs": {t: Plating, e: ["ClosetEmergencyFilledRandom"]}
+  "bt": {t: FloorIce, e: ["ImperialTapeRecorderFrozen"]}
+rows:
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaabababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaabababababaaaaaaaaaaaaabababababababaaaaaaabababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaabababababaaaaaaaaababababababababababababababababababababababacacacaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaababababababaaaaababababababababababababababababababababababababababacacacaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaabababababababababababababababababababababababababababababababababababacacacaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaabababababababababababababababadadadadadadadadadadadabababababababababababacacacaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaabababababababababababababadadadadadadadadadadadadadadadabababababababababacacacaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaababababababababababababadadadadadadadadacacacacadadadadadabababababababababacacacacaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaababababababababababadadadadadadadadadacacacacacacadadadadadababababababababacacacacacaaaaaaaaaa"
+- "aaaaaaaaaaaaaaababababababadadadadadadadadadadadacacacacacacacacadadadadadadababababababababacacacacaaaaaaaaaa"
+- "aaaaaaaaaaaaabababababadadadadadadadadadadadacacacacacacacacacacacacadadadadadababababababababadadacaaaaaaaaaa"
+- "aaaaaaaaaaaaabababababadadadadadacacacacacacacacacacaeaeaeafaeaeacacacadadadadabababababababadadadadaaaaaaaaaa"
+- "aaaaaaaaaaaaababababadadadadadacacacacacacaeaeaeaeaeaeagahahaiaeaeacacacadajakababababababajakadadadaaaaaaaaaa"
+- "aaaaaaaaaaaaababababadadadacacacacaeaeaeaeaealamanaoaeaeapapaqapaeacacacadadadabababababababadadadadaaaaaaaaaa"
+- "aaaaaaaaaaababababababadadacacacaeaearasatauananavakakawapaxayazaeacacacacadadadababababababababadadaaaaaaaaaa"
+- "aaaaaaaaaaababababababadadacacacaeaAahahaBakakakakakakaeahahahahaeacacacacacadadabababababababacadacaaaaaaaaaa"
+- "aaaaaaaaaaabababababadadacacacacaeaCaDaEataFaGaHakakakaeaeaIaeaeaeacaJaJacacadadabababababababacacacaaaaaaaaaa"
+- "aaaaaaaaaaabababababadacacaeaeaeaeataFatataKakakaLaLakaMaeaNaJaJaIaJaJaJaOacadadabababababababacacacaaaaaaaaaa"
+- "aaaaaaaaaaabababababadadacaeaPataQaQaRaSaTaUakaLaLakakaVaeaeaeaeaeacacaJaJaJadadababababababacacacaaaaaaaaaaaa"
+- "aaaaaaaaaaabababababadadadaWaXaYaUaUaUaUaUaUaZa0aka1aLaka2a3a3a4aea5acacacacadadababababababacacaaaaaaaaaaaaaa"
+- "aaaaaaaaaaabababababadadacaea6ata7a8a9aUaUaUataaaaaaaaaaaaa3babba4a5acacacacadadababababababacacaaaaaaaaaaaaaa"
+- "aaaaaaaaaaabababababadacacaeaeaeatatatatatbcataaaaaaaaaaaabdbebfa4a5acacacadadadababababababacaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaababababadacacacacaebgaLbhbibjaLaFaaaaaaaaaaaabkblbma5a5acadadadadabababababababacaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaababababadadacacacaebnaLaLaLaLboataaaaaaaaaaaaaea5a5a5acacadadadadabababababababaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaabababababadadacacaeaeaebpbqbrbsaeaaaaaaaaaaaaacacacacacadadadadadababababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaababababababadadadacacaeaeaeaeaeaeacacacacacacacacacacacadadadadabababababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaabababababadadadadacacacacacadadacacacacacacadadadadadadadadababababababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaabababababababadadadadadadacacadacacadadadadadbtadadadadababababababababababaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaababababababababababadadadadadadadadadadadadadadadadadadabababababababababaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaababababababababababababadadadabababababadadadadadabababababababababababaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaababababababababababababababababababababababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaababababababababababababababababababababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaabababababababababababababababababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababababababababababababababababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababababababababababadadabababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababababababababadadadadadabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababacacadadadadadababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababacacacacadabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababacacabababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabababababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababababaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+- "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

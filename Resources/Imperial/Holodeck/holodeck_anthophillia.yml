@@ -1,0 +1,17 @@
+# Сконвертировано из holodeck_anthophillia.dmm (tgstation/BandaStation, _maps/templates) утилитой dmm2domain.
+width: 9
+height: 10
+keyLength: 1
+legend:
+  "a": {t: FloorAsteroidSand, e: ["MobAngryBee"]}
+rows:
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
+- "aaaaaaaaa"
