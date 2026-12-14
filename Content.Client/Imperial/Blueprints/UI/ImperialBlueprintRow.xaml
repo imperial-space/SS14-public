@@ -1,0 +1,12 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:style="clr-namespace:Content.Client.Stylesheets"
+              Orientation="Horizontal"
+              SeparationOverride="4">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+        <Label Name="NameLabel" ClipText="True"/>
+        <Label Name="DetailsLabel" ClipText="True" StyleClasses="{x:Static style:StyleClass.LabelSubText}"/>
+    </BoxContainer>
+    <Button Name="PlaceButton" Text="{Loc 'imperial-blueprint-place'}" StyleClasses="{x:Static style:StyleClass.Positive}"/>
+    <Button Name="DeleteButton" Text="{Loc 'imperial-blueprint-delete'}" StyleClasses="{x:Static style:StyleClass.Negative}"/>
+</BoxContainer>

@@ -5,10 +5,12 @@ using Content.Client.Construction;
 using Content.Client.Imperial.Blueprints.Types;
 using Content.Client.Popups;
 using Content.Shared.Construction.Prototypes;
+using Content.Shared.Imperial.ICCVar;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Placement;
 using Robust.Client.Player;
+using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
@@ -39,14 +41,12 @@ public sealed class ImperialBlueprintSystem : EntitySystem
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
 
-    public static readonly ResPath Folder = new("/Blueprints");
-    private const int MaxNameLength = 40;
+    private ResPath _folder;
+    private int _maxNameLength;
+    private int _maxEntries;
 
-    /// <summary>Больше построек в чертеже не бывает: огромный чужой файл не должен подвесить клиент.</summary>
-    public const int MaxEntries = 400;
-
-    private ImperialBlueprintWindow? _window;
     private ImperialBlueprintPlacementHijack? _hijack;
     private bool _stopPlacing;
     private readonly Dictionary<string, Texture?> _icons = new();
@@ -55,28 +55,16 @@ public sealed class ImperialBlueprintSystem : EntitySystem
     {
         base.Initialize();
         _overlays.AddOverlay(new ImperialBlueprintOverlay());
+
+        Subs.CVar(_cfg, ICCVars.BlueprintFolder, value => _folder = new ResPath(value).ToRootedPath(), true);
+        Subs.CVar(_cfg, ICCVars.BlueprintMaxNameLength, value => _maxNameLength = value, true);
+        Subs.CVar(_cfg, ICCVars.BlueprintMaxEntries, value => _maxEntries = value, true);
     }
 
     public override void Shutdown()
     {
         base.Shutdown();
         _overlays.RemoveOverlay<ImperialBlueprintOverlay>();
-        _window?.Close();
-    }
-
-    // ---------- Окно ----------
-
-    public void ToggleWindow()
-    {
-        if (_window is { IsOpen: true })
-        {
-            _window.Close();
-            return;
-        }
-
-        _window ??= new ImperialBlueprintWindow(this);
-        _window.OpenCentered();
-        _window.Refresh();
     }
 
     // ---------- Сохранение ----------
@@ -117,8 +105,8 @@ public sealed class ImperialBlueprintSystem : EntitySystem
             return false;
         }
 
-        if (name.Length > MaxNameLength)
-            name = name[..MaxNameLength];
+        if (name.Length > _maxNameLength)
+            name = name[.._maxNameLength];
 
         var grids = GhostsByGrid();
         if (grids.Count == 0)
@@ -134,9 +122,9 @@ public sealed class ImperialBlueprintSystem : EntitySystem
             return false;
         }
 
-        if (ghosts.Count > MaxEntries)
+        if (ghosts.Count > _maxEntries)
         {
-            message = Loc.GetString("imperial-blueprint-error-too-big", ("max", MaxEntries));
+            message = Loc.GetString("imperial-blueprint-error-too-big", ("max", _maxEntries));
             return false;
         }
 
@@ -165,8 +153,8 @@ public sealed class ImperialBlueprintSystem : EntitySystem
 
         try
         {
-            _resources.UserData.CreateDir(Folder);
-            using var writer = _resources.UserData.OpenWriteText(Folder / blueprint.File);
+            _resources.UserData.CreateDir(_folder);
+            using var writer = _resources.UserData.OpenWriteText(_folder / blueprint.File);
             Write(blueprint, writer);
         }
         catch (Exception e)
@@ -200,7 +188,7 @@ public sealed class ImperialBlueprintSystem : EntitySystem
     {
         var file = FileName(name);
         var stem = file[..^".yml".Length];
-        for (var i = 2; _resources.UserData.Exists(Folder / file) && ReadFile(file)?.Name != name; i++)
+        for (var i = 2; _resources.UserData.Exists(_folder / file) && ReadFile(file)?.Name != name; i++)
         {
             file = $"{stem}_{i}.yml";
         }
@@ -225,14 +213,14 @@ public sealed class ImperialBlueprintSystem : EntitySystem
             return null;
 
         var blueprint = _serialization.Read<ImperialBlueprint>(root, notNullableOverride: true);
-        return blueprint.Entries.Count is > 0 and <= MaxEntries ? blueprint : null;
+        return blueprint.Entries.Count > 0 && blueprint.Entries.Count <= _maxEntries ? blueprint : null;
     }
 
     private ImperialBlueprint? ReadFile(string file)
     {
         try
         {
-            using var reader = _resources.UserData.OpenText(Folder / file);
+            using var reader = _resources.UserData.OpenText(_folder / file);
             return Read(reader);
         }
         catch (Exception e)
@@ -255,10 +243,10 @@ public sealed class ImperialBlueprintSystem : EntitySystem
     public List<ImperialBlueprint> List()
     {
         var list = new List<ImperialBlueprint>();
-        if (!_resources.UserData.IsDir(Folder))
+        if (!_resources.UserData.IsDir(_folder))
             return list;
 
-        foreach (var file in _resources.UserData.DirectoryEntries(Folder))
+        foreach (var file in _resources.UserData.DirectoryEntries(_folder))
         {
             if (!file.EndsWith(".yml", StringComparison.OrdinalIgnoreCase))
                 continue;
@@ -277,15 +265,15 @@ public sealed class ImperialBlueprintSystem : EntitySystem
 
     public void Delete(ImperialBlueprint blueprint)
     {
-        var path = Folder / blueprint.File;
+        var path = _folder / blueprint.File;
         if (_resources.UserData.Exists(path))
             _resources.UserData.Delete(path);
     }
 
     public void OpenFolder()
     {
-        _resources.UserData.CreateDir(Folder);
-        _resources.UserData.OpenOsWindow(Folder);
+        _resources.UserData.CreateDir(_folder);
+        _resources.UserData.OpenOsWindow(_folder);
     }
 
     // ---------- Размещение ----------
@@ -339,7 +327,7 @@ public sealed class ImperialBlueprintSystem : EntitySystem
         int placed = 0, skipped = 0, unknown = 0;
         foreach (var (entry, tile, dir) in Layout(blueprint, origin, direction))
         {
-            if (!_proto.TryIndex<ConstructionPrototype>(entry.Construction, out var proto))
+            if (!_proto.TryIndex(entry.Construction, out var proto))
             {
                 unknown++;
                 continue;
