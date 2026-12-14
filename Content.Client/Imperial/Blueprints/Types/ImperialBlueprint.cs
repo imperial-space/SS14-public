@@ -1,3 +1,5 @@
+using Robust.Shared.Utility;
+
 namespace Content.Client.Imperial.Blueprints.Types;
 
 /// <summary>
@@ -19,7 +21,7 @@ public sealed partial class ImperialBlueprint
     [DataField]
     public List<ImperialBlueprintEntry> Entries = new();
 
-    /// <summary>Имя файла в папке чертежей (без пути); в сам файл не пишется.</summary>
+    /// <summary>Полный путь файла в данных клиента; в сам файл не пишется.</summary>
     [ViewVariables]
-    public string File = string.Empty;
+    public ResPath Path;
 }

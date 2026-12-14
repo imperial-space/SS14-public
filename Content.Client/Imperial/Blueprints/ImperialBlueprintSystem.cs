@@ -19,6 +19,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
+using Robust.Shared.Serialization.Markdown.Sequence;
 using Robust.Shared.Utility;
 using YamlDotNet.RepresentationModel;
 
@@ -42,6 +43,9 @@ public sealed class ImperialBlueprintSystem : EntitySystem
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
+
+    /// <summary>С запасом на одну запись чертежа в файле, байт.</summary>
+    private const int MaxEntryBytes = 1024;
 
     private ResPath _folder;
     private int _maxNameLength;
@@ -137,7 +141,7 @@ public sealed class ImperialBlueprintSystem : EntitySystem
             Name = name,
             Author = _player.LocalSession?.Name ?? string.Empty,
             Created = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
-            File = UniqueFileName(name),
+            Path = UniquePath(name),
         };
 
         foreach (var (proto, tile, rotation) in cells.OrderBy(c => c.Tile.Y).ThenBy(c => c.Tile.X))
@@ -154,12 +158,11 @@ public sealed class ImperialBlueprintSystem : EntitySystem
         try
         {
             _resources.UserData.CreateDir(_folder);
-            using var writer = _resources.UserData.OpenWriteText(_folder / blueprint.File);
-            Write(blueprint, writer);
+            Write(blueprint);
         }
         catch (Exception e)
         {
-            Log.Error($"Не удалось сохранить чертёж {blueprint.File}: {e}");
+            Log.Error($"Не удалось сохранить чертёж {blueprint.Path}: {e}");
             message = Loc.GetString("imperial-blueprint-error-io");
             return false;
         }
@@ -184,48 +187,64 @@ public sealed class ImperialBlueprintSystem : EntitySystem
     /// Файл для чертежа: разные названия могут дать одно имя файла («a b» и «a_b») — тогда к имени добавляется номер,
     /// чтобы не затереть чужой чертёж. Тот же чертёж (то же название) перезаписывается.
     /// </summary>
-    private string UniqueFileName(string name)
+    private ResPath UniquePath(string name)
     {
         var file = FileName(name);
         var stem = file[..^".yml".Length];
-        for (var i = 2; _resources.UserData.Exists(_folder / file) && ReadFile(file)?.Name != name; i++)
+        for (var i = 2; _resources.UserData.Exists(_folder / file) && ReadFile(_folder / file)?.Name != name; i++)
         {
             file = $"{stem}_{i}.yml";
         }
 
-        return file;
+        return _folder / file;
     }
 
     // ---------- Файл ----------
 
-    private void Write(ImperialBlueprint blueprint, TextWriter writer)
+    /// <summary>Записать чертёж через временный файл: при сбое записи прежний чертёж останется целым.</summary>
+    private void Write(ImperialBlueprint blueprint)
     {
-        var node = _serialization.WriteValueAs<MappingDataNode>(blueprint);
-        new YamlStream(new YamlDocument(node.ToYamlNode())).Save(writer, false);
+        var temp = blueprint.Path.WithExtension("tmp");
+        using (var writer = _resources.UserData.OpenWriteText(temp))
+        {
+            var node = _serialization.WriteValueAs<MappingDataNode>(blueprint);
+            new YamlStream(new YamlDocument(node.ToYamlNode())).Save(writer, false);
+        }
+
+        if (_resources.UserData.Exists(blueprint.Path))
+            _resources.UserData.Delete(blueprint.Path);
+        _resources.UserData.Rename(temp, blueprint.Path);
     }
 
     /// <summary>Прочитать чертёж; null — не чертёж, повреждён или слишком большой.</summary>
-    private ImperialBlueprint? Read(TextReader reader)
+    private ImperialBlueprint? Read(Stream file)
     {
+        // Размер и число записей — до разбора: огромный файл не должен подвесить клиент.
+        if (file.Length > (long) _maxEntries * MaxEntryBytes)
+            return null;
+
+        using var reader = new StreamReader(file);
         var stream = new YamlStream();
         stream.Load(reader);
         if (stream.Documents.Count == 0 || stream.Documents[0].RootNode.ToDataNode() is not MappingDataNode root)
             return null;
 
-        var blueprint = _serialization.Read<ImperialBlueprint>(root, notNullableOverride: true);
-        return blueprint.Entries.Count > 0 && blueprint.Entries.Count <= _maxEntries ? blueprint : null;
+        if (!root.TryGet<SequenceDataNode>("entries", out var entries) || entries.Count == 0 || entries.Count > _maxEntries)
+            return null;
+
+        return _serialization.Read<ImperialBlueprint>(root, notNullableOverride: true);
     }
 
-    private ImperialBlueprint? ReadFile(string file)
+    private ImperialBlueprint? ReadFile(ResPath path)
     {
         try
         {
-            using var reader = _resources.UserData.OpenText(_folder / file);
-            return Read(reader);
+            using var file = _resources.UserData.OpenRead(path);
+            return Read(file);
         }
         catch (Exception e)
         {
-            Log.Warning($"Чертёж {file} не прочитан: {e.Message}");
+            Log.Warning($"Чертёж {path} не прочитан: {e.Message}");
             return null;
         }
     }
@@ -251,10 +270,11 @@ public sealed class ImperialBlueprintSystem : EntitySystem
             if (!file.EndsWith(".yml", StringComparison.OrdinalIgnoreCase))
                 continue;
 
-            if (ReadFile(file) is not { } blueprint)
+            var path = _folder / file;
+            if (ReadFile(path) is not { } blueprint)
                 continue;
 
-            blueprint.File = file;
+            blueprint.Path = path;
             if (blueprint.Name.Length == 0)
                 blueprint.Name = file[..^".yml".Length]; // System.IO.Path песочница клиента не пропускает
             list.Add(blueprint);
@@ -265,9 +285,8 @@ public sealed class ImperialBlueprintSystem : EntitySystem
 
     public void Delete(ImperialBlueprint blueprint)
     {
-        var path = _folder / blueprint.File;
-        if (_resources.UserData.Exists(path))
-            _resources.UserData.Delete(path);
+        if (_resources.UserData.Exists(blueprint.Path))
+            _resources.UserData.Delete(blueprint.Path);
     }
 
     public void OpenFolder()
