@@ -14,7 +14,7 @@ ent-KolontarevSashaProbkin = Sasha Probkin
   .desc = Mighty, beautiful, terrifying, passionate, amazing, all-conquering, tireless, determined, charming, mysterious, sensual, fearless, invincible, divine, confident, incomparable, talented, attentive, champion, professional, unwavering, charismatic, wise, inventive, warlike, majestic, mysterious
 
 ent-KolontarevKeikoMillet = Keiko Millet
-  .desc = Me?!!!! Tsundere?!! N-N-NO?! THAT'S IMPOSSIBLE!! HMPH?!!!~ *blushes heavily* W-W-WHAT NOW?!!!! A-A-A-AM I BLUSHING?!!!!! N-NO! I'M NOT BLUSHING, IT'S JUST TOO HOT IN THIS ROOM!! HMPH!!~ A
+  .desc = Me?!!!! Tsundere?!! N-N-NO?! THAT'S IMPOSSIBLE!! HMPH?!!!~ *blushes heavily* W-W-WHAT NOW?!!!! A-A-A-AM I BLUSHING?!!!!! N-NO! I'M NOT BLUSHING, IT'S JUST TOO HOT IN THIS ROOM!! HMPH!!~ Ah
 
 ent-KolontarevChemistryBottleFluorine = Suspicious bottle
   .desc = It seems to reek of fluorine
