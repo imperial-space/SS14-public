@@ -1,23 +1,39 @@
 ## Команды
 
 cmd-centcomannounce-desc = Отправляет шаблонное оповещение от Центрального Командования с номером станции.
-cmd-centcomannounce-help = Использование: {$command} <шаблон>
+cmd-centcomannounce-help = Использование: {$command} <шаблон> [цвет] [шаблон-номера]
+    Необязательные аргументы можно пропустить или заменить на «-» — тогда берётся значение по умолчанию.
 cmd-centcomannounce-hint-template = шаблон оповещения
+cmd-centcomannounce-hint-color = цвет оповещения, по умолчанию {$default}
 cmd-centcomannounce-error-template = Шаблон оповещения «{$template}» не найден.
 cmd-centcomannounce-error-no-station = На карте нет ни одной станции.
 
+cmd-centcom-hint-station-code = регулярное выражение номера станции в её названии, по умолчанию {$default}
+cmd-centcom-error-color = Не удалось разобрать цвет «{$color}».
+cmd-centcom-error-station-code = Неверное регулярное выражение номера станции: «{$pattern}».
+
 cmd-centcomsendpaper-desc = Отправляет на факс шаблонный документ от Центрального Командования: номер станции, дата, оператор ЦК и капитан подставляются сами.
-cmd-centcomsendpaper-help = Использование: {$command} <шаблон> <факс> [оператор|-] [решение]
-    Решение — весь остаток строки; обязательно для шаблонов, которым оно нужно.
+cmd-centcomsendpaper-help = Использование: {$command} <шаблон> <факс> [оператор] [решение] [печать] [цвет-печати] [смещение-года] [часовой-пояс] [должность-капитана] [имена] [фамилии] [шаблон-номера]
+    Необязательные аргументы можно пропустить или заменить на «-» — тогда берётся значение по умолчанию.
+    Решение из нескольких слов берите в кавычки; оно обязательно для шаблонов, которым нужно.
 cmd-centcomsendpaper-hint-template = шаблон документа
 cmd-centcomsendpaper-hint-fax = название факса (можно часть)
 cmd-centcomsendpaper-hint-operator = имя оператора ЦК или «-», чтобы оставить прежнее (или придумать)
-cmd-centcomsendpaper-hint-decision = текст решения
+cmd-centcomsendpaper-hint-decision = текст решения в кавычках или «-»
+cmd-centcomsendpaper-hint-stamp-state = состояние спрайта печати, по умолчанию {$default}
+cmd-centcomsendpaper-hint-stamp-color = цвет подписи печати, по умолчанию {$default}
+cmd-centcomsendpaper-hint-year-offset = сдвиг года от реального, по умолчанию {$default}
+cmd-centcomsendpaper-hint-utc-offset = часовой пояс даты в часах от UTC, по умолчанию {$default}
+cmd-centcomsendpaper-hint-captain-job = должность, чьё имя ставится как капитан, по умолчанию {$default}
+cmd-centcomsendpaper-hint-first-names = набор имён оператора ЦК, по умолчанию {$default}
+cmd-centcomsendpaper-hint-surnames = набор фамилий оператора ЦК, по умолчанию {$default}
 cmd-centcomsendpaper-error-template = Шаблон документа «{$template}» не найден.
 cmd-centcomsendpaper-error-fax-not-found = Факс с названием «{$query}» не найден.
 cmd-centcomsendpaper-error-multiple-faxes = Под «{$query}» подходит несколько факсов, уточните название.
 cmd-centcomsendpaper-error-no-station = Факс «{$query}» не принадлежит ни одной станции.
 cmd-centcomsendpaper-error-decision = Этому шаблону нужен текст решения.
+cmd-centcomsendpaper-error-number = Не удалось разобрать число «{$value}».
+cmd-centcomsendpaper-error-prototype = Прототип «{$id}» не найден или пуст.
 
 ## Подписи
 
