@@ -8,6 +8,7 @@ namespace Content.Shared.Imperial.PlantsAnalyzer
         public readonly NetEntity? TargetEntity;
         public readonly string PlantName;
         public readonly float PotencyLevel;
+        public readonly int Yield;
         public readonly float ProductionLevel;
         public readonly float PestLevel;
         public readonly float WeedLevel;
@@ -29,6 +30,7 @@ namespace Content.Shared.Imperial.PlantsAnalyzer
             NetEntity? targetEntity,
             string plantName,
             float potencyLevel,
+            int yield,
             float productionLevel,
             float pestLevel,
             float weedLevel,
@@ -49,6 +51,7 @@ namespace Content.Shared.Imperial.PlantsAnalyzer
             TargetEntity = targetEntity;
             PlantName = plantName;
             PotencyLevel = potencyLevel;
+            Yield = yield;
             ProductionLevel = productionLevel;
             PestLevel = pestLevel;
             WeedLevel = weedLevel;

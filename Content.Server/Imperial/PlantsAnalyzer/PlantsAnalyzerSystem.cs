@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Content.Server.Botany.Components;
 using Content.Server.Imperial.PlantsAnalyzer.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -12,6 +13,7 @@ using Content.Shared.Imperial.PlantsAnalyzer;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Content.Shared.PowerCell;
 
@@ -26,9 +28,9 @@ public sealed class PlantsAnalyzerSystem : EntitySystem
     [Dependency] private readonly ItemToggleSystem _toggle = default!;
     [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
     [Dependency] private readonly TransformSystem _transformSystem = default!;
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
 
     private readonly Regex _mutationRegex = new(@"(?<=[a-z])([A-Z])");
-    private readonly Regex _chemicalsRegex = new(@"(?<=[a-z])([A-Z])");
 
 
     public override void Initialize()
@@ -156,6 +158,8 @@ public sealed class PlantsAnalyzerSystem : EntitySystem
 
         var potencyLevel = plantHolder.Seed?.Potency ?? 0f;
 
+        var yieldLevel = plantHolder.Seed?.Yield ?? 0;
+
         var productionLevel = plantHolder.Seed?.Production ?? 0f;
 
         var isDead = plantHolder.Dead;
@@ -199,14 +203,14 @@ public sealed class PlantsAnalyzerSystem : EntitySystem
         var chemicals = plantHolder.Seed?.Chemicals.Any() == true
             ? string.Join(",\n      " + string.Concat(Enumerable.Repeat(" ", Loc.GetString("plants-analyzer-window-chemicals").Length * 2)),
                 plantHolder.Seed.Chemicals.Keys.Select(reagent =>
-                    Loc.GetString("reagent-name-" +
-                    _chemicalsRegex.Replace(reagent, "-$1").ToLower())))
+                    _prototypeManager.TryIndex<ReagentPrototype>(reagent, out var reagentPrototype) ? reagentPrototype.LocalizedName : reagent))
             : Loc.GetString("plants-analyzer-window-no-chemicals");
 
         _uiSystem.ServerSendUiMessage(plantsAnalyzer, PlantsAnalyzerUiKey.Key, new PlantsAnalyzerScannedUserMessage(
             GetNetEntity(target),
             plantName,
             potencyLevel,
+            yieldLevel,
             productionLevel,
             plantHolder.PestLevel,
             plantHolder.WeedLevel,

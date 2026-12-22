@@ -52,10 +52,11 @@ namespace Content.Client.Imperial.PlantsAnalyzer.UI
             SpeciesLabel.Text = msg.PlantName;
 
             PotencyLevelLabel.Text = $"{msg.PotencyLevel:F1}";
+            YieldLabel.Text = $"{msg.Yield}";
             ProductionLevelLabel.Text = $"{msg.ProductionLevel:F1} un";
             PestLevelLabel.Text = $"{msg.PestLevel * 10:F1} %";
             WeedLevelLabel.Text = $"{msg.WeedLevel * 10:F1} %";
-            ToxinsLabel.Text = $"{msg.Toxins * 10:F1} %";
+            ToxinsLabel.Text = $"{msg.Toxins:F1} %";
             AgeLabel.Text = $"{msg.Age}";
             HealthLabel.Text = $"{msg.Health:F1}";
             MutationLevelLabel.Text = $"{msg.MutationLevel:F1}";
