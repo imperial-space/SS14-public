@@ -740,3 +740,57 @@
     speechSounds: PlushieSaid
   - type: SpeakOnTrigger
     pack: OlegWords
+
+- type: localizedDataset
+  id: VenikWords
+  values:
+    prefix: plushie-venik-
+    count: 13
+
+- type: localizedDataset
+  id: AndreyWords
+  values:
+    prefix: plushie-andrey-
+    count: 5
+
+- type: entity
+  parent: PlushieFumoJunko
+  id: PlushieVenikTurov
+  name: Venik Gv. Turov
+  suffix: Crook, COMMUNITY, TOY
+  description: A pseudo-guardsman who stole the surname of his superior's ex and the name of her dog (or maybe from X).
+  components:
+  - type: Sprite
+    sprite: Imperial/Crook/Plushie/venikturov.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: UseDelay
+    delay: 5.0
+  - type: StaminaDamageOnHit
+    damage: 8
+  - type: Speech
+    speechSounds: PlushieSaid
+  - type: SpeakOnTrigger
+    pack: VenikWords
+
+- type: entity
+  parent: PlushieFumoJunko
+  id: PlushieAndreyRekandr
+  name: Andrey Gvardii-Rekandr
+  suffix: Crook, COMMUNITY, TOY
+  description: A cute unathi, a member of the DSO OBR Guard squad who is currently on a well-deserved rest. Check your pockets, is everything in place?
+  components:
+  - type: Sprite
+    sprite: Imperial/Crook/Plushie/andreyrekandr.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: UseDelay
+    delay: 5.0
+  - type: StaminaDamageOnHit
+    damage: 8
+  - type: Speech
+    speechSounds: PlushieSaid
+  - type: SpeakOnTrigger
+    pack: AndreyWords
