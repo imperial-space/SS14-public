@@ -27,7 +27,10 @@ public sealed class VentClogRule : StationEventSystem<VentClogRuleComponent>
 
         // TODO: "safe random" for chems. Right now this includes admin chemicals.
         var allReagents = PrototypeManager.EnumeratePrototypes<ReagentPrototype>()
-            .Where(x => !x.Abstract)
+            // Imperial Space Start Vent Clog Blacklist
+            // .Where(x => !x.Abstract)
+            .Where(x => !x.Abstract && !component.BlacklistedReagents.Contains(x))
+            // Imperial Space End Vent Clog Blacklist
             .Select(x => new ProtoId<ReagentPrototype>(x.ID)).ToList();
 
         foreach (var (_, transform) in EntityQuery<GasVentPumpComponent, TransformComponent>())

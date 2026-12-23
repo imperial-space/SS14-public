@@ -44,8 +44,6 @@ public sealed class SmasherSystem : SharedSmasherSystem
                 GetNetEntity(user.Value),
                 args.State
             ));
-
-            return true;
         }
 
         return false;

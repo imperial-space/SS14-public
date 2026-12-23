@@ -54,7 +54,7 @@ public sealed partial class VentClogRuleComponent : Component
     //Imperial Space; Start
     public List<ProtoId<ReagentPrototype>> BlacklistedReagents = new()
     {
-        "UnstableBluespaceLiquid", "ConcentratedBluespaceLiquid"
+        "UnstableBluespaceLiquid", "ConcentratedBluespaceLiquid", "LiquidDarkMatter", "LiquidWhiteMatter"
     };
     //Imperial Space; End
     /// <summary>
