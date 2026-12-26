@@ -1,7 +1,7 @@
 ﻿- files: ["chaos.ogg"]
-  license: "CC-BY-SA 4.0"
-  copyright: "-, Converted from mp3 to .ogg"
-  source: "https://youtu.be/hZ3HS_ANyak?si=hlfAUV3UMSBh5Cbw"
+  license: "CC-BY-SA-4.0"
+  copyright: "\"The Chaos Insurgency Theme\" by Jacek \"Fragik\" Rogal (Northwood Studios, SCP: Secret Laboratory OST), converted from mp3 to ogg"
+  source: "https://www.youtube.com/watch?v=hZ3HS_ANyak"
 - files: ["5m.ogg"]
   license: "CC-BY-SA 3.0"
   copyright: "-, Converted from mp3 to .ogg"
@@ -27,8 +27,8 @@
   copyright: "-, Converted from mp3 to .ogg"
   source: "https://www.youtube.com/@golosfonda"
 - files: ["recontaime106.ogg"]
-  license: "CC-BY-SA 3.0"
-  copyright: "-, Converted from mp3 to .ogg"
+  license: "CC-BY-SA-3.0"
+  copyright: "Joonas Rikkonen / Undertow Games (SCP - Containment Breach), converted from mp3 to ogg"
   source: "https://scpcontainmentbreach.fandom.com/ru/wiki/%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B0_%D0%B8_%D0%B7%D0%B2%D1%83%D0%BA%D0%B8"
 - files: ["PHYSICS.ogg"]
   license: "CC-BY-SA 3.0"
@@ -47,13 +47,13 @@
   copyright: "-, Converted from mp3 to .ogg"
   source: "https://www.youtube.com/@golosfonda"
 - files: ["brokengod.ogg"]
-  license: "CC-BY-SA 3.0"
-  copyright: "-, Converted from mp3 to .ogg"
-  source: "https://youtu.be/KVaGMSZDAMo?si=WWWlWC4r2QKIF_Mb"
+  license: "CC-BY-4.0"
+  copyright: "\"Church of the Broken God - Rise of Mekhane Theme\" by ButedMesa, trimmed, converted from mp3 to ogg"
+  source: "https://www.youtube.com/watch?v=KVaGMSZDAMo"
 - files: ["scarletking.ogg"]
-  license: "CC-BY-SA 3.0"
-  copyright: "-, Converted from mp3 to .ogg"
-  source: "https://youtu.be/NqNHKfTAvcw?si=bSb3d0KkNsUjA4Th"
+  license: "CC-BY-3.0"
+  copyright: "\"Tear of veil - Final phase of Blood cult\" by Bolgarich, trimmed, converted from mp3 to ogg"
+  source: "https://www.youtube.com/watch?v=NqNHKfTAvcw"
 - files: ["site19.ogg"]
   license: "CC-BY-SA 3.0"
   copyright: "-, Converted from mp3 to .ogg"
@@ -63,8 +63,8 @@
   copyright: "-, Converted from mp3 to .ogg"
   source: "https://www.youtube.com/@golosfonda"
 - files: ["nuke.ogg"]
-  license: "CC-BY-SA 3.0"
-  copyright: "-, Converted from mp3 to .ogg, rus version"
+  license: "CC-BY-SA-3.0"
+  copyright: "Northwood Studios (SCP: Secret Laboratory), converted from mp3 to ogg, rus version"
   source: "https://scpslgame.com/"
 - files: ["eta10.ogg"]
   license: "CC-BY-SA 3.0"
@@ -75,9 +75,9 @@
   copyright: "-, Converted from mp3 to .ogg, rus version"
   source: "https://youtu.be/7GbUPPn5O9Q?si=5Id_3VcDFC0p2txA"
 - files: ["fbi.ogg"]
-  license: "CC-BY-SA 3.0"
-  copyright: "-, Converted from mp3 to .ogg, rus version"
-  source: "https://youtu.be/7u9YkWijOGs?si=a8ghTegjHTghxzZu"
+  license: "CC-BY-4.0"
+  copyright: "\"UIU Spawn Theme\" by ButedMesa, converted from mp3 to ogg"
+  source: "https://www.youtube.com/watch?v=7u9YkWijOGs"
 - files: ["ssspgry.ogg"]
   license: "CC-BY-SA 3.0"
   copyright: "-, Converted from mp3 to .ogg, rus version"
