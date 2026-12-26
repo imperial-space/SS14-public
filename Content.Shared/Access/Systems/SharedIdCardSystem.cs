@@ -186,13 +186,17 @@ public abstract class SharedIdCardSystem : EntitySystem
             return true;
         }
 
+        var oldJobIcon = id.JobIcon; // Imperial Space Job Icon Log
         id.JobIcon = jobIcon.ID;
         Dirty(uid, id);
 
         if (player != null)
         {
             _adminLogger.Add(LogType.Identity, LogImpact.Low,
-                $"{ToPrettyString(player.Value):player} has changed the job icon of {ToPrettyString(uid):entity} to {jobIcon} ");
+                // Imperial Space Start Job Icon Log
+                // $"{ToPrettyString(player.Value):player} has changed the job icon of {ToPrettyString(uid):entity} to {jobIcon} ");
+                $"{ToPrettyString(player.Value):player} has changed the job icon of {ToPrettyString(uid):entity} from {oldJobIcon} to {jobIcon.ID} ");
+                // Imperial Space End Job Icon Log
         }
 
         return true;
