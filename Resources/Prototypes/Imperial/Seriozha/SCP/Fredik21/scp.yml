@@ -4069,7 +4069,7 @@
 - type: entity
   name: Time's up
   suffix: Fredik21, Недра, Объект
-  parent: ImperialSCPBase
+  parent: [ ImperialSCPBase, ImperialSCPBaseHands ]
   id: ImperialSCPTimeup
   description: a vaguely humanoid creature with various avian features, the most noticeable of which is its beak.
   components:
@@ -4097,6 +4097,7 @@
       baseSprintSpeed: 2.8
     - type: Hands
       showInHands: true
+      activeHandId: left
     - type: PassiveDamage
       allowedStates:
       - Alive
@@ -5066,7 +5067,7 @@
 - type: entity
   name: hard-to-kill reptile
   suffix: Fredik21, Недра, Объект
-  parent: ImperialSCPBase
+  parent: [ ImperialSCPBase, ImperialSCPBaseHands ]
   id: ImperialSCP682
   components:
     - type: Sprite
