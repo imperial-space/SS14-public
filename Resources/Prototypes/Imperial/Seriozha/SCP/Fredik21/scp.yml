@@ -194,16 +194,6 @@
 
 - type: entity
   parent: PosterBase
-  id: PosterGOCmap
-  name: Map Poster
-  suffix: Fredik21, Недра
-  components:
-  - type: Sprite
-    sprite: Imperial/Seriozha/Fredik21/map.rsi
-    state: icon
-
-- type: entity
-  parent: PosterBase
   id: PosterPHYSICS
   name: PHYSICS Poster
   suffix: Fredik21, Недра
@@ -4129,20 +4119,6 @@
           - MobMask
           layer:
           - MobLayer
-    - type: ItemToggle
-      predictable: false
-      onUse: false
-    - type: ItemToggleActiveSound
-      activeSound:
-        path: /Audio/Imperial/Seriozha/SCP/chase/chase5.ogg
-        params:
-          volume: -2
-          range: 10
-    - type: UseDelay
-      delay: 1.0
-    - type: ToggleClothing
-      action: ActionToggleSCPMusic
-      mustEquip: false
     - type: MeleeWeapon
       hidden: true
       altDisarm: false
@@ -15306,35 +15282,6 @@
   components:
   - type: Paper
     content: delivery-DNA-ZoneGoal
-
-- type: entity
-  id: NdaAirdefense
-  parent: BaseStructure
-  name: ПВО
-  description: ПВО против шаттлов
-  suffix: Fredik21, Недра
-  components:
-  - type: Sprite
-    sprite: Imperial/Seriozha/Fredik21/structure/pvo.rsi
-    state: icon
-  - type: Physics
-    bodyType: Static
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.5,-0.5,0.5,0.5"
-        hard: true
-        mask:
-        - None
-  - type: Damageable
-  - type: Destructible
-    thresholds: []
-  - type: Anchorable
-    fixed: true
-  - type: Pullable
-    canPull: false
 
 - type: entity
   id: Ndaspeaker
