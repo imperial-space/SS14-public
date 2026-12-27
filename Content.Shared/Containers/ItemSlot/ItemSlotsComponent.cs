@@ -24,6 +24,14 @@ namespace Content.Shared.Containers.ItemSlots
         [DataField(readOnly:true)]
         public Dictionary<string, ItemSlot> Slots = new();
 
+        // Imperial Space Start Backport Smart Equip
+        /// <summary>
+        ///     Whether smart equip with an empty hand takes the slot contents out instead of the item itself.
+        /// </summary>
+        [DataField]
+        public bool AllowSmartEquip;
+        // Imperial Space End Backport Smart Equip
+
         // There are two ways to use item slots:
         //
         // #1 - Give your component an ItemSlot datafield, and add/remove the item slot through the ItemSlotsSystem on
@@ -45,10 +53,19 @@ namespace Content.Shared.Containers.ItemSlots
     {
         public readonly Dictionary<string, ItemSlot> Slots;
 
-        public ItemSlotsComponentState(Dictionary<string, ItemSlot> slots)
+        // Imperial Space Start Backport Smart Equip
+        // public ItemSlotsComponentState(Dictionary<string, ItemSlot> slots)
+        // {
+        //     Slots = slots;
+        // }
+        public readonly bool AllowSmartEquip;
+
+        public ItemSlotsComponentState(Dictionary<string, ItemSlot> slots, bool allowSmartEquip)
         {
             Slots = slots;
+            AllowSmartEquip = allowSmartEquip;
         }
+        // Imperial Space End Backport Smart Equip
     }
 
     /// <summary>

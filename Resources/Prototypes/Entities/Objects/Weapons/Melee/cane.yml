@@ -71,6 +71,7 @@
     slots:
     - item
   - type: ItemSlots
+    allowSmartEquip: true # Imperial Space Backport Smart Equip
     slots:
       item:
         name: CaneBlade

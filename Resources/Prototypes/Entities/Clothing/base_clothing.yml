@@ -44,6 +44,7 @@
   id: ClothingSlotBase
   components:
   - type: ItemSlots
+    allowSmartEquip: true # Imperial Space Backport Smart Equip
   - type: ContainerContainer
     containers:
       item: !type:ContainerSlot

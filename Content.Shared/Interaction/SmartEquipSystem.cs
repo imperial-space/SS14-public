@@ -182,7 +182,10 @@ public sealed class SmartEquipSystem : EntitySystem
         }
 
         // case 3 (itemslot item):
-        if (TryComp<ItemSlotsComponent>(slotItem, out var slots))
+        // Imperial Space Start Backport Smart Equip
+        // if (TryComp<ItemSlotsComponent>(slotItem, out var slots))
+        if (TryComp<ItemSlotsComponent>(slotItem, out var slots) && (handItem != null || slots.AllowSmartEquip))
+        // Imperial Space End Backport Smart Equip
         {
             if (handItem == null)
             {

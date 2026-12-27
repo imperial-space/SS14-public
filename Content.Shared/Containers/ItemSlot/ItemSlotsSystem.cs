@@ -886,6 +886,8 @@ namespace Content.Shared.Containers.ItemSlots
             if (args.Current is not ItemSlotsComponentState state)
                 return;
 
+            component.AllowSmartEquip = state.AllowSmartEquip; // Imperial Space Backport Smart Equip
+
             foreach (var (key, slot) in component.Slots)
             {
                 if (!state.Slots.ContainsKey(key))
@@ -910,7 +912,10 @@ namespace Content.Shared.Containers.ItemSlots
 
         private void GetItemSlotsState(EntityUid uid, ItemSlotsComponent component, ref ComponentGetState args)
         {
-            args.State = new ItemSlotsComponentState(component.Slots);
+            // Imperial Space Start Backport Smart Equip
+            // args.State = new ItemSlotsComponentState(component.Slots);
+            args.State = new ItemSlotsComponentState(component.Slots, component.AllowSmartEquip);
+            // Imperial Space End Backport Smart Equip
         }
     }
 }
