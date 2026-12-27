@@ -473,7 +473,10 @@ public sealed partial class IngestionSystem : EntitySystem
 
             // log successful forced feeding
             // TODO: Use correct verb
-            _adminLogger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(entity):user} forced {ToPrettyString(args.User):target} to eat {ToPrettyString(entity):food}");
+            // Imperial Space Start Force Feed Log
+            // _adminLogger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(entity):user} forced {ToPrettyString(args.User):target} to eat {ToPrettyString(entity):food}");
+            _adminLogger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(args.User):user} forced {ToPrettyString(args.Target):target} to eat {ToPrettyString(entity):food}");
+            // Imperial Space End Force Feed Log
         }
         else
         {

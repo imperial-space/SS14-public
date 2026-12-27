@@ -24,7 +24,11 @@ public abstract class SharedResearchSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, TechnologyDatabaseComponent component, MapInitEvent args)
     {
-        UpdateTechnologyCards(uid, component);
+        // Imperial Space Start Backport Technology Cards
+        // UpdateTechnologyCards(uid, component);
+        if (HasComp<ResearchServerComponent>(uid))
+            UpdateTechnologyCards(uid, component);
+        // Imperial Space End Backport Technology Cards
     }
 
     public void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null)
