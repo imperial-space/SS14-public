@@ -790,7 +790,10 @@ public sealed partial class ShuttleSystem
 
         // How much we expand the target AABB be.
         // We half it because we only need the width / height in each direction if it's placed at a particular spot.
-        var expansionAmount = MathF.Max(shuttleAABB.Width / 2f, shuttleAABB.Height / 2f);
+        // Imperial Space Start Backport FTL Proximity
+        // var expansionAmount = MathF.Max(shuttleAABB.Width / 2f, shuttleAABB.Height / 2f);
+        var expansionAmount = shuttleAABB.Size.Length() / 2f;
+        // Imperial Space End Backport FTL Proximity
 
         // Expand the starter AABB so we have something to query to start with.
         var targetAABB = _transform.GetWorldMatrix(targetXform)
@@ -867,7 +870,10 @@ public sealed partial class ShuttleSystem
             var offsetAngle = _random.NextAngle();
 
             // Our valid spawn positions are <targetAABB width / height +  offset> away.
-            var minRadius = MathF.Max(targetAABB.Width / 2f, targetAABB.Height / 2f);
+            // Imperial Space Start Backport FTL Proximity
+            // var minRadius = MathF.Max(targetAABB.Width / 2f, targetAABB.Height / 2f);
+            var minRadius = targetAABB.Size.Length() / 2f;
+            // Imperial Space End Backport FTL Proximity
             spawnPos = targetAABB.Center + offsetAngle.RotateVec(new Vector2(_random.NextFloat(minRadius + minOffset, minRadius + maxOffset), 0f));
         }
         else if (shuttleBody != null)
@@ -900,7 +906,10 @@ public sealed partial class ShuttleSystem
         var transform = new Transform(spawnPos, angle);
         spawnPos = Robust.Shared.Physics.Transform.Mul(transform, offset);
 
-        coordinates = new EntityCoordinates(targetXform.MapUid.Value, spawnPos - offset);
+        // Imperial Space Start Backport FTL Proximity
+        // coordinates = new EntityCoordinates(targetXform.MapUid.Value, spawnPos - offset);
+        coordinates = new EntityCoordinates(targetXform.MapUid.Value, spawnPos);
+        // Imperial Space End Backport FTL Proximity
         return true;
     }
 
