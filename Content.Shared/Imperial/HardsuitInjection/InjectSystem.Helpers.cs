@@ -25,6 +25,7 @@ public sealed partial class InjectSystem
         if (component.Container == null) return;
 
         component.Locked = !component.Locked;
+        Dirty(uid, component);
 
         _itemSlotsSystem.SetLock(uid, component.ContainerId, component.Locked, comp);
 

@@ -2,6 +2,7 @@ using Content.Shared.Imperial.HardsuitInjection.EntitySystems;
 using Content.Shared.Inventory;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
@@ -9,7 +10,7 @@ namespace Content.Shared.Imperial.HardsuitInjection.Components;
 
 
 [Access(typeof(InjectSystem))]
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class InjectComponent : Component
 {
     [DataField("toggleInjectionAction", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
@@ -50,6 +51,6 @@ public sealed partial class InjectComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public ContainerSlot? Container;
 
-    [ViewVariables(VVAccess.ReadWrite)]
+    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
     public bool Locked = true;
 }
