@@ -244,6 +244,7 @@
     maxThrowStrength: 5
     spaceRange: 1
   - type: GravityWell
+    minRange: 0.5 # Imperial Space Gravity Anomaly Speed
     maxRange: 0.7
   - type: SingularityDistortion
     intensity: 100

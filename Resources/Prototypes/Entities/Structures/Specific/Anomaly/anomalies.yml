@@ -143,6 +143,7 @@
     castShadows: false
   - type: GravityAnomaly
   - type: GravityWell
+    minRange: 0.5 # Imperial Space Gravity Anomaly Speed
   - type: RadiationSource
   - type: Physics
     bodyType: Dynamic
