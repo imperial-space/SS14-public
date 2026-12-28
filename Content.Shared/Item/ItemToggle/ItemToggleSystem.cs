@@ -352,9 +352,13 @@ public sealed class ItemToggleSystem : EntitySystem
         if (comp.ActiveSound != null && comp.PlayingStream == null)
         {
             var loop = comp.ActiveSound.Params.WithLoop(true);
-            var stream = args.Predicted
-                ? _audio.PlayPredicted(comp.ActiveSound, uid, args.User, loop)
-                : _audio.PlayPvs(comp.ActiveSound, uid, loop);
+            // Imperial Space Start Toggle Sound Stop
+            // var stream = args.Predicted
+            //     ? _audio.PlayPredicted(comp.ActiveSound, uid, args.User, loop)
+            //     : _audio.PlayPvs(comp.ActiveSound, uid, loop);
+            // The server owns the hum: a throw switches the item off only there, so a stream of the client would never stop.
+            var stream = _netManager.IsServer ? _audio.PlayPvs(comp.ActiveSound, uid, loop) : null;
+            // Imperial Space End Toggle Sound Stop
             if (stream?.Entity is {} entity)
                 comp.PlayingStream = entity;
         }
