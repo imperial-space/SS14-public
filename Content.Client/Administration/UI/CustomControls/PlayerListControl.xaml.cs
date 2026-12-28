@@ -17,7 +17,10 @@ namespace Content.Client.Administration.UI.CustomControls;
 [GenerateTypedNameReferences]
 public sealed partial class PlayerListControl : BoxContainer
 {
-    private readonly AdminSystem _adminSystem;
+    // Imperial Space Start Admin System Reconnect
+    // private readonly AdminSystem _adminSystem;
+    private AdminSystem _adminSystem;
+    // Imperial Space End Admin System Reconnect
 
     private readonly IEntityManager _entManager;
     private readonly IUserInterfaceManager _uiManager;
@@ -46,6 +49,19 @@ public sealed partial class PlayerListControl : BoxContainer
         _adminSystem.PlayerListChanged += PopulateList;
         BackgroundPanel.PanelOverride = new StyleBoxFlat { BackgroundColor = new Color(32, 32, 40) };
     }
+
+    // Imperial Space Start Admin System Reconnect
+    /// <summary>
+    /// Entity systems are created anew on every connection, a control that outlives the connection has to follow the new one.
+    /// </summary>
+    public void BindAdminSystem()
+    {
+        _adminSystem.PlayerListChanged -= PopulateList;
+        _adminSystem = _entManager.System<AdminSystem>();
+        _adminSystem.PlayerListChanged += PopulateList;
+        PopulateList(_adminSystem.PlayerList);
+    }
+    // Imperial Space End Admin System Reconnect
 
     public IReadOnlyList<PlayerInfo> PlayerInfo => _playerList;
 

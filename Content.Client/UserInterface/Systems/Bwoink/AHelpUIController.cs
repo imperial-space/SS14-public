@@ -100,6 +100,11 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
         _bwoinkSystem = system;
         _bwoinkSystem.OnBwoinkTextMessageRecieved += ReceivedBwoink;
 
+        // Imperial Space Start Admin System Reconnect
+        if (UIHelper is AdminAHelpUIHandler { Control: { Disposed: false } control })
+            control.ChannelSelector.BindAdminSystem();
+        // Imperial Space End Admin System Reconnect
+
         _input.SetInputCommand(ContentKeyFunctions.OpenAHelp,
             InputCmdHandler.FromDelegate(_ => ToggleWindow()));
     }
