@@ -23,6 +23,7 @@ namespace Content.Server.Disposal.Unit
         [Dependency] private readonly SharedAudioSystem _audio = default!;
         [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
         [Dependency] private readonly SharedMapSystem _maps = default!;
+        [Dependency] private readonly SharedJointSystem _jointSystem = default!; // Imperial Space Disposal Joint Relay
         [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
         [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
 
@@ -118,6 +119,7 @@ namespace Content.Server.Disposal.Unit
                 else
                 {
                     _xformSystem.AttachToGridOrMap(entity, xform);
+                    _jointSystem.RefreshRelay(entity); // Imperial Space Disposal Joint Relay
                     var direction = holder.CurrentDirection == Direction.Invalid ? holder.PreviousDirection : holder.CurrentDirection;
 
                     if (direction != Direction.Invalid && _xformQuery.TryGetComponent(gridUid, out var gridXform))
