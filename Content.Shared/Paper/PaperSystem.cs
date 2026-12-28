@@ -75,7 +75,7 @@ public sealed class PaperSystem : EntitySystem
 
     private void BeforeUIOpen(Entity<PaperComponent> entity, ref BeforeActivatableUIOpenEvent args)
     {
-        entity.Comp.Mode = PaperAction.Read;
+        // entity.Comp.Mode = PaperAction.Read; // Imperial Space Paper Writers
         UpdateUserInterface(entity);
     }
 
@@ -145,6 +145,7 @@ public sealed class PaperSystem : EntitySystem
                 RaiseLocalEvent(args.Used, ref writeEvent);
 
                 entity.Comp.Mode = PaperAction.Write;
+                entity.Comp.Writers.Add(args.User); // Imperial Space Paper Writers
                 _uiSystem.OpenUi(entity.Owner, PaperUiKey.Key, args.User);
                 UpdateUserInterface(entity);
             }
@@ -209,6 +210,7 @@ public sealed class PaperSystem : EntitySystem
         }
 
         entity.Comp.Mode = PaperAction.Read;
+        entity.Comp.Writers.Clear(); // Imperial Space Paper Writers
         UpdateUserInterface(entity);
     }
 
@@ -305,7 +307,11 @@ public sealed class PaperSystem : EntitySystem
 
     private void UpdateUserInterface(Entity<PaperComponent> entity)
     {
-        _uiSystem.SetUiState(entity.Owner, PaperUiKey.Key, new PaperBoundUserInterfaceState(entity.Comp.Content, entity.Comp.StampedBy, entity.Comp.Mode));
+        // Imperial Space Start Paper Writers
+        // _uiSystem.SetUiState(entity.Owner, PaperUiKey.Key, new PaperBoundUserInterfaceState(entity.Comp.Content, entity.Comp.StampedBy, entity.Comp.Mode));
+        entity.Comp.Writers.RemoveWhere(writer => !_uiSystem.IsUiOpen(entity.Owner, PaperUiKey.Key, writer));
+        _uiSystem.SetUiState(entity.Owner, PaperUiKey.Key, new PaperBoundUserInterfaceState(entity.Comp.Content, entity.Comp.StampedBy, entity.Comp.Mode, GetNetEntitySet(entity.Comp.Writers)));
+        // Imperial Space End Paper Writers
     }
 }
 

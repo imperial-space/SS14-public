@@ -37,7 +37,12 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
-        _window?.Populate((PaperBoundUserInterfaceState) state);
+        // Imperial Space Start Paper Writers
+        // _window?.Populate((PaperBoundUserInterfaceState) state);
+        var paperState = (PaperBoundUserInterfaceState) state;
+        var isWriter = PlayerManager.LocalEntity is { } player && paperState.Writers.Contains(EntMan.GetNetEntity(player));
+        _window?.Populate(isWriter ? paperState : new PaperBoundUserInterfaceState(paperState.Text, paperState.StampedBy));
+        // Imperial Space End Paper Writers
     }
 
     private void InputOnTextEntered(string text)

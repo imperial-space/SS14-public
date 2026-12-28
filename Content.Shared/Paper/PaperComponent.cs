@@ -8,6 +8,10 @@ namespace Content.Shared.Paper;
 public sealed partial class PaperComponent : Component
 {
     public PaperAction Mode;
+
+    [ViewVariables]
+    public HashSet<EntityUid> Writers = new(); // Imperial Space Paper Writers
+
     [DataField("content"), AutoNetworkedField]
     public string Content { get; set; } = "";
 
@@ -38,12 +42,17 @@ public sealed partial class PaperComponent : Component
         public readonly string Text;
         public readonly List<StampDisplayInfo> StampedBy;
         public readonly PaperAction Mode;
+        public readonly HashSet<NetEntity> Writers; // Imperial Space Paper Writers
 
-        public PaperBoundUserInterfaceState(string text, List<StampDisplayInfo> stampedBy, PaperAction mode = PaperAction.Read)
+        // Imperial Space Start Paper Writers
+        // public PaperBoundUserInterfaceState(string text, List<StampDisplayInfo> stampedBy, PaperAction mode = PaperAction.Read)
+        public PaperBoundUserInterfaceState(string text, List<StampDisplayInfo> stampedBy, PaperAction mode = PaperAction.Read, HashSet<NetEntity>? writers = null)
+        // Imperial Space End Paper Writers
         {
             Text = text;
             StampedBy = stampedBy;
             Mode = mode;
+            Writers = writers ?? new(); // Imperial Space Paper Writers
         }
     }
 
