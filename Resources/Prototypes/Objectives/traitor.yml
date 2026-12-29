@@ -47,25 +47,25 @@
       state: shuttle
   - type: EscapeShuttleCondition
 
-- type: entity
-  parent: BaseTraitorObjective
-  id: DieObjective
-  name: Умереть славной смертью # Imperial Translate
-  description: Умри! # Imperial Translate
-  components:
-  - type: Objective
-    difficulty: 0.5
-    icon:
-      sprite: Mobs/Ghosts/ghost_human.rsi
-      state: icon
-  - type: ObjectiveBlacklistRequirement
-    blacklist:
-      components:
-      - EscapeShuttleCondition
-      - StealCondition
-  - type: DieCondition
-  - type: ObjectiveLimit
-    limit: 1
+# - type: entity #Imperial Space comment
+#   parent: BaseTraitorObjective
+#   id: DieObjective
+#   name: Умереть славной смертью # Imperial Translate
+#   description: Умри! # Imperial Translate
+#   components:
+#   - type: Objective
+#     difficulty: 0.5
+#     icon:
+#       sprite: Mobs/Ghosts/ghost_human.rsi
+#       state: icon
+#   - type: ObjectiveBlacklistRequirement
+#     blacklist:
+#       components:
+#       - EscapeShuttleCondition
+#       - StealCondition
+#   - type: DieCondition
+#   - type: ObjectiveLimit
+#     limit: 1
 
 #- type: entity
 #  parent: [BaseTraitorObjective, BaseLivingObjective]

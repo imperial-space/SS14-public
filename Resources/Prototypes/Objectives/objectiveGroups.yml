@@ -38,7 +38,7 @@
   id: TraitorObjectiveGroupState
   weights:
     EscapeShuttleObjective: 1
-    DieObjective: 0.2
+    #DieObjective: 0.2 #Imperial Space comment
     #HijackShuttleObjective: 0.02
 
 - type: weightedRandom
@@ -47,10 +47,10 @@
 #    RandomTraitorAliveObjective: 1 - Removed because the objective was boring and didn't progress the round.
     RandomTraitorProgressObjective: 1
 
-- type: weightedRandom
-  id: TraitorObjectiveGroupSabotage
-  weights:
-    SupercritAnomaliesObjective: 1
+#- type: weightedRandom #Imperial Space comment
+#  id: TraitorObjectiveGroupSabotage
+#  weights:
+#    SupercritAnomaliesObjective: 1
 
 #misc objectives that don't fall other another category
 - type: weightedRandom
