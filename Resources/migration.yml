@@ -835,6 +835,8 @@ TowelColorMime: null
 # Imperial
 
 NinjaIDCard: ImperialNinjaIDCard
+PosterGOCmap: null
+NdaAirdefense: null
 # 2026-02-18
 # Replace cargo order crates which contain exactly one item with the item, parcel wrapped.
 CrateVendingMachineRestockBoozeFilled: VendingMachineRestockBooze

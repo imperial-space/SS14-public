@@ -18,7 +18,7 @@
   license: "CC-BY-SA-3.0"
   copyright: "Trill Team, Converted from mp3 to .ogg"
   source: "https://scpcbgame.ru/"
-- files: ["The Dread.ogg"]
-  license: "CC-BY-SA-3.0"
-  copyright: "Trill Team, Converted from mp3 to .ogg"
-  source: "https://scpcbgame.ru/"
+- files: ["TheDread.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "\"The Dread\" by Kevin MacLeod (incompetech.com), converted from mp3 to ogg"
+  source: "https://incompetech.com/music/royalty-free/"

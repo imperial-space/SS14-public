@@ -7,13 +7,13 @@
   copyright: "-, Converted from mp3 to .ogg"
   source: "https://youtu.be/uP7zkpOmWKE?si=94v6YEQ1SqIEaymI"
 - files: ["dz.ogg"]
-  license: "CC-BY-SA 3.0"
-  copyright: "-, Converted from mp3 to .ogg"
-  source: "https://youtu.be/D2au02LFFTw?si=0p-7psbex-hT6K4Q"
+  license: "CC-BY-3.0"
+  copyright: "\"Serpents Hand Theme\" by ButedMesa, melody by Astowo, converted from mp3 to ogg"
+  source: "https://www.youtube.com/watch?v=D2au02LFFTw"
 - files: ["newyear.ogg"]
-  license: "CC-BY-SA 4.0"
-  copyright: "-, Converted from mp3 to .ogg"
-  source: "https://youtu.be/ayu0JgIbczc?si=aRjD-1vRBA5bO7i3"
+  license: "CC-BY-SA-4.0"
+  copyright: "\"Christmas Theme\" by Jacek \"Fragik\" Rogal (Northwood Studios, SCP: Secret Laboratory OST), converted from mp3 to ogg"
+  source: "https://www.youtube.com/watch?v=ayu0JgIbczc"
 - files: ["goc.ogg"]
   license: "CC-BY-SA 3.0"
   copyright: "-, Converted from mp3 to .ogg"
@@ -23,9 +23,9 @@
   copyright: "-, Converted from mp3 to .ogg"
   source: "https://youtu.be/3JUjoInyo24?si=--KiQoUqZMlG_3i6"
 - files: ["brokengod.ogg"]
-  license: "CC-BY-SA 3.0"
-  copyright: "-, Converted from mp3 to .ogg"
-  source: "https://youtu.be/KVaGMSZDAMo?si=WWWlWC4r2QKIF_Mb"
+  license: "CC-BY-4.0"
+  copyright: "\"Church of the Broken God - Rise of Mekhane Theme\" by ButedMesa, converted from mp3 to ogg"
+  source: "https://www.youtube.com/watch?v=KVaGMSZDAMo"
 - files: ["nda5000.ogg"]
   license: "CC-BY-SA 3.0"
   copyright: "-, Converted from mp3 to .ogg"
