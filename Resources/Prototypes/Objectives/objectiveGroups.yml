@@ -38,7 +38,7 @@
   id: TraitorObjectiveGroupState
   weights:
     EscapeShuttleObjective: 1
-    DieObjective: 0.2
+    #DieObjective: 0.2 #Imperial Space comment
     #HijackShuttleObjective: 0.02
 
 - type: weightedRandom
