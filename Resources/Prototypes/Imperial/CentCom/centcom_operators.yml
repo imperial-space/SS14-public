@@ -1,0 +1,13 @@
+# Имена операторов Центрального Командования для подписи документов.
+
+- type: localizedDataset
+  id: CentComOperatorFirstNames
+  values:
+    prefix: centcom-operator-first-name-
+    count: 10
+
+- type: localizedDataset
+  id: CentComOperatorSurnames
+  values:
+    prefix: centcom-operator-surname-
+    count: 10

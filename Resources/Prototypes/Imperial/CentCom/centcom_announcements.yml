@@ -1,0 +1,69 @@
+- type: centComAnnounce
+  id: CentcomGreeting
+  desc: centcom-announce-greeting-desc
+  message: centcom-announce-greeting
+
+- type: centComAnnounce
+  id: CentcomGoalRequest
+  desc: centcom-announce-goal-request-desc
+  message: centcom-announce-goal-request
+
+- type: centComAnnounce
+  id: CentcomReportReceived
+  desc: centcom-announce-report-received-desc
+  message: centcom-announce-report-received
+
+- type: centComAnnounce
+  id: CentcomReportNotReceived
+  desc: centcom-announce-report-not-received-desc
+  message: centcom-announce-report-not-received
+
+- type: centComAnnounce
+  id: CentcomReportInvalidForm
+  desc: centcom-announce-report-invalid-form-desc
+  message: centcom-announce-report-invalid-form
+
+- type: centComAnnounce
+  id: CentcomGoalCompleted
+  desc: centcom-announce-goal-completed-desc
+  message: centcom-announce-goal-completed
+
+- type: centComAnnounce
+  id: CentcomGoalStillAchievable
+  desc: centcom-announce-goal-still-achievable-desc
+  message: centcom-announce-goal-still-achievable
+
+- type: centComAnnounce
+  id: CentcomGoalFailed
+  desc: centcom-announce-goal-failed-desc
+  message: centcom-announce-goal-failed
+
+- type: centComAnnounce
+  id: CentcomInstructionsFaxed
+  desc: centcom-announce-instructions-faxed-desc
+  message: centcom-announce-instructions-faxed
+
+- type: centComAnnounce
+  id: CentcomActingCaptainRequest
+  desc: centcom-announce-acting-captain-request-desc
+  message: centcom-announce-acting-captain-request
+
+- type: centComAnnounce
+  id: CentcomActingCaptainAssigned
+  desc: centcom-announce-acting-captain-assigned-desc
+  message: centcom-announce-acting-captain-assigned
+
+- type: centComAnnounce
+  id: CentcomActingCaptainNotAssigned
+  desc: centcom-announce-acting-captain-not-assigned-desc
+  message: centcom-announce-acting-captain-not-assigned
+
+- type: centComAnnounce
+  id: CentcomReportStillPending
+  desc: centcom-announce-report-still-pending-desc
+  message: centcom-announce-report-still-pending
+
+- type: centComAnnounce
+  id: CentcomUnauthorizedShuttle
+  desc: centcom-announce-unauthorized-shuttle-desc
+  message: centcom-announce-unauthorized-shuttle
