@@ -105,3 +105,44 @@
     sprite: Imperial/Objects/Gadgets/handheldcrewmonitor.rsi
     state: icon-sec
 
+- type: entity
+  id: HandHeldPowerMonitor
+  name: handheld power monitor
+  description: A hand-held monitor displaying the status of power system on station.
+  parent: [ BaseHandheldComputer, BaseEngineeringContraband ]
+  components:
+  - type: Sprite
+    sprite: Imperial/Objects/Gadgets/handheldcrewmonitor.rsi
+    state: scanner-atmos
+  - type: PowerMonitoringConsole
+  - type: PowerMonitoringCableNetworks
+  - type: ActivatableUI
+    singleUser: true
+    key: enum.PowerMonitoringConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PowerMonitoringConsoleUiKey.Key:
+        type: PowerMonitoringConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: WirelessNetworkConnection
+    range: 500
+  - type: StationLimitedNetwork
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BatteryVisuals.State:
+        enum.PowerDeviceVisualLayers.Powered:
+          Full: { visible: true }
+          Neither: { visible: true }
+          Empty: { visible: false }
+
+- type: entity
+  id: HandHeldPowerMonitorEmpty
+  parent: HandHeldPowerMonitor
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default

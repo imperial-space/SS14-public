@@ -205,6 +205,7 @@
     - id: RCD
     - id: RCDAmmo
     - id: MetalFoamGrenade
+    - id: HandHeldPowerMonitor #Imperial Space add
     - id: PlushieLizardJobTechnicalassistant
       prob: 0.02
     - id: PlushieLizardJobStationengineer
