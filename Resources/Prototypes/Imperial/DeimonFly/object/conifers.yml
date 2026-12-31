@@ -1,0 +1,71 @@
+- type: entity
+  id: ImperialConiferYoungSpruce
+  parent: BaseTreeSnow
+  name: young spruce
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/young_spruce.rsi
+    state: green
+
+- type: entity
+  id: ImperialConiferYoungSpruceSnow
+  parent: BaseTreeSnow
+  name: snow-covered young spruce
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/young_spruce.rsi
+    state: snow
+
+- type: entity
+  id: ImperialConiferBlueSpruce
+  parent: BaseTreeConifer
+  name: blue spruce
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/blue_spruce.rsi
+    state: green
+
+- type: entity
+  id: ImperialConiferBlueSpruceSnow
+  parent: BaseTreeConifer
+  name: snow-covered blue spruce
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/blue_spruce.rsi
+    state: snow
+
+- type: entity
+  id: ImperialConiferPine
+  parent: BaseTree
+  name: spreading pine
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/pine.rsi
+    state: green
+
+- type: entity
+  id: ImperialConiferPineSnow
+  parent: BaseTree
+  name: snow-covered spreading pine
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/pine.rsi
+    state: snow
+
+- type: entity
+  id: ImperialConiferOldSpruce
+  parent: BaseTreeLarge
+  name: old spruce
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/old_spruce.rsi
+    state: green
+
+- type: entity
+  id: ImperialConiferOldSpruceSnow
+  parent: BaseTreeLarge
+  name: snow-covered old spruce
+  components:
+  - type: Sprite
+    sprite: Imperial/DeimonFly/Flora/old_spruce.rsi
+    state: snow
