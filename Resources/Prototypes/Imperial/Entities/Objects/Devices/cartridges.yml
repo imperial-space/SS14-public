@@ -235,3 +235,21 @@
   - type: Tag
     tags:
     - SyndiChatCartridge
+
+- type: entity
+  parent: BasePDACartridge
+  id: EngineerCartridge
+  name: Engineer cartridge
+  description: A program that provides engineer diagnostic tools.
+  components:
+    - type: Sprite
+      state: cart-med
+    - type: Icon
+      sprite: Objects/Devices/cartridge.rsi
+      state: cart-med
+    - type: Cartridge
+      programName: med-tek-program-name
+      icon:
+        sprite: Objects/Specific/Medical/healthanalyzer.rsi
+        state: icon
+    - type: EngineerCartridge
