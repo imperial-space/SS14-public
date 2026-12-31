@@ -794,3 +794,30 @@
     speechSounds: PlushieSaid
   - type: SpeakOnTrigger
     pack: AndreyWords
+
+- type: localizedDataset
+  id: GardenOfSerenityWords
+  values:
+    prefix: plushie-garden-of-serenity-
+    count: 6
+
+- type: entity
+  parent: PlushieFumoJunko
+  id: PlushieGardenOfSerenity
+  name: Garden of Serenity
+  suffix: Crook, COMMUNITY, TOY
+  description: A generalist of the medical department and the only diona on the entire station (at least that's what he thinks). There is actually no eye under the bandage.
+  components:
+  - type: Sprite
+    sprite: Imperial/Crook/Plushie/gardenofserenity.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: UseDelay
+    delay: 5.0
+  - type: StaminaDamageOnHit
+    damage: 8
+  - type: Speech
+    speechSounds: PlushieSaid
+  - type: SpeakOnTrigger
+    pack: GardenOfSerenityWords
