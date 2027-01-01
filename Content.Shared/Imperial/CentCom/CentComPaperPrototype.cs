@@ -3,24 +3,34 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.Imperial.CentCom;
 
 /// <summary>
-/// Шаблон документа Центрального Командования для команды centcomsendpaper.
-/// В тексте доступны подстановки <c>{ $station }</c>, <c>{ $date }</c>, <c>{ $operator }</c>,
-/// <c>{ $captain }</c> и <c>{ $decision }</c>.
+/// Стартовый шаблон документа Центрального Командования: попадает в общий список, пока на сервере нет своего файла.
+/// Подстановки <c>{ $station }</c>, <c>{ $date }</c>, <c>{ $operator }</c>, <c>{ $captain }</c> и
+/// <c>{ $decision }</c> становятся полями автозаполнения.
 /// </summary>
 [Prototype]
 public sealed partial class CentComPaperPrototype : IPrototype
 {
+    public const string DefaultStampState = "paper_stamp-centcom";
+    public static readonly Color DefaultStampColor = Color.FromHex("#BB3232");
+
     [IdDataField]
     public string ID { get; private set; } = default!;
 
-    /// <summary>Название документа: подсказка в консоли и имя распечатки на факсе.</summary>
+    /// <summary>Название шаблона в списке и имя распечатки на факсе.</summary>
     [DataField(required: true)]
     public LocId Name;
+
+    /// <summary>Раздел списка.</summary>
+    [DataField(required: true)]
+    public LocId Section;
 
     [DataField(required: true)]
     public LocId Content;
 
-    /// <summary>Шаблону нужен текст решения: без него команда документ не отправит.</summary>
+    /// <summary>Состояние спрайта печати; пусто — без печати.</summary>
     [DataField]
-    public bool RequiresDecision;
+    public string StampState = DefaultStampState;
+
+    [DataField]
+    public Color StampColor = DefaultStampColor;
 }

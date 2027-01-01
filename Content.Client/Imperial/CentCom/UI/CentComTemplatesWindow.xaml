@@ -1,0 +1,39 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:style="clr-namespace:Content.Client.Stylesheets"
+                      xmlns:ui="clr-namespace:Content.Client.Imperial.CentCom.UI"
+                      Title="{Loc 'centcom-templates-title'}"
+                      MinSize="1200 620"
+                      SetSize="1240 760">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="10">
+        <PanelContainer Name="StatusPanel" Visible="False">
+            <RichTextLabel Name="StatusLabel" Margin="10 6"/>
+        </PanelContainer>
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="12">
+            <BoxContainer Name="ListPanel" Orientation="Vertical" SeparationOverride="6" MinWidth="300" MaxWidth="300">
+                <BoxContainer Orientation="Horizontal">
+                    <Button Name="AnnouncementsButton" ToggleMode="True" HorizontalExpand="True" MinHeight="36"
+                            StyleClasses="{x:Static style:StyleClass.ButtonOpenRight}"/>
+                    <Button Name="PapersButton" ToggleMode="True" HorizontalExpand="True" MinHeight="36"
+                            StyleClasses="{x:Static style:StyleClass.ButtonOpenLeft}"/>
+                </BoxContainer>
+                <LineEdit Name="SearchEdit" PlaceHolder="{Loc 'centcom-templates-search'}"/>
+                <PanelContainer VerticalExpand="True" StyleClasses="{x:Static style:StyleClass.PanelDark}">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="TemplateList" Orientation="Vertical" SeparationOverride="3" HorizontalExpand="True" Margin="6"/>
+                    </ScrollContainer>
+                </PanelContainer>
+                <Button Name="NewButton" Text="{Loc 'centcom-templates-new'}" MinHeight="36"/>
+            </BoxContainer>
+            <PanelContainer Name="EmptyPanel" HorizontalExpand="True" StyleClasses="{x:Static style:StyleClass.PanelDark}">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Label Text="{Loc 'centcom-templates-pick'}" HorizontalAlignment="Center" StyleClasses="{x:Static style:StyleClass.LabelHeadingBigger}"/>
+                    <Label Text="{Loc 'centcom-templates-pick-new'}" HorizontalAlignment="Center" StyleClasses="{x:Static style:StyleClass.LabelWeak}"/>
+                </BoxContainer>
+            </PanelContainer>
+            <ui:CentComTemplateSendTab Name="SendTab" Access="Public" Visible="False" HorizontalExpand="True"/>
+            <ui:CentComTemplateEditTab Name="EditTab" Visible="False" HorizontalExpand="True"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

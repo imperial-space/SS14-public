@@ -1,0 +1,145 @@
+# Поля автозаполнения в шаблонах ЦК: в тексте шаблона это название в фигурных скобках.
+
+- type: centComField
+  id: StationCode
+  name: centcom-field-station-code
+  group: centcom-field-group-station
+  source: StationCode
+  order: 0
+  pattern: '\b[A-Z]{2}-(?:\d{3}|X{3})\b'
+
+- type: centComField
+  id: StationName
+  name: centcom-field-station-name
+  group: centcom-field-group-station
+  source: StationName
+  order: 1
+
+- type: centComField
+  id: Date
+  name: centcom-field-date
+  group: centcom-field-group-station
+  source: Date
+  order: 2
+  pattern: '\b\d{4}[./-]\d{2}[./-]\d{2}\b|\b\d{2}[./-]\d{2}[./-]\d{4}\b'
+
+- type: centComField
+  id: Time
+  name: centcom-field-time
+  group: centcom-field-group-station
+  source: Time
+  order: 3
+
+- type: centComField
+  id: ShiftTime
+  name: centcom-field-shift-time
+  group: centcom-field-group-station
+  source: ShiftTime
+  order: 4
+  pattern: '\b\d{2}:\d{2}:\d{2}\b'
+
+- type: centComField
+  id: Fax
+  name: centcom-field-fax
+  group: centcom-field-group-station
+  source: Fax
+  order: 5
+
+- type: centComField
+  id: OperatorFullName
+  name: centcom-field-operator-full-name
+  group: centcom-field-group-operator
+  source: OperatorFullName
+  order: 6
+
+- type: centComField
+  id: OperatorSurname
+  name: centcom-field-operator-surname
+  group: centcom-field-group-operator
+  source: OperatorSurname
+  order: 7
+
+- type: centComField
+  id: OperatorName
+  name: centcom-field-operator-name
+  group: centcom-field-group-operator
+  source: OperatorName
+  order: 8
+
+- type: centComField
+  id: OperatorPosition
+  name: centcom-field-operator-position
+  group: centcom-field-group-operator
+  source: OperatorPosition
+  order: 9
+  fallback: centcom-operator-default-position
+
+- type: centComField
+  id: OperatorDepartment
+  name: centcom-field-operator-department
+  group: centcom-field-group-operator
+  source: OperatorDepartment
+  order: 10
+
+- type: centComField
+  id: Captain
+  name: centcom-field-captain
+  group: centcom-field-group-heads
+  source: CrewName
+  order: 11
+  job: Captain
+  fallback: centcom-acting-captain
+
+- type: centComField
+  id: HeadOfPersonnel
+  name: centcom-field-head-of-personnel
+  group: centcom-field-group-heads
+  source: CrewName
+  order: 12
+  job: HeadOfPersonnel
+  fallback: centcom-acting-head
+
+- type: centComField
+  id: HeadOfSecurity
+  name: centcom-field-head-of-security
+  group: centcom-field-group-heads
+  source: CrewName
+  order: 13
+  job: HeadOfSecurity
+  fallback: centcom-acting-head
+
+- type: centComField
+  id: ChiefEngineer
+  name: centcom-field-chief-engineer
+  group: centcom-field-group-heads
+  source: CrewName
+  order: 14
+  job: ChiefEngineer
+  fallback: centcom-acting-head
+
+- type: centComField
+  id: ChiefMedicalOfficer
+  name: centcom-field-chief-medical-officer
+  group: centcom-field-group-heads
+  source: CrewName
+  order: 15
+  job: ChiefMedicalOfficer
+  fallback: centcom-acting-head
+
+- type: centComField
+  id: ResearchDirector
+  name: centcom-field-research-director
+  group: centcom-field-group-heads
+  source: CrewName
+  order: 16
+  job: ResearchDirector
+  fallback: centcom-acting-head
+
+- type: centComField
+  id: Quartermaster
+  name: centcom-field-quartermaster
+  group: centcom-field-group-heads
+  source: CrewName
+  order: 17
+  job: Quartermaster
+  fallback: centcom-acting-head

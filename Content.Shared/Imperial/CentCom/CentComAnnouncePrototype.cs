@@ -3,8 +3,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.Imperial.CentCom;
 
 /// <summary>
-/// Шаблон оповещения Центрального Командования для команды centcomannounce.
-/// В тексте доступна подстановка <c>{ $station }</c> — номер станции.
+/// Стартовый шаблон оповещения Центрального Командования: попадает в общий список, пока на сервере нет своего файла.
+/// Подстановка <c>{ $station }</c> становится полем автозаполнения «номер станции».
 /// </summary>
 [Prototype]
 public sealed partial class CentComAnnouncePrototype : IPrototype
@@ -12,10 +12,17 @@ public sealed partial class CentComAnnouncePrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
-    /// <summary>Короткое описание для подсказки в консоли.</summary>
+    /// <summary>Название шаблона в списке.</summary>
     [DataField(required: true)]
     public LocId Desc;
 
+    /// <summary>Раздел списка.</summary>
+    [DataField(required: true)]
+    public LocId Section;
+
     [DataField(required: true)]
     public LocId Message;
+
+    [DataField]
+    public Color Color = Color.Gold;
 }
