@@ -243,13 +243,11 @@
   description: A program that provides engineer diagnostic tools.
   components:
     - type: Sprite
-      state: cart-med
-    - type: Icon
-      sprite: Objects/Devices/cartridge.rsi
-      state: cart-med
+      sprite: Imperial/Objects/Devices/cartridge.rsi
+      state: cart-eng
     - type: Cartridge
-      programName: med-tek-program-name
+      programName: engineer-program-name
       icon:
-        sprite: Objects/Specific/Medical/healthanalyzer.rsi
-        state: icon
+        sprite: Imperial/Interface/Misc/program_icons.rsi
+        state: icon-eng
     - type: EngineerCartridge
