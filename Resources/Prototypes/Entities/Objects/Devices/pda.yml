@@ -108,6 +108,8 @@
         type: InstrumentBoundUserInterface
       enum.HealthAnalyzerUiKey.Key:
         type: HealthAnalyzerBoundUserInterface
+      enum.GasAnalyzerUiKey.Key: #Imperial Space
+        type: GasAnalyzerBoundUserInterface #Imperial Space
   - type: RemoteStore # PDAs can access uplinks so they need this component.
   - type: Tag
     tags:

@@ -2,12 +2,15 @@ using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Server.NodeContainer.Nodes;
 using Content.Server.Popups;
+using Content.Server.CartridgeLoader; ///Imperial Space
+using Content.Server.Imperial.CartridgeLoader.Cartridges; ///Imperial Space
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Interaction;
 using Content.Shared.NodeContainer;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
+using Content.Shared.CartridgeLoader; ///Imperial Space
 
 namespace Content.Server.Atmos.EntitySystems;
 
@@ -30,6 +33,7 @@ public sealed class GasAnalyzerSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<GasAnalyzerComponent, AfterInteractEvent>(OnAfterInteract);
+        SubscribeLocalEvent<EngineerCartridgeComponent, CartridgeAfterInteractEvent>(OnAfterInteractCartridge); ///Imperial Space
 
         Subs.BuiEvents<GasAnalyzerComponent>(GasAnalyzerUiKey.Key, subs =>
         {
@@ -61,6 +65,7 @@ public sealed class GasAnalyzerSystem : EntitySystem
     /// </summary>
     private void OnAfterInteract(Entity<GasAnalyzerComponent> entity, ref AfterInteractEvent args)
     {
+        if (HasComp<CartridgeLoaderComponent>(entity.Owner)) return; ///Imperial Space
         var target = args.Target;
         if (target != null && !_interactionSystem.InRangeUnobstructed((args.User, null), (target.Value, null)))
         {
@@ -71,6 +76,24 @@ public sealed class GasAnalyzerSystem : EntitySystem
         ActivateAnalyzer(entity, args.User, target);
         args.Handled = true;
     }
+    /// Imperial Space start
+    private void OnAfterInteractCartridge(Entity<EngineerCartridgeComponent> entity, ref CartridgeAfterInteractEvent args)
+    {
+        var target = args.InteractEvent.Target;
+        if (target == null) return;
+        var loader = args.Loader;
+        if (target != null && !_interactionSystem.InRangeUnobstructed((args.InteractEvent.User, null), (target.Value, null)))
+        {
+            return;
+        }
+        if (TryComp<GasAnalyzerComponent>(loader, out var analyzerComponent))
+        {
+            ActivateAnalyzer((loader, analyzerComponent), args.InteractEvent.User, target);
+            args.InteractEvent.Handled = true;
+        }
+        else return;
+    }
+    ///Imperial Space end
 
     /// <summary>
     /// Handles analyzer activation logic

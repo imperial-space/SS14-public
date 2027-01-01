@@ -1,7 +1,8 @@
 using Content.Shared.Atmos.Components;
 using Content.Shared.CartridgeLoader;
+using Content.Server.CartridgeLoader;
 
-namespace Content.Server.CartridgeLoader.Cartridges;
+namespace Content.Server.Imperial.CartridgeLoader.Cartridges;
 
 public sealed class EngineerCartridgeSystem : EntitySystem
 {
