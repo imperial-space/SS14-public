@@ -80,11 +80,10 @@ public sealed class GasAnalyzerSystem : EntitySystem
     private void OnAfterInteractCartridge(Entity<EngineerCartridgeComponent> entity, ref CartridgeAfterInteractEvent args)
     {
         var target = args.InteractEvent.Target;
-        if (target == null) return;
         var loader = args.Loader;
         if (target != null && !_interactionSystem.InRangeUnobstructed((args.InteractEvent.User, null), (target.Value, null)))
         {
-            return;
+            target = null; // if the target is out of reach, invalidate it
         }
         if (TryComp<GasAnalyzerComponent>(loader, out var analyzerComponent))
         {

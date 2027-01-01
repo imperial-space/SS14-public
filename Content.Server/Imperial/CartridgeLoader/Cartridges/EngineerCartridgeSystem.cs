@@ -1,12 +1,14 @@
 using Content.Shared.Atmos.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Server.CartridgeLoader;
+using Robust.Server.GameObjects;
 
 namespace Content.Server.Imperial.CartridgeLoader.Cartridges;
 
 public sealed class EngineerCartridgeSystem : EntitySystem
 {
     [Dependency] private readonly CartridgeLoaderSystem _cartridgeLoaderSystem = default!;
+    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
 
     public override void Initialize()
     {
@@ -27,6 +29,7 @@ public sealed class EngineerCartridgeSystem : EntitySystem
         // only remove when the program itself is removed
         if (!_cartridgeLoaderSystem.HasProgram<EngineerCartridgeComponent>(args.Loader))
         {
+            _userInterface.CloseUi(args.Loader, GasAnalyzerUiKey.Key);
             RemComp<GasAnalyzerComponent>(args.Loader);
         }
     }
