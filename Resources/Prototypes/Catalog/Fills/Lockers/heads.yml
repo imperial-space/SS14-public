@@ -170,6 +170,7 @@
     - id: RCD
     - id: RCDAmmo
     - id: RubberStampCE
+    - id: HandHeldPowerMonitor #Imperial Space add
     - id: HandHeldAtmosAlertsMonitor # Imperial add
     - id: ControlModsuitAdvanced # Imperial Space РИГИ
     - id: MetalFoamGrenade
