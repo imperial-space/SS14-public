@@ -1,44 +1,6 @@
-## Commands
-
-cmd-centcomannounce-desc = Sends a templated Central Command announcement with the station number.
-cmd-centcomannounce-help = Usage: {$command} <template> [color] [station-code-pattern]
-    Optional arguments can be omitted or replaced with "-" to use the default value.
-cmd-centcomannounce-hint-template = announcement template
-cmd-centcomannounce-hint-color = announcement color, default {$default}
-cmd-centcomannounce-error-template = Announcement template "{$template}" not found.
-cmd-centcomannounce-error-no-station = There are no stations on the map.
-
-cmd-centcom-hint-station-code = regular expression for the station number in its name, default {$default}
-cmd-centcom-error-color = Could not parse color "{$color}".
-cmd-centcom-error-station-code = Invalid station number regular expression: "{$pattern}".
-
-cmd-centcomsendpaper-desc = Sends a templated Central Command document to a fax: station number, date, CentCom operator and captain are filled in automatically.
-cmd-centcomsendpaper-help = Usage: {$command} <template> <fax> [operator] [decision] [stamp] [stamp-color] [year-offset] [utc-offset] [captain-job] [first-names] [surnames] [station-code-pattern]
-    Optional arguments can be omitted or replaced with "-" to use the default value.
-    Put a multi-word decision in quotes; it is required for templates that need one.
-cmd-centcomsendpaper-hint-template = document template
-cmd-centcomsendpaper-hint-fax = fax name (or part of it)
-cmd-centcomsendpaper-hint-operator = CentCom operator name, or "-" to keep the previous one (or make one up)
-cmd-centcomsendpaper-hint-decision = decision text in quotes, or "-"
-cmd-centcomsendpaper-hint-stamp-state = stamp sprite state, default {$default}
-cmd-centcomsendpaper-hint-stamp-color = stamp signature color, default {$default}
-cmd-centcomsendpaper-hint-year-offset = year offset from the real one, default {$default}
-cmd-centcomsendpaper-hint-utc-offset = date time zone in hours from UTC, default {$default}
-cmd-centcomsendpaper-hint-captain-job = job whose holder is named as the captain, default {$default}
-cmd-centcomsendpaper-hint-first-names = CentCom operator first name dataset, default {$default}
-cmd-centcomsendpaper-hint-surnames = CentCom operator surname dataset, default {$default}
-cmd-centcomsendpaper-error-template = Document template "{$template}" not found.
-cmd-centcomsendpaper-error-fax-not-found = No fax named "{$query}" found.
-cmd-centcomsendpaper-error-multiple-faxes = Several faxes match "{$query}", be more specific.
-cmd-centcomsendpaper-error-no-station = Fax "{$query}" does not belong to any station.
-cmd-centcomsendpaper-error-decision = This template requires decision text.
-cmd-centcomsendpaper-error-number = Could not parse number "{$value}".
-cmd-centcomsendpaper-error-prototype = Prototype "{$id}" not found or empty.
-
 ## Signatures
 
 centcom-acting-captain = Acting Station Captain
-centcom-operator-name = {$name} {$surname}
 
 centcom-operator-first-name-1 = James
 centcom-operator-first-name-2 = John

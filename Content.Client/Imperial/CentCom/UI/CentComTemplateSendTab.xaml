@@ -1,0 +1,98 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+              xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+              xmlns:paper="clr-namespace:Content.Client.Paper.UI"
+              xmlns:style="clr-namespace:Content.Client.Stylesheets"
+              xmlns:system="clr-namespace:System;assembly=System.Runtime"
+              xmlns:ui="clr-namespace:Content.Client.Imperial.CentCom.UI"
+              Orientation="Vertical"
+              SeparationOverride="8">
+    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+        <RichTextLabel Name="NameLabel"/>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Label Name="AuthorLabel" HorizontalExpand="True" StyleClasses="{x:Static style:StyleClass.LabelSubText}"/>
+            <Button Name="EditButton" Text="{Loc 'centcom-templates-edit'}" MinWidth="120"/>
+            <controls:ConfirmButton Name="DeleteButton" Text="{Loc 'centcom-templates-delete'}" MinWidth="140"
+                                    ConfirmationText="{Loc 'centcom-templates-delete-confirm'}" StyleClasses="{x:Static style:StyleClass.Negative}"/>
+        </BoxContainer>
+    </BoxContainer>
+
+    <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalExpand="True">
+        <ScrollContainer HScrollEnabled="False" MinWidth="310" MaxWidth="310">
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
+                <PanelContainer StyleClasses="{x:Static style:StyleClass.PanelDark}">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="10">
+                        <ui:CentComStepHeader Name="TargetHeader"/>
+                        <OptionButton Name="StationSelector" HorizontalExpand="True"/>
+                        <OptionButton Name="FaxSelector" HorizontalExpand="True"/>
+                        <RichTextLabel Name="TargetLabel"/>
+                        <Button Name="RefreshButton" Text="{Loc 'centcom-templates-refresh'}" ToolTip="{Loc 'centcom-templates-refresh-tooltip'}"/>
+                    </BoxContainer>
+                </PanelContainer>
+
+                <PanelContainer Name="ManualPanel" StyleClasses="{x:Static style:StyleClass.PanelDark}">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="10">
+                        <ui:CentComStepHeader Name="ManualHeader" Title="{Loc 'centcom-templates-step-manual'}"/>
+                        <BoxContainer Name="ManualFields" Orientation="Vertical" SeparationOverride="6"/>
+                    </BoxContainer>
+                </PanelContainer>
+
+                <PanelContainer Name="OperatorPanel" StyleClasses="{x:Static style:StyleClass.PanelDark}">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="10">
+                        <ui:CentComStepHeader Name="OperatorHeader" Title="{Loc 'centcom-templates-step-operator'}"/>
+                        <Label Text="{Loc 'centcom-field-operator-surname'}" StyleClasses="{x:Static style:StyleClass.LabelSubText}"/>
+                        <LineEdit Name="SurnameEdit"/>
+                        <Label Text="{Loc 'centcom-field-operator-name'}" StyleClasses="{x:Static style:StyleClass.LabelSubText}"/>
+                        <LineEdit Name="NameEdit"/>
+                        <Label Text="{Loc 'centcom-field-operator-position'}" StyleClasses="{x:Static style:StyleClass.LabelSubText}"/>
+                        <LineEdit Name="PositionEdit" PlaceHolder="{Loc 'centcom-templates-position-default'}"/>
+                        <Label Text="{Loc 'centcom-field-operator-department'}" StyleClasses="{x:Static style:StyleClass.LabelSubText}"/>
+                        <LineEdit Name="DepartmentEdit"/>
+                        <Button Name="RandomButton" Text="{Loc 'centcom-templates-random'}" Margin="0 4 0 0"/>
+                    </BoxContainer>
+                </PanelContainer>
+
+                <PanelContainer Name="AutoPanel" StyleClasses="{x:Static style:StyleClass.PanelDark}">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="10">
+                        <Label Text="{Loc 'centcom-templates-auto'}" StyleClasses="{x:Static style:StyleClass.LabelKeyText}"/>
+                        <BoxContainer Name="AutoFields" Orientation="Vertical" SeparationOverride="4"/>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </ScrollContainer>
+
+        <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+            <Label Text="{Loc 'centcom-templates-preview'}" StyleClasses="{x:Static style:StyleClass.LabelKeyText}"/>
+            <PanelContainer VerticalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#141417"/>
+                </PanelContainer.PanelOverride>
+                <PanelContainer Name="PaperPanel">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#E9E4D6"/>
+                    </PanelContainer.PanelOverride>
+                </PanelContainer>
+                <BoxContainer Orientation="Vertical">
+                    <RichTextLabel Name="SenderLabel" Margin="14 12 14 0"/>
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                            <RichTextLabel Name="Preview" Margin="14 10"/>
+                            <paper:StampWidget Name="StampPreview" HorizontalAlignment="Right"/>
+                        </BoxContainer>
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+    </BoxContainer>
+
+    <PanelContainer Name="MissingPanel" StyleClasses="{x:Static style:StyleClass.Negative}">
+        <RichTextLabel Name="MissingLabel" Margin="10 6"/>
+    </PanelContainer>
+    <Button Name="SendButton" MinHeight="44">
+        <Button.StyleClasses>
+            <system:String>positive</system:String>
+            <system:String>ButtonBig</system:String>
+        </Button.StyleClasses>
+    </Button>
+</BoxContainer>

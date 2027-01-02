@@ -1,4 +1,5 @@
 <DefaultWindow xmlns="https://spacestation14.io"
+               xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
                Title="{Loc admin-fax-title}"
                MinWidth="400">
     <BoxContainer Orientation="Vertical" VerticalExpand="True">
@@ -25,5 +26,6 @@
         <ColorSelectorSliders Margin="12 0 0 0" Name="StampColorSelector" Color="#BB3232"/>
         <CheckBox Name="LockPageCheckbox" Text="{Loc admin-fax-lock-page}" ToolTip="{Loc admin-fax-lock-page-tooltip}"/>
         <Button Name="SendButton" Text="{Loc admin-fax-send}" Margin="0 10 0 0" />
+        <cc:CommandButton Command="centcomtemplates Paper" Text="{Loc centcom-templates-open}" /> <!-- Imperial Space -->
     </BoxContainer>
 </DefaultWindow>

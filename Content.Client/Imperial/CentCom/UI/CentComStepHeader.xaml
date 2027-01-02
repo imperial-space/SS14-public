@@ -1,0 +1,10 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:style="clr-namespace:Content.Client.Stylesheets"
+              Orientation="Horizontal"
+              SeparationOverride="8">
+    <PanelContainer Name="NumberPanel" MinSize="24 24" VerticalAlignment="Center" StyleClasses="{x:Static style:StyleClass.Highlight}">
+        <Label Name="NumberLabel" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </PanelContainer>
+    <Label Name="TitleLabel" VerticalAlignment="Center" StyleClasses="{x:Static style:StyleClass.LabelKeyText}"/>
+</BoxContainer>
