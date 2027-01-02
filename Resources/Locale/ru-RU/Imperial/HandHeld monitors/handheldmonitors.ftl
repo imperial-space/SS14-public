@@ -14,5 +14,5 @@ ent-HandHeldPowerMonitor =  портативная консоль контрол
     .desc = Отображает состояние энергообеспечения станции.
     .suffix = Заряжена
 ent-HandHeldPowerMonitorEmpty = {ent-HandHeldPowerMonitor}
-    .desc = {ent-HandHeldAtmosAlertsMonitor.desc}
+    .desc = {ent-HandHeldPowerMonitor.desc}
     .suffix = Пустая
