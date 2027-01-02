@@ -90,7 +90,6 @@ public sealed class GasAnalyzerSystem : EntitySystem
             ActivateAnalyzer((loader, analyzerComponent), args.InteractEvent.User, target);
             args.InteractEvent.Handled = true;
         }
-        else return;
     }
     ///Imperial Space end
 

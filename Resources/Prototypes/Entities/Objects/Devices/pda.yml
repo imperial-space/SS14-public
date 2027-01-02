@@ -1056,7 +1056,7 @@
     accentVColor: "#447987"
   - type: Icon
     state: pda-atmos
-  - type: CartridgeLoader
+  - type: CartridgeLoader #Imperial engineer-cartridge start
     uiKey: enum.PdaUiKey.Key
     preinstalled:
       - CrewManifestCartridge
@@ -1064,7 +1064,7 @@
       - NanoTaskCartridge
       - NewsReaderCartridge
       - NanoChatCartridge # Imperial NanoChat
-      - EngineerCartridge #Imperial Space Eng Cartridge
+      - EngineerCartridge #Imperial engineer-cartridge end
 
 - type: entity
   parent: BasePDA

@@ -20,7 +20,7 @@ public sealed class EngineerCartridgeSystem : EntitySystem
 
     private void OnCartridgeAdded(Entity<EngineerCartridgeComponent> ent, ref CartridgeAddedEvent args)
     {
-        var gasAnalyzer = EnsureComp<GasAnalyzerComponent>(args.Loader);
+        EnsureComp<GasAnalyzerComponent>(args.Loader);
         _cartridgeLoaderSystem.ActivateProgram(args.Loader, ent.Owner);
     }
 
