@@ -2,8 +2,6 @@ using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Server.NodeContainer.Nodes;
 using Content.Server.Popups;
-using Content.Server.CartridgeLoader; ///Imperial engineer-cartridge
-using Content.Server.Imperial.CartridgeLoader.Cartridges; ///Imperial engineer-cartridge
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Interaction;
@@ -21,26 +19,25 @@ public sealed partial class GasAnalyzerSystem : EntitySystem //Imperial engineer
     [Dependency] private readonly AtmosphereSystem _atmo = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
+    //[Dependency] private readonly SharedInteractionSystem _interactionSystem = default!; //Imperial engineer-cartridge comment
 
     /// <summary>
     /// Minimum moles of a gas to be sent to the client.
     /// </summary>
     private const float UIMinMoles = 0.01f;
 
-    public override void Initialize()
-    {
-        base.Initialize();
+    // public override void Initialize() //Imperial engineer-cartridge comment start
+    // {
+    //     base.Initialize();
 
-        SubscribeLocalEvent<GasAnalyzerComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<EngineerCartridgeComponent, CartridgeAfterInteractEvent>(OnAfterInteractCartridge); ///Imperial engineer-cartridge
+    //     SubscribeLocalEvent<GasAnalyzerComponent, AfterInteractEvent>(OnAfterInteract);
 
-        Subs.BuiEvents<GasAnalyzerComponent>(GasAnalyzerUiKey.Key, subs =>
-        {
-            subs.Event<BoundUIOpenedEvent>(OnBoundUIOpened);
-            subs.Event<BoundUIClosedEvent>(OnBoundUIClosed);
-        });
-    }
+    //     Subs.BuiEvents<GasAnalyzerComponent>(GasAnalyzerUiKey.Key, subs =>
+    //     {
+    //         subs.Event<BoundUIOpenedEvent>(OnBoundUIOpened);
+    //         subs.Event<BoundUIClosedEvent>(OnBoundUIClosed);
+    //     });
+    // } //Imperial engineer-cartridge comment end
 
     public override void Update(float frameTime)
     {
@@ -76,7 +73,6 @@ public sealed partial class GasAnalyzerSystem : EntitySystem //Imperial engineer
         ActivateAnalyzer(entity, args.User, target);
         args.Handled = true;
     }
-    private partial void OnAfterInteractCartridge(Entity<EngineerCartridgeComponent> entity, ref CartridgeAfterInteractEvent args); //Imperial engineer-cartridge
 
     /// <summary>
     /// Handles analyzer activation logic
