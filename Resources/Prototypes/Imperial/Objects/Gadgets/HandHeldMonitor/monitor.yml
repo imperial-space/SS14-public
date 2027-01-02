@@ -113,7 +113,7 @@
   components:
   - type: Sprite
     sprite: Imperial/Objects/Gadgets/handheldcrewmonitor.rsi
-    state: scanner-atmos
+    state: scanner-eng
   - type: PowerMonitoringConsole
   - type: PowerMonitoringCableNetworks
   - type: ActivatableUI

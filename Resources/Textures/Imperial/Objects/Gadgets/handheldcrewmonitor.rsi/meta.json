@@ -32,6 +32,20 @@
             ]
         },
         {
+            "name": "icon-eng",
+            "directions": 1
+        },
+                {
+            "name": "scanner-eng",
+            "directions": 1,
+            "delays": [
+                [
+                    1,
+                    1
+                ]
+            ]
+        },
+        {
             "name": "icon-sec",
             "directions": 1
         }
