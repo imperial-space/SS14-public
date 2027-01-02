@@ -2,20 +2,20 @@ using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Server.NodeContainer.Nodes;
 using Content.Server.Popups;
-using Content.Server.CartridgeLoader; ///Imperial Space
-using Content.Server.Imperial.CartridgeLoader.Cartridges; ///Imperial Space
+using Content.Server.CartridgeLoader; ///Imperial engineer-cartridge
+using Content.Server.Imperial.CartridgeLoader.Cartridges; ///Imperial engineer-cartridge
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Interaction;
 using Content.Shared.NodeContainer;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
-using Content.Shared.CartridgeLoader; ///Imperial Space
+using Content.Shared.CartridgeLoader; ///Imperial engineer-cartridge
 
 namespace Content.Server.Atmos.EntitySystems;
 
 [UsedImplicitly]
-public sealed class GasAnalyzerSystem : EntitySystem
+public sealed partial class GasAnalyzerSystem : EntitySystem //Imperial engineer-cartridge add partial
 {
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly AtmosphereSystem _atmo = default!;
@@ -33,7 +33,7 @@ public sealed class GasAnalyzerSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<GasAnalyzerComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<EngineerCartridgeComponent, CartridgeAfterInteractEvent>(OnAfterInteractCartridge); ///Imperial Space
+        SubscribeLocalEvent<EngineerCartridgeComponent, CartridgeAfterInteractEvent>(OnAfterInteractCartridge); ///Imperial engineer-cartridge
 
         Subs.BuiEvents<GasAnalyzerComponent>(GasAnalyzerUiKey.Key, subs =>
         {
@@ -65,7 +65,7 @@ public sealed class GasAnalyzerSystem : EntitySystem
     /// </summary>
     private void OnAfterInteract(Entity<GasAnalyzerComponent> entity, ref AfterInteractEvent args)
     {
-        if (HasComp<CartridgeLoaderComponent>(entity.Owner)) return; ///Imperial Space
+        if (HasComp<CartridgeLoaderComponent>(entity.Owner)) return; ///Imperial Space engineer-cartridge
         var target = args.Target;
         if (target != null && !_interactionSystem.InRangeUnobstructed((args.User, null), (target.Value, null)))
         {
@@ -76,22 +76,7 @@ public sealed class GasAnalyzerSystem : EntitySystem
         ActivateAnalyzer(entity, args.User, target);
         args.Handled = true;
     }
-    /// Imperial Space start
-    private void OnAfterInteractCartridge(Entity<EngineerCartridgeComponent> entity, ref CartridgeAfterInteractEvent args)
-    {
-        var target = args.InteractEvent.Target;
-        var loader = args.Loader;
-        if (target != null && !_interactionSystem.InRangeUnobstructed((args.InteractEvent.User, null), (target.Value, null)))
-        {
-            target = null; // if the target is out of reach, invalidate it
-        }
-        if (TryComp<GasAnalyzerComponent>(loader, out var analyzerComponent))
-        {
-            ActivateAnalyzer((loader, analyzerComponent), args.InteractEvent.User, target);
-            args.InteractEvent.Handled = true;
-        }
-    }
-    ///Imperial Space end
+    private partial void OnAfterInteractCartridge(Entity<EngineerCartridgeComponent> entity, ref CartridgeAfterInteractEvent args); //Imperial engineer-cartridge
 
     /// <summary>
     /// Handles analyzer activation logic
