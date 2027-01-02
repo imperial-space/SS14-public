@@ -8,35 +8,36 @@ using Content.Shared.Interaction;
 using Content.Shared.NodeContainer;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
+using Content.Shared.CartridgeLoader; ///Imperial engineer-cartridge
 
 namespace Content.Server.Atmos.EntitySystems;
 
 [UsedImplicitly]
-public sealed class GasAnalyzerSystem : EntitySystem
+public sealed partial class GasAnalyzerSystem : EntitySystem //Imperial engineer-cartridge add partial
 {
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly AtmosphereSystem _atmo = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
+    //[Dependency] private readonly SharedInteractionSystem _interactionSystem = default!; //Imperial engineer-cartridge comment
 
     /// <summary>
     /// Minimum moles of a gas to be sent to the client.
     /// </summary>
     private const float UIMinMoles = 0.01f;
 
-    public override void Initialize()
-    {
-        base.Initialize();
+    // public override void Initialize() //Imperial engineer-cartridge comment start
+    // {
+    //     base.Initialize();
 
-        SubscribeLocalEvent<GasAnalyzerComponent, AfterInteractEvent>(OnAfterInteract);
+    //     SubscribeLocalEvent<GasAnalyzerComponent, AfterInteractEvent>(OnAfterInteract);
 
-        Subs.BuiEvents<GasAnalyzerComponent>(GasAnalyzerUiKey.Key, subs =>
-        {
-            subs.Event<BoundUIOpenedEvent>(OnBoundUIOpened);
-            subs.Event<BoundUIClosedEvent>(OnBoundUIClosed);
-        });
-    }
+    //     Subs.BuiEvents<GasAnalyzerComponent>(GasAnalyzerUiKey.Key, subs =>
+    //     {
+    //         subs.Event<BoundUIOpenedEvent>(OnBoundUIOpened);
+    //         subs.Event<BoundUIClosedEvent>(OnBoundUIClosed);
+    //     });
+    // } //Imperial engineer-cartridge comment end
 
     public override void Update(float frameTime)
     {
@@ -61,6 +62,7 @@ public sealed class GasAnalyzerSystem : EntitySystem
     /// </summary>
     private void OnAfterInteract(Entity<GasAnalyzerComponent> entity, ref AfterInteractEvent args)
     {
+        if (HasComp<CartridgeLoaderComponent>(entity.Owner)) return; ///Imperial Space engineer-cartridge
         var target = args.Target;
         if (target != null && !_interactionSystem.InRangeUnobstructed((args.User, null), (target.Value, null)))
         {

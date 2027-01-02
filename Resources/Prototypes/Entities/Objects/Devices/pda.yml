@@ -108,6 +108,8 @@
         type: InstrumentBoundUserInterface
       enum.HealthAnalyzerUiKey.Key:
         type: HealthAnalyzerBoundUserInterface
+      enum.GasAnalyzerUiKey.Key: #Imperial Space
+        type: GasAnalyzerBoundUserInterface #Imperial Space
   - type: RemoteStore # PDAs can access uplinks so they need this component.
   - type: Tag
     tags:
@@ -1054,6 +1056,15 @@
     accentVColor: "#447987"
   - type: Icon
     state: pda-atmos
+  - type: CartridgeLoader #Imperial engineer-cartridge start
+    uiKey: enum.PdaUiKey.Key
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoTaskCartridge
+      - NewsReaderCartridge
+      - NanoChatCartridge # Imperial NanoChat
+      - EngineerCartridge #Imperial engineer-cartridge end
 
 - type: entity
   parent: BasePDA

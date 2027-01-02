@@ -235,3 +235,19 @@
   - type: Tag
     tags:
     - SyndiChatCartridge
+
+- type: entity
+  parent: BasePDACartridge
+  id: EngineerCartridge
+  name: Engineer cartridge
+  description: A program that provides engineer diagnostic tools.
+  components:
+    - type: Sprite
+      sprite: Imperial/Objects/Devices/cartridge.rsi
+      state: cart-eng
+    - type: Cartridge
+      programName: engineer-program-name
+      icon:
+        sprite: Imperial/Interface/Misc/program_icons.rsi
+        state: icon-eng
+    - type: EngineerCartridge

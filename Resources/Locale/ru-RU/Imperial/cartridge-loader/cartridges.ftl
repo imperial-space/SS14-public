@@ -79,3 +79,7 @@ stamp-component-stamped-name-syndi-chat = СиндиЧат
 
 nano-chat-admin-program-name = НаноЧат (АДМИН)
 syndi-chat-admin-program-name = СиндиЧат (АДМИН)
+
+# Инженерный картридж
+
+engineer-program-name = Инженерия
